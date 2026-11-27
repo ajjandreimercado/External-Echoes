@@ -1,0 +1,17 @@
+{
+    "name": "EternalEchoes.Enemies",
+    "rootNamespace": "EternalEchoes.Enemies",
+    "references": [
+        "EternalEchoes.Core",
+        "EternalEchoes.Combat"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

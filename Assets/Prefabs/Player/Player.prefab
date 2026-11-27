@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 4510865447970121702}
   - component: {fileID: 2849985756660837469}
   - component: {fileID: 6674302697814261363}
+  - component: {fileID: 9047703630483033698}
+  - component: {fileID: 2692785395266283217}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -299,3 +301,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.PlayerDodge
   _inputReader: {fileID: 11400000, guid: 5960c58aead90894bb3ed3ed8b90a26d, type: 2}
   _config: {fileID: 11400000, guid: 96bb13d3aace319488ed154a243a7ad0, type: 2}
+--- !u!114 &9047703630483033698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af8a7eb1d6730ff449f85d5f082064b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Core::EternalEchoes.Core.TransformSetRegistrar
+  _runtimeSet: {fileID: 11400000, guid: 80ee809a07b7d5745bb5498833bdfd5e, type: 2}
+--- !u!114 &2692785395266283217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b6427ac1ee244c41b21d6e2d0fcbee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.KnockbackReceiver
+  _knockbackResistance: 0
+  _decayRate: 18

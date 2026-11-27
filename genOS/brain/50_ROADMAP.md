@@ -34,6 +34,10 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M2.6 | M2 | done | Dodge Roll with i-frames |
 | M2.7 | M2 | done | Mobile Touch Controls & Player HUD |
 | M3 | — | active | Enemies |
+| M3.1 | M3 | done | Enemy Data Architecture & RuntimeTarget Anchor |
+| M3.2 | M3 | active | Base Enemy AI State Machine & Melee Enemy |
+| M3.3 | M3 | planned | Combat Feedback, Hit/Death & Pooling Reset |
+| M3.4 | M3 | planned | First Enemy Encounter in GameScene |
 | M4 | — | planned | Roguelite Loop |
 | M5 | — | planned | Story |
 | M6 | — | planned | Progression & Save |
@@ -171,7 +175,33 @@ Children are defined when each phase becomes active.
 ### M3 — Enemies
 - **Status:** active
 - **Objective:** Enemy AI, damage, health, combat feedback, first enemy encounter.
+- **Children:** M3.1–M3.4
+- **Done when:** All M3 children are `done` and the human confirms before M4 starts.
 - **Systems:** [[Enemies]], [[Combat]]
+
+#### M3.1 — Enemy Data Architecture & RuntimeTarget Anchor
+- **Status:** done
+- **Objective:** `EnemyStatsSO`, `TransformRuntimeSet` (singleton-free player targeting), and reusable `KnockbackReceiver`.
+- **Completion criteria:** Enemies assembly compiles; EditMode unit tests pass.
+- **Dependencies:** M2.4
+
+#### M3.2 — Base Enemy AI State Machine & Melee Enemy
+- **Status:** active
+- **Objective:** `EnemyAI` state machine (`Idle`, `Chase`, `WindupAttack`, `Dead`), `[PLACEHOLDER]` 16×16 sprite, and `SkeletonSentinel.prefab`.
+- **Completion criteria:** Enemy detects player via `TransformRuntimeSet`, chases, telegraphs, and executes melee attack.
+- **Dependencies:** M3.1
+
+#### M3.3 — Combat Feedback, Hit/Death & Pooling Reset
+- **Status:** planned
+- **Objective:** Wire `HealthComponent`, `DamageFlashFeedback`, `KnockbackReceiver`, and `ResetEnemy()` pooling hook on Enemy prefab.
+- **Completion criteria:** Enemy takes damage, flashes, receives knockback, dies cleanly, and resets state for pooling.
+- **Dependencies:** M3.2
+
+#### M3.4 — First Enemy Encounter in GameScene
+- **Status:** planned
+- **Objective:** Place initial test encounter in `GameScene.unity` and verify Player ↔ Enemy combat loop.
+- **Completion criteria:** Encounter plays cleanly with zero errors; EditMode tests pass.
+- **Dependencies:** M3.3
 
 ### M4 — Roguelite Loop
 - **Status:** planned

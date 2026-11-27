@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M3
+current_milestone: M3.2
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M2 (Player) completed and confirmed by human (M2.1-M2.7 all done, 18/18 EditMode tests passing). Advanced milestone pointer to M3 (Enemies). Next agent: kickoff M3 to define M3.x child milestones and begin enemy architecture."
+session_summary: "M3.1 completed successfully. Defined M3.1-M3.4 child milestones in 50_ROADMAP.md. Created RuntimeSet<T>, TransformRuntimeSet, TransformSetRegistrar, KnockbackReceiver, EternalEchoes.Enemies assembly, and EnemyStatsSO. Generated PlayerTransformSet.asset and SkeletonSentinelStats.asset, and wired TransformSetRegistrar + KnockbackReceiver onto Player.prefab. Verified with 21/21 passing EditMode unit tests. Advanced milestone pointer to M3.2 (Base Enemy AI State Machine & Melee Enemy). Next agent: kickoff M3.2."

@@ -4,7 +4,7 @@
 Extensible enemy architecture: melee, ranged, fast, elite, bosses with behavior states.
 
 ## Status
-`unstarted`
+`in_progress`
 
 ## Responsibilities
 - Enemy behavior states and targeting
@@ -16,10 +16,13 @@ Extensible enemy architecture: melee, ranged, fast, elite, bosses with behavior 
 - [[Combat]]
 
 ## Runtime References
-- _TBD_ (no Unity project yet)
+- Assembly: `Assets/Scripts/Enemies/EternalEchoes.Enemies.asmdef`
+- Archetype SO: `Assets/Scripts/Enemies/EnemyStatsSO.cs`, `Assets/ScriptableObjects/Enemies/SkeletonSentinelStats.asset`
+- Player Target Anchor: `Assets/ScriptableObjects/RuntimeSets/PlayerTransformSet.asset` (`TransformRuntimeSet`)
 
 ## Invariants
-- _TBD_
+- Enemies locate the player solely through `TransformRuntimeSet` — never `GameObject.Find()` or static singletons
+- Enemy tuning lives in `EnemyStatsSO` assets
 
 ## Notes
 - Category: gameplay
