@@ -5,7 +5,9 @@
         "EternalEchoes.Core",
         "EternalEchoes.Movement",
         "EternalEchoes.Combat",
+        "EternalEchoes.UI",
         "Unity.InputSystem",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
