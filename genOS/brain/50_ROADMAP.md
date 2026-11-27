@@ -54,6 +54,10 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M6.2 | M6 | done | Permanent Upgrades & Unlockable Equipment |
 | M6.3 | M6 | done | Progression & Save Integration |
 | M7 | — | active | Mobile Polish |
+| M7.1 | M7 | done | Safe-Area Touch UI & Pause Menu |
+| M7.2 | M7 | active | Pooled Audio & SFX Pipeline |
+| M7.3 | M7 | planned | Mobile Frame-Rate & Battery Tuning |
+| M7.4 | M7 | planned | Full-Game Android APK Verification |
 | M8 | — | planned | Content Expansion |
 
 ---
@@ -311,7 +315,33 @@ Children are defined when each phase becomes active.
 ### M7 — Mobile Polish
 - **Status:** active
 - **Objective:** Android builds, touch UI refinement, performance testing, audio, VFX, bug fixing.
+- **Children:** M7.1–M7.4
+- **Done when:** All M7 children are `done` and the human confirms before M8 starts.
 - **Systems:** [[UI]], [[Audio]]
+
+#### M7.1 — Safe-Area Touch UI & Pause Menu
+- **Status:** done
+- **Objective:** `SafeAreaFitter` for notched Android screens and `PauseMenuController` on `PlayerHUDCanvas.prefab`.
+- **Completion criteria:** Safe-area anchors compute cleanly; pause toggles overlay and `Time.timeScale` cleanly.
+- **Dependencies:** M2.7
+
+#### M7.2 — Pooled Audio & SFX Pipeline
+- **Status:** active
+- **Objective:** `EternalEchoes.Audio` (`SoundCueSO`, `AudioPoolPlayer`) for mobile-friendly SFX and music playback.
+- **Completion criteria:** Pooled `AudioSource`s play cues without runtime allocation churn.
+- **Dependencies:** M1.5
+
+#### M7.3 — Mobile Frame-Rate & Battery Tuning
+- **Status:** planned
+- **Objective:** `MobilePerformanceConfigurator` (`60 FPS` target, `vSyncCount = 0`, `NeverSleep`).
+- **Completion criteria:** Performance settings apply cleanly on mobile and pass EditMode tests.
+- **Dependencies:** M7.2
+
+#### M7.4 — Full-Game Android APK Verification
+- **Status:** planned
+- **Objective:** Build and verify updated `EternalEchoes.apk` with all M2–M7 systems.
+- **Completion criteria:** APK builds cleanly, passes `verify_android_build.ps1`, and launches on device if attached.
+- **Dependencies:** M7.1, M7.2, M7.3
 
 ### M8 — Content Expansion
 - **Status:** planned

@@ -4,7 +4,7 @@
 Responsive landscape UI and HUD; presentation only.
 
 ## Status
-`in_progress`
+`complete`
 
 ## Responsibilities
 - HUD (health, energy, currency, minimap, quest)
@@ -16,7 +16,7 @@ Responsive landscape UI and HUD; presentation only.
 
 ## Runtime References
 - Assembly: `Assets/Scripts/UI/EternalEchoes.UI.asmdef`
-- HUD Presenter: `Assets/Scripts/UI/ResourceBarUI.cs`
+- HUD & Mobile Polish: `ResourceBarUI.cs`, `SafeAreaFitter.cs`, `PauseMenuController.cs`
 - Mobile HUD & Touch Controls Prefab: `Assets/Prefabs/UI/PlayerHUDCanvas.prefab` (instantiated in `Assets/Scenes/GameScene.unity`)
   - `CanvasScaler`: 1280×720 ScaleWithScreenSize (`matchWidthOrHeight = 0.5`)
   - Virtual Joystick (`OnScreenStick` → `<Gamepad>/leftStick`)
