@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M2.6
+current_milestone: M2.7
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Movement, Combat, Input]
+systems_in_scope: [UI, Input, Combat]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M2.5 completed successfully. Created CombatAbilitySO and PlayerCombat (cooldown-gated melee & stamina-consuming skill with directional Physics2D overlap hit detection and self-exclusion). Generated BasicSlash.asset and EchoBurst.asset and wired PlayerCombat onto Player.prefab. Verified with 14/14 passing EditMode unit tests. Advanced milestone pointer to M2.6 (Dodge Roll with i-frames). Next agent: kickoff M2.6."
+session_summary: "M2.6 completed successfully. Added SetVelocityOverride hook to PlayerMovement, created DodgeConfigSO and PlayerDodge (directional dash, stamina cost, cooldown, and automatic i-frame invulnerability), generated PlayerDodgeConfig.asset, and wired PlayerDodge onto Player.prefab. Verified with 16/16 passing EditMode unit tests. Advanced milestone pointer to M2.7 (Mobile Touch Controls & Player HUD). Next agent: kickoff M2.7."
