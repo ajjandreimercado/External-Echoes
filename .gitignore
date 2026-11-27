@@ -1,0 +1,63 @@
+# genOS Downstream Project Root Gitignore Snippet
+# Append these rules to your repository's root .gitignore to isolate AI execution clutter.
+
+# Ephemeral AI execution scratch & diff packages (NEVER commit)
+.superpowers/
+.worktrees/
+.claude/
+*.tmp
+
+# AI IDE Harness & Discovery Files (OPTIONAL)
+# Uncomment the lines below if you want your Git repository to track ONLY project code and genOS/brain/,
+# keeping AI agent skills, prompts, and IDE rule files strictly local on your machine.
+# .agents/
+# .cursor/
+# CLAUDE.md
+
+# ==============================================================================
+# Unity Standard Ignores
+# ==============================================================================
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+
+# Unity Generated / Cache
+.vs/
+.vscode/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS Generated
+.DS_Store
+Thumbs.db
