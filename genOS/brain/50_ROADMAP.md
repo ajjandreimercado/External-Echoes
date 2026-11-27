@@ -22,8 +22,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.3 | M1 | done | Configure Android build settings |
 | M1.4 | M1 | done | Configure pixel-art rendering |
 | M1.5 | M1 | done | Organize project folders |
-| M1.6 | M1 | active | Configure Input System |
-| M1.7 | M1 | planned | Create initial game scene |
+| M1.6 | M1 | done | Configure Input System |
+| M1.7 | M1 | active | Create initial game scene |
 | M1.8 | M1 | planned | Verify Android build |
 | M2 | — | planned | Player |
 | M3 | — | planned | Enemies |
@@ -89,13 +89,13 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 - **Dependencies:** M1.2
 
 ### M1.6 — Configure Input System
-- **Status:** active
+- **Status:** done
 - **Objective:** Input System package active; base input actions asset (Move, Attack, Dodge, Skill, Pause) with Gamepad/Touch and Keyboard&Mouse schemes.
 - **Completion criteria:** Active Input Handling = Input System; actions asset exists.
 - **Dependencies:** M1.2
 
 ### M1.7 — Create initial game scene
-- **Status:** planned
+- **Status:** active
 - **Objective:** Bootstrap/initial scene with camera configured for pixel art and a 2D global light.
 - **Completion criteria:** Scene plays in Editor with zero console errors.
 - **Dependencies:** M1.4, M1.6
