@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be0087b6a650a734f9f79e10abf559c5, type: 3}
+  m_Name: AbyssalWard
+  m_EditorClassIdentifier: EternalEchoes.Roguelite::EternalEchoes.Roguelite.RunUpgradeSO
+  _upgradeId: abyssal_ward
+  _title: Abyssal Ward
+  _description: '+40 Max Health [PLACEHOLDER]'
+  _statType: 2
+  _bonusAmount: 40

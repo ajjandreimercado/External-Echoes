@@ -14,14 +14,14 @@ last_agent: claude-code
 last_ide: claude-desktop
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M8.2
+current_milestone: M8.3
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Enemies, Dungeon, Story]
+systems_in_scope: [Story, Enemies, Dungeon]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M8.1 re-implemented from scratch (human-requested redo of a3fbe55). RangedEnemyAI now subclasses EnemyAI (HoldsRange + ExecuteAttack overrides, per-caster projectile pool); EnemyLifecycle unchanged. ContentExpansionSetup regenerates ShadowStalker/VoidAcolyte/EnemyProjectile prefabs, stats, and SunkenSanctum Encounter/Layout (6 rooms, RuinedWarden as placeholder boss until M8.2). 50/50 EditMode tests passing. Not pushed. Next agent: kickoff M8.2."
+session_summary: "M8.2 completed successfully. Created AbyssalSovereign second boss (350 HP, 0.75 knockback resistance, AbyssalSovereignDiedEvent.asset, AbyssalSovereign.prefab, AbyssalSovereignEncounter.asset) wired into SunkenSanctumLayout.asset, plus Memory_SovereignFall, Memory_HavenOath, SovereignFury, and AbyssalWard. Verified with 52/52 passing EditMode unit tests. Advanced milestone pointer to M8.3 (Multiple Endings & NPC Storyline Finale). Next agent: kickoff M8.3."

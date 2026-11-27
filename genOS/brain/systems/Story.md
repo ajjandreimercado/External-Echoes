@@ -20,7 +20,7 @@ Dialogue, choices, story flags, quests, memories, and endings integrated into ga
 - Narrative State: `StoryStateTracker.cs` (`StoryStateData` `ExportState`/`ImportState`), `MemoryFragmentSO.cs`, `QuestDefinitionSO.cs`
 - Dialogue Engine: `DialogueSequenceSO.cs`, `DialogueRunner.cs`, `DialogueInteractable.cs`
 - World Pickups & Hub: `MemoryPickup.cs`, `Assets/Prefabs/Dungeon/MemoryEchoPickup.prefab`, `Assets/Scenes/LastHavenHub.unity`
-- Assets: `Assets/ScriptableObjects/Dialogue/Memory_FirstEcho.asset`, `Elder_HavenGreeting.asset`, `Quest_FallenCrown.asset`, `Assets/ScriptableObjects/Events/MemoryCollectedEvent.asset`
+- Assets: `Assets/ScriptableObjects/Dialogue/Memory_FirstEcho.asset`, `Memory_SovereignFall.asset`, `Memory_HavenOath.asset`, `Elder_HavenGreeting.asset`, `Quest_FallenCrown.asset`, `Assets/ScriptableObjects/Events/MemoryCollectedEvent.asset`
 
 ## Invariants
 - Narrative is delivered through exploration and gameplay, not cutscenes only

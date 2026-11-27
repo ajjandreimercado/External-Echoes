@@ -60,8 +60,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M7.4 | M7 | done | Full-Game Android APK Verification |
 | M8 | — | active | Content Expansion |
 | M8.1 | M8 | done | Fast & Ranged Enemy Archetypes + Area 2 |
-| M8.2 | M8 | active | Second Boss & Expanded Upgrade/Memory Pool |
-| M8.3 | M8 | planned | Multiple Endings & NPC Storyline Finale |
+| M8.2 | M8 | done | Second Boss & Expanded Upgrade/Memory Pool |
+| M8.3 | M8 | active | Multiple Endings & NPC Storyline Finale |
 
 ---
 
@@ -360,13 +360,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M7
 
 #### M8.2 — Second Boss & Expanded Upgrade/Memory Pool
-- **Status:** active
+- **Status:** done
 - **Objective:** `AbyssalSovereign` boss prefab/encounter wired into `SunkenSanctumLayout.asset`, plus 2 new memories and 2 new run upgrades.
 - **Completion criteria:** Second boss and expanded content pools pass EditMode tests.
 - **Dependencies:** M8.1
 
 #### M8.3 — Multiple Endings & NPC Storyline Finale
-- **Status:** planned
+- **Status:** active
 - **Objective:** `EndingDefinitionSO`, `EndingEvaluator` (3 endings), and expanded `Elder_FinaleDialogue.asset`.
 - **Completion criteria:** Ending evaluator deterministically resolves all 3 endings from persistent story flags.
 - **Dependencies:** M5.2, M8.2

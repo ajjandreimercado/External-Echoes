@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea881d887eecf424ead100c11d7cf738, type: 3}
+  m_Name: AbyssalSovereignEncounter
+  m_EditorClassIdentifier: EternalEchoes.Dungeon::EternalEchoes.Dungeon.EncounterConfigSO
+  _spawns:
+  - Prefab: {fileID: 2600791803667799536, guid: aac3900d6a9091840b28419eb01871e3, type: 3}
+    Offset: {x: 5.5, y: 0}
