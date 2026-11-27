@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M7
+current_milestone: M8
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [ProjectFoundation, UI, Audio]
+systems_in_scope: [Enemies, Dungeon, Story]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M7.4 completed successfully. Rebuilt Builds/Android/EternalEchoes.apk (68,689,182 bytes) with all M2-M7 systems, verified via verify_android_build.ps1, and installed + launched on connected TECNO LJ6 device (142925555J105070). All M7 children (M7.1-M7.4) are now done. Awaiting human confirmation to close M7 (Mobile Polish) and begin M8 (Content Expansion)."
+session_summary: "M7 (Mobile Polish) completed and confirmed by human (M7.1-M7.4 all done, 46/46 EditMode tests passing, live APK verified on TECNO LJ6). Advanced milestone pointer to M8 (Content Expansion). Next agent: kickoff M8 to define M8.x child milestones (additional enemy archetypes, dungeon areas, NPC storylines, and multiple endings)."

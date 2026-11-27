@@ -53,12 +53,12 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M6.1 | M6 | done | Local Offline Save System |
 | M6.2 | M6 | done | Permanent Upgrades & Unlockable Equipment |
 | M6.3 | M6 | done | Progression & Save Integration |
-| M7 | — | active | Mobile Polish |
+| M7 | — | done | Mobile Polish |
 | M7.1 | M7 | done | Safe-Area Touch UI & Pause Menu |
 | M7.2 | M7 | done | Pooled Audio & SFX Pipeline |
 | M7.3 | M7 | done | Mobile Frame-Rate & Battery Tuning |
 | M7.4 | M7 | done | Full-Game Android APK Verification |
-| M8 | — | planned | Content Expansion |
+| M8 | — | active | Content Expansion |
 
 ---
 
@@ -313,7 +313,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M5.1, M6.2
 
 ### M7 — Mobile Polish
-- **Status:** active
+- **Status:** done
 - **Objective:** Android builds, touch UI refinement, performance testing, audio, VFX, bug fixing.
 - **Children:** M7.1–M7.4
 - **Done when:** All M7 children are `done` and the human confirms before M8 starts.
@@ -344,5 +344,5 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M7.1, M7.2, M7.3
 
 ### M8 — Content Expansion
-- **Status:** planned
+- **Status:** active
 - **Objective:** More dungeon areas, enemies, bosses, NPC storylines, multiple endings.
