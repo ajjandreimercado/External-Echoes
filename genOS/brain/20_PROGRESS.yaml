@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M6
+current_milestone: M7
 
 # Active scene or primary file in focus, if any
-current_scene: Assets/Scenes/LastHavenHub.unity
+current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Progression, SaveSystem, Story]
+systems_in_scope: [UI, Audio]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M6.3 completed successfully. Created GamePersistenceCoordinator bridging ProgressionManager and StoryStateTracker with offline JsonSaveStorage. Verified full persistent save/load round-trip with 40/40 passing EditMode unit tests. All M6 children (M6.1-M6.3) are now done. Awaiting human confirmation to close M6 (Progression & Save) and begin M7 (Mobile Polish)."
+session_summary: "M6 (Progression & Save) completed and confirmed by human (M6.1-M6.3 all done, 40/40 EditMode tests passing). Advanced milestone pointer to M7 (Mobile Polish). Next agent: kickoff M7 to define M7.x child milestones (touch UI refinement, safe-area scaling, audio/SFX pipeline, mobile performance & APK verification)."

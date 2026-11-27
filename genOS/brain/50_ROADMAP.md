@@ -49,11 +49,11 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M5.2 | M5 | done | Data-Driven Dialogue & Choice Engine |
 | M5.3 | M5 | done | Collectible Memories & First Narrative Quest |
 | M5.4 | M5 | done | The Last Haven Hub Scene & NPC Interaction |
-| M6 | — | active | Progression & Save |
+| M6 | — | done | Progression & Save |
 | M6.1 | M6 | done | Local Offline Save System |
 | M6.2 | M6 | done | Permanent Upgrades & Unlockable Equipment |
 | M6.3 | M6 | done | Progression & Save Integration |
-| M7 | — | planned | Mobile Polish |
+| M7 | — | active | Mobile Polish |
 | M8 | — | planned | Content Expansion |
 
 ---
@@ -284,7 +284,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M5.2, M5.3
 
 ### M6 — Progression & Save
-- **Status:** active
+- **Status:** done
 - **Objective:** Permanent upgrades, equipment, unlockables, save system.
 - **Children:** M6.1–M6.3
 - **Done when:** All M6 children are `done` and the human confirms before M7 starts.
@@ -309,7 +309,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M5.1, M6.2
 
 ### M7 — Mobile Polish
-- **Status:** planned
+- **Status:** active
 - **Objective:** Android builds, touch UI refinement, performance testing, audio, VFX, bug fixing.
 - **Systems:** [[UI]], [[Audio]]
 
