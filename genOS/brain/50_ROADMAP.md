@@ -30,8 +30,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M2.2 | M2 | done | Player 8-Directional Movement & Camera Follow |
 | M2.3 | M2 | done | Player Sprite & Animation State Machine |
 | M2.4 | M2 | done | Health, Stamina & Damage/Death Foundation |
-| M2.5 | M2 | active | Melee Attack & Skill Ability |
-| M2.6 | M2 | planned | Dodge Roll with i-frames |
+| M2.5 | M2 | done | Melee Attack & Skill Ability |
+| M2.6 | M2 | active | Dodge Roll with i-frames |
 | M2.7 | M2 | planned | Mobile Touch Controls & Player HUD |
 | M3 | — | planned | Enemies |
 | M4 | — | planned | Roguelite Loop |
@@ -151,13 +151,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M2.1, M2.2
 
 #### M2.5 — Melee Attack & Skill Ability
-- **Status:** active
+- **Status:** done
 - **Objective:** `PlayerCombat` (cooldown-gated melee hitbox, knockback) and base stamina-consuming Skill ability.
 - **Completion criteria:** Attack and Skill trigger on input, respect cooldowns/stamina, and deal damage to `IDamageable` targets.
 - **Dependencies:** M2.3, M2.4
 
 #### M2.6 — Dodge Roll with i-frames
-- **Status:** planned
+- **Status:** active
 - **Objective:** `PlayerDodge` directional dash with stamina cost, cooldown, and temporary invulnerability frames.
 - **Completion criteria:** Dodge grants i-frames for configured duration and respects cooldown/stamina.
 - **Dependencies:** M2.2, M2.4

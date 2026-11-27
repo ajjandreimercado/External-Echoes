@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 488823883879856035}
   - component: {fileID: 6728389736016596040}
   - component: {fileID: 4510865447970121702}
+  - component: {fileID: 2849985756660837469}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -268,3 +269,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.DamageFlashFeedback
   _flashColor: {r: 1, g: 0.35, b: 0.4, a: 1}
   _flashDuration: 0.1
+--- !u!114 &2849985756660837469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f3584cbe7d2f2428169c20641d353e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.PlayerCombat
+  _inputReader: {fileID: 11400000, guid: 5960c58aead90894bb3ed3ed8b90a26d, type: 2}
+  _basicAttack: {fileID: 11400000, guid: 4564f173cbe1cc140a2e5cd5105d23a6, type: 2}
+  _skillAbility: {fileID: 11400000, guid: 78efdd8ab22503a4995c998abc064b40, type: 2}

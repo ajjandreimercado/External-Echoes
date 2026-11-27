@@ -2,7 +2,8 @@
     "name": "EternalEchoes.Combat",
     "rootNamespace": "EternalEchoes.Combat",
     "references": [
-        "EternalEchoes.Core"
+        "EternalEchoes.Core",
+        "EternalEchoes.Movement"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
