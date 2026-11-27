@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M7.3
+current_milestone: M7.4
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M7.2 completed successfully. Created EternalEchoes.Audio assembly with SoundCueSO and AudioPoolPlayer (pre-allocated AudioSource pool + music playback), and AudioPoolPlayer.prefab. Verified with 45/45 passing EditMode unit tests. Advanced milestone pointer to M7.3 (Mobile Frame-Rate & Battery Tuning). Next agent: kickoff M7.3."
+session_summary: "M7.3 completed successfully. Created MobilePerformanceConfigurator (60 FPS cap, vSyncCount=0, NeverSleep) and attached to GameScene.unity and LastHavenHub.unity. Verified with 46/46 passing EditMode unit tests. Advanced milestone pointer to M7.4 (Full-Game Android APK Verification). Next agent: kickoff M7.4."
