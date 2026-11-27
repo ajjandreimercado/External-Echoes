@@ -3,6 +3,7 @@
     "rootNamespace": "EternalEchoes.Tests.EditMode",
     "references": [
         "EternalEchoes.Core",
+        "EternalEchoes.Movement",
         "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

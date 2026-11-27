@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M2.2
+current_milestone: M2.3
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M2.1 completed successfully. Defined M2.1-M2.7 child milestones in 50_ROADMAP.md. Created EternalEchoes.Core assembly with FloatVariable, GameEvent, GameEventListener, and InputReader SOs, plus Assets/ScriptableObjects/Core/InputReader.asset. Verified with 3/3 passing EditMode unit tests (CorePrimitivesTests). Advanced milestone pointer to M2.2 (Player 8-Directional Movement & Camera Follow). Next agent: kickoff M2.2."
+session_summary: "M2.2 completed successfully. Created EternalEchoes.Movement assembly with PlayerStatsSO, PlayerMovement (8-directional Rigidbody2D velocity + FacingDirection), and PixelPerfectCameraFollow (16-PPU pixel-grid snapping). Generated [PLACEHOLDER] 16x16 sprite, PlayerStats.asset, and self-contained Assets/Prefabs/Player/Player.prefab, and wired Player + camera follow in GameScene.unity. Verified with 6/6 passing EditMode unit tests. Advanced milestone pointer to M2.3 (Player Sprite & Animation State Machine). Next agent: kickoff M2.3."

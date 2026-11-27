@@ -27,8 +27,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.8 | M1 | done | Verify Android build |
 | M2 | — | active | Player |
 | M2.1 | M2 | done | ScriptableObject Core Primitives & InputReader |
-| M2.2 | M2 | active | Player 8-Directional Movement & Camera Follow |
-| M2.3 | M2 | planned | Player Sprite & Animation State Machine |
+| M2.2 | M2 | done | Player 8-Directional Movement & Camera Follow |
+| M2.3 | M2 | active | Player Sprite & Animation State Machine |
 | M2.4 | M2 | planned | Health, Stamina & Damage/Death Foundation |
 | M2.5 | M2 | planned | Melee Attack & Skill Ability |
 | M2.6 | M2 | planned | Dodge Roll with i-frames |
@@ -133,13 +133,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M1.6
 
 #### M2.2 — Player 8-Directional Movement & Camera Follow
-- **Status:** active
+- **Status:** done
 - **Objective:** Player prefab, `PlayerMovement` (Rigidbody2D 8-directional), `PlayerStatsSO`, and pixel-snapped camera follow.
 - **Completion criteria:** Player moves smoothly in 8 directions and camera follows without pixel shimmer.
 - **Dependencies:** M2.1, M1.7
 
 #### M2.3 — Player Sprite & Animation State Machine
-- **Status:** planned
+- **Status:** active
 - **Objective:** Temporary labelled 16×16 sprite sheet, `AnimatorController` (`Idle`, `Walk`, `Attack`, `Dodge`, `Hurt`, `Dead`), and `PlayerAnimator`.
 - **Completion criteria:** Movement and state transitions drive animations cleanly.
 - **Dependencies:** M2.2

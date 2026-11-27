@@ -240,6 +240,68 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: -944628639613478452, guid: 7e8f9a0b1c2d4e5f8a9b0c1d2e3f4a5b, type: 3}
   m_ActionId: a1b2c3d4-2222-4000-8000-000000000050
+--- !u!1001 &921130812
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1802602373701909120, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+--- !u!4 &921130813 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5168376565256785443, guid: 81463aee6bdcc6a4f9d1f1113ccfe287, type: 3}
+  m_PrefabInstance: {fileID: 921130812}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &926371835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266,6 +328,7 @@ GameObject:
   - component: {fileID: 1239426717}
   - component: {fileID: 1239426716}
   - component: {fileID: 1239426715}
+  - component: {fileID: 1239426719}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -407,6 +470,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1239426719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239426714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f2ec7596424e65488c7e26e6c1dc159, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Movement::EternalEchoes.Movement.PixelPerfectCameraFollow
+  _target: {fileID: 921130813}
+  _stats: {fileID: 0}
+  _snapToPixelGrid: 1
 --- !u!1 &2000941359
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,3 +590,4 @@ SceneRoots:
   - {fileID: 1239426718}
   - {fileID: 2000941361}
   - {fileID: 63188371}
+  - {fileID: 921130812}
