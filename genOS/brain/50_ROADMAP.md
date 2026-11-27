@@ -44,12 +44,12 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M4.3 | M4 | done | Temporary Run Upgrades & Random Selection |
 | M4.4 | M4 | done | First Mini-Boss Archetype & Boss Encounter |
 | M4.5 | M4 | done | Expedition Run Lifecycle & Death/Reset Loop |
-| M5 | — | active | Story |
+| M5 | — | done | Story |
 | M5.1 | M5 | done | Story Flags, Memories & Quest State Registry |
 | M5.2 | M5 | done | Data-Driven Dialogue & Choice Engine |
 | M5.3 | M5 | done | Collectible Memories & First Narrative Quest |
 | M5.4 | M5 | done | The Last Haven Hub Scene & NPC Interaction |
-| M6 | — | planned | Progression & Save |
+| M6 | — | active | Progression & Save |
 | M7 | — | planned | Mobile Polish |
 | M8 | — | planned | Content Expansion |
 
@@ -250,7 +250,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M4.2, M4.3, M4.4
 
 ### M5 — Story
-- **Status:** active
+- **Status:** done
 - **Objective:** Hub environment, NPC dialogue, memory collection, story flags, first narrative quest.
 - **Children:** M5.1–M5.4
 - **Done when:** All M5 children are `done` and the human confirms before M6 starts.
@@ -281,7 +281,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M5.2, M5.3
 
 ### M6 — Progression & Save
-- **Status:** planned
+- **Status:** active
 - **Objective:** Permanent upgrades, equipment, unlockables, save system.
 - **Systems:** [[Progression]], [[SaveSystem]]
 

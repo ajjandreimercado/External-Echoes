@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M5
+current_milestone: M6
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/LastHavenHub.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Story, Progression]
+systems_in_scope: [Progression, SaveSystem]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M5.4 completed successfully. Created DialogueInteractable.cs and Assets/Scenes/LastHavenHub.unity (PixelPerfectCamera, Global Light 2D, Player, PlayerHUDCanvas, ElderVeylan NPC, ExpeditionPortal), registered in EditorBuildSettings.asset. Verified with 37/37 passing EditMode unit tests. All M5 children (M5.1-M5.4) are now done. Awaiting human confirmation to close M5 (Story) and begin M6 (Progression & Save)."
+session_summary: "M5 (Story) completed and confirmed by human (M5.1-M5.4 all done, 37/37 EditMode tests passing). Advanced milestone pointer to M6 (Progression & Save). Next agent: kickoff M6 to define M6.x child milestones and begin permanent progression & offline save system."
