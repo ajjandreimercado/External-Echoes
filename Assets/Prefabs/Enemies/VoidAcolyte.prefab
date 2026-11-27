@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &471079084603319344
+--- !u!1 &2363789580753575752
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,15 +8,15 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3319277221527117102}
-  - component: {fileID: 4483331981268224380}
-  - component: {fileID: 4940912144829727483}
-  - component: {fileID: 7727635468842961014}
-  - component: {fileID: 7740354785940942502}
-  - component: {fileID: 8086391668749721512}
-  - component: {fileID: 2541780892617066129}
-  - component: {fileID: 8380723300852703822}
-  - component: {fileID: 9096316571514547874}
+  - component: {fileID: 696840420325568770}
+  - component: {fileID: 6363736740741558468}
+  - component: {fileID: 3502259113897364139}
+  - component: {fileID: 7489569008863629823}
+  - component: {fileID: 7086877425763452106}
+  - component: {fileID: 7787528975390531715}
+  - component: {fileID: 9181693505007082859}
+  - component: {fileID: 6953516137827671138}
+  - component: {fileID: 2849993730107357613}
   m_Layer: 0
   m_Name: VoidAcolyte
   m_TagString: Untagged
@@ -24,13 +24,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3319277221527117102
+--- !u!4 &696840420325568770
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -39,14 +39,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &4483331981268224380
+--- !u!212 &6363736740741558468
 SpriteRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -88,24 +88,24 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 826332979995331964, guid: 6052e7b987b2d3e4cb5348b3e2c49856, type: 3}
+  m_Sprite: {fileID: 826332979995331964, guid: 33ab99967a60bb841a3a3636537d410f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.625, y: 0.75}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!50 &4940912144829727483
+--- !u!50 &3502259113897364139
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
   m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
@@ -121,17 +121,17 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &7727635468842961014
+--- !u!61 &7489569008863629823
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -159,25 +159,42 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    oldSize: {x: 0.625, y: 0.75}
+    newSize: {x: 0.625, y: 0.75}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 0.75, y: 0.5}
   m_EdgeRadius: 0
---- !u!114 &7740354785940942502
+--- !u!114 &7086877425763452106
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3762076f4a0a56489d94ed2db444e16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.RangedEnemyAI
+  _stats: {fileID: 11400000, guid: 61aa72f8424405b4eacdfbe1c9ee80fe, type: 2}
+  _playerSet: {fileID: 11400000, guid: 80ee809a07b7d5745bb5498833bdfd5e, type: 2}
+  _projectilePrefab: {fileID: 7259037354271995826, guid: f3639488c067cc4489a83bd6510ecb33, type: 3}
+  _projectileSpeed: 7
+  _projectileLifetime: 2.5
+--- !u!114 &7787528975390531715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2363789580753575752}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7091115f0e3d86d47845e9d705280caf, type: 3}
@@ -188,13 +205,13 @@ MonoBehaviour:
   _maxHealthVar: {fileID: 0}
   _onDamagedEvent: {fileID: 0}
   _onDiedEvent: {fileID: 0}
---- !u!114 &8086391668749721512
+--- !u!114 &9181693505007082859
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d04272282d909de45be5047848659acc, type: 3}
@@ -202,13 +219,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.DamageFlashFeedback
   _flashColor: {r: 1, g: 0.35, b: 0.4, a: 1}
   _flashDuration: 0.1
---- !u!114 &2541780892617066129
+--- !u!114 &6953516137827671138
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b6427ac1ee244c41b21d6e2d0fcbee9, type: 3}
@@ -216,34 +233,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.KnockbackReceiver
   _knockbackResistance: 0
   _decayRate: 18
---- !u!114 &8380723300852703822
+--- !u!114 &2849993730107357613
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc62ea82e3b29984b9ade0088a451161, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.RangedEnemyAI
-  _stats: {fileID: 11400000, guid: f282ab7d526a2ad4cb315e86d835299a, type: 2}
-  _playerSet: {fileID: 11400000, guid: 80ee809a07b7d5745bb5498833bdfd5e, type: 2}
-  _projectilePrefab: {fileID: 6300439850213919459, guid: 4848b50a5bb6eef4eba906ad5f06177a, type: 3}
-  _projectileSpeed: 7
-  _projectileLifetime: 2.5
---- !u!114 &9096316571514547874
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471079084603319344}
+  m_GameObject: {fileID: 2363789580753575752}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54eb99db58f893841a4fcc76086eeb77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyLifecycle
-  _stats: {fileID: 11400000, guid: f282ab7d526a2ad4cb315e86d835299a, type: 2}
+  _stats: {fileID: 11400000, guid: 61aa72f8424405b4eacdfbe1c9ee80fe, type: 2}
   _onEnemyDiedEvent: {fileID: 11400000, guid: d5db16ec8afc5c94da5f0f4b82be6059, type: 2}

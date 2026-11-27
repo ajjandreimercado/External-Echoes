@@ -26,6 +26,8 @@ Extensible enemy architecture: melee, ranged, fast, elite, bosses with behavior 
 ## Invariants
 - Enemies locate the player solely through `TransformRuntimeSet` — never `GameObject.Find()` or static singletons
 - Enemy tuning lives in `EnemyStatsSO` assets
+- Ranged archetypes subclass `EnemyAI` (`RangedEnemyAI` overrides `HoldsRange`/`ExecuteAttack`) so `EnemyLifecycle`/`EnemyPool` work unchanged
+- `EnemyProjectile` ignores its owner and anything with `EnemyAI`; each caster pools its own projectiles (instantiated on first shots, then reused)
 
 ## Notes
 - Category: gameplay

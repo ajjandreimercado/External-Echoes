@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b6e58cc9efea8374880b36a96b23f50b
+guid: 71ee123931c56e947b3472067fe818f3
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -116,10 +116,10 @@ TextureImporter:
       name: EnemyProjectilePlaceholder_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 1
         y: 0
-        width: 8
-        height: 8
+        width: 6
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

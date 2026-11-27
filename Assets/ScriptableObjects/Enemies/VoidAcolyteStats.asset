@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: VoidAcolyteStats
   m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyStatsSO
   _maxHealth: 45
-  _knockbackResistance: 0.1
+  _knockbackResistance: 0
   _moveSpeed: 2.4
   _detectionRange: 10
   _attackRange: 6
   _attackDamage: 18
   _attackCooldown: 1.8
   _attackWindup: 0.4
-  _attackKnockback: 2
+  _attackKnockback: 3

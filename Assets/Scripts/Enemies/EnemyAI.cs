@@ -30,6 +30,11 @@ namespace EternalEchoes.Enemies
         private Vector2 _desiredVelocity;
 
         public EnemyState CurrentState { get; private set; } = EnemyState.Idle;
+        public Vector2 DesiredVelocity => _desiredVelocity;
+        protected EnemyStatsSO Stats => _stats;
+
+        /// <summary>Ranged archetypes stop at attack range while on cooldown instead of closing to melee.</summary>
+        protected virtual bool HoldsRange => false;
 
         private void Awake()
         {
@@ -127,6 +132,10 @@ namespace EternalEchoes.Enemies
                         _windupTimer = _stats.AttackWindup;
                         _desiredVelocity = Vector2.zero;
                     }
+                    else if (HoldsRange && dist <= _stats.AttackRange)
+                    {
+                        _desiredVelocity = Vector2.zero;
+                    }
                     else
                     {
                         Vector2 dir = dist > 0.001f ? toTarget / dist : Vector2.zero;
@@ -147,7 +156,7 @@ namespace EternalEchoes.Enemies
             }
         }
 
-        private void ExecuteAttack(Transform target, float dist, Vector2 toTarget)
+        protected virtual void ExecuteAttack(Transform target, float dist, Vector2 toTarget)
         {
             if (dist > _stats.AttackRange * 1.25f) return;
 

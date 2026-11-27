@@ -6,75 +6,64 @@ using EternalEchoes.Core;
 using EternalEchoes.Dungeon;
 using EternalEchoes.Enemies;
 
+/// <summary>
+/// M8.1: creates ShadowStalker (fast melee), VoidAcolyte (ranged) + EnemyProjectile, and the
+/// Sunken Sanctum (Area 2) encounter/layout. All values are [PLACEHOLDER] pending playtesting.
+/// </summary>
 public static class ContentExpansionSetup
 {
+    private const string SpriteDir = "Assets/Art/Sprites/Enemies";
+    private const string PrefabDir = "Assets/Prefabs/Enemies";
+    private const string StatsDir = "Assets/ScriptableObjects/Enemies";
+    private const string DungeonDir = "Assets/ScriptableObjects/Dungeon";
     private const string PlayerSetPath = "Assets/ScriptableObjects/RuntimeSets/PlayerTransformSet.asset";
-    private const string DiedEventPath = "Assets/ScriptableObjects/Events/EnemyDiedEvent.asset";
-    private const string SentinelPrefabPath = "Assets/Prefabs/Enemies/SkeletonSentinel.prefab";
+    private const string EnemyDiedEventPath = "Assets/ScriptableObjects/Events/EnemyDiedEvent.asset";
+    private const string BossEncounterPath = "Assets/ScriptableObjects/Dungeon/RuinedWardenEncounter.asset";
 
-    [MenuItem("Eternal Echoes/Setup/Create M8.1 Enemy Archetypes & Area 2")]
+    [MenuItem("Eternal Echoes/Setup/Create M8.1 Archetypes & Area 2")]
     public static void Execute()
     {
-        Debug.Log("[ContentExpansionSetup] Creating ShadowStalker, VoidAcolyte, EnemyProjectile, and SunkenSanctum...");
-
         var playerSet = AssetDatabase.LoadAssetAtPath<TransformRuntimeSet>(PlayerSetPath);
-        var diedEvent = AssetDatabase.LoadAssetAtPath<GameEvent>(DiedEventPath);
-        var sentinel = AssetDatabase.LoadAssetAtPath<GameObject>(SentinelPrefabPath);
-
-        if (playerSet == null || sentinel == null)
+        var diedEvent = AssetDatabase.LoadAssetAtPath<GameEvent>(EnemyDiedEventPath);
+        var bossEncounter = AssetDatabase.LoadAssetAtPath<EncounterConfigSO>(BossEncounterPath);
+        if (playerSet == null || diedEvent == null || bossEncounter == null)
         {
-            Debug.LogError("[ContentExpansionSetup] Missing PlayerTransformSet or SkeletonSentinel.prefab");
+            Debug.LogError("[ContentExpansionSetup] Missing PlayerTransformSet, EnemyDiedEvent or RuinedWardenEncounter asset!");
             if (Application.isBatchMode) EditorApplication.Exit(1);
             return;
         }
 
-        // 1. Sprites
-        var stalkerSprite = EnsureSprite("Assets/Art/Sprites/Enemies/ShadowStalkerPlaceholder.png", 16, new Color32(45, 32, 72, 255), new Color32(220, 70, 120, 255));
-        var acolyteSprite = EnsureSprite("Assets/Art/Sprites/Enemies/VoidAcolytePlaceholder.png", 16, new Color32(58, 42, 108, 255), new Color32(115, 225, 245, 255));
-        var projSprite = EnsureSprite("Assets/Art/Sprites/Enemies/EnemyProjectilePlaceholder.png", 8, new Color32(150, 75, 235, 255), new Color32(235, 210, 255, 255));
+        foreach (var dir in new[] { SpriteDir, PrefabDir, StatsDir, DungeonDir }) Directory.CreateDirectory(dir);
 
-        // 2. Projectile Prefab
-        var projPrefab = CreateProjectilePrefab("Assets/Prefabs/Enemies/EnemyProjectile.prefab", projSprite);
+        var stalkerStats = CreateStats("ShadowStalkerStats", 35f, 0f, 5.2f, 7f, 1.1f, 12f, 0.75f, 0.15f, 3f);
+        var acolyteStats = CreateStats("VoidAcolyteStats", 45f, 0f, 2.4f, 10f, 6f, 18f, 1.8f, 0.4f, 3f);
 
-        // 3. ShadowStalker (fast melee)
-        var stalkerStats = LoadOrCreate<EnemyStatsSO>("Assets/ScriptableObjects/Enemies/ShadowStalkerStats.asset");
-        stalkerStats.Configure(35f, 0f, 5.2f, 8f, 1.0f, 12f, 0.75f, 0.15f, 3f);
-        EditorUtility.SetDirty(stalkerStats);
+        var projectileGo = new GameObject("EnemyProjectile");
+        projectileGo.AddComponent<SpriteRenderer>().sprite = CreateSprite("EnemyProjectilePlaceholder", 8, new Color32(150, 60, 230, 255), new Color32(230, 190, 255, 255));
+        var projRb = projectileGo.AddComponent<Rigidbody2D>();
+        projRb.bodyType = RigidbodyType2D.Kinematic;
+        var projCol = projectileGo.AddComponent<CircleCollider2D>();
+        projCol.isTrigger = true;
+        projCol.radius = 0.2f;
+        projectileGo.AddComponent<EnemyProjectile>();
+        var projectilePrefab = SavePrefab(projectileGo).GetComponent<EnemyProjectile>();
 
-        var stalkerPrefab = CreateMeleeEnemyPrefab(
-            "Assets/Prefabs/Enemies/ShadowStalker.prefab",
-            "ShadowStalker",
-            stalkerSprite,
-            stalkerStats,
-            playerSet,
-            diedEvent);
+        var stalker = BuildEnemy("ShadowStalker", new Color32(30, 30, 45, 255), new Color32(235, 60, 60, 255), stalkerStats, diedEvent, playerSet, null);
+        var acolyte = BuildEnemy("VoidAcolyte", new Color32(70, 30, 110, 255), new Color32(120, 230, 255, 255), acolyteStats, diedEvent, playerSet, projectilePrefab);
 
-        // 4. VoidAcolyte (ranged caster)
-        var acolyteStats = LoadOrCreate<EnemyStatsSO>("Assets/ScriptableObjects/Enemies/VoidAcolyteStats.asset");
-        acolyteStats.Configure(45f, 0.1f, 2.4f, 10f, 6.0f, 18f, 1.8f, 0.4f, 2f);
-        EditorUtility.SetDirty(acolyteStats);
-
-        var acolytePrefab = CreateRangedEnemyPrefab(
-            "Assets/Prefabs/Enemies/VoidAcolyte.prefab",
-            "VoidAcolyte",
-            acolyteSprite,
-            acolyteStats,
-            playerSet,
-            diedEvent,
-            projPrefab);
-
-        // 5. Area 2: Sunken Sanctum Encounter & Layout
-        var sanctumEncounter = LoadOrCreate<EncounterConfigSO>("Assets/ScriptableObjects/Dungeon/SunkenSanctumEncounter.asset");
-        sanctumEncounter.SetSpawns(new[]
+        var encounter = LoadOrCreate<EncounterConfigSO>($"{DungeonDir}/SunkenSanctumEncounter.asset");
+        encounter.SetSpawns(new[]
         {
-            new EncounterSpawnEntry(stalkerPrefab, new Vector2(4f, 2f)),
-            new EncounterSpawnEntry(acolytePrefab, new Vector2(6f, -1.5f))
+            new EncounterSpawnEntry(stalker, new Vector2(-2.5f, 1.5f)),
+            new EncounterSpawnEntry(stalker, new Vector2(2.5f, 1.5f)),
+            new EncounterSpawnEntry(acolyte, new Vector2(0f, 3f)),
         });
-        EditorUtility.SetDirty(sanctumEncounter);
+        EditorUtility.SetDirty(encounter);
 
-        var sanctumLayout = LoadOrCreate<DungeonLayoutConfigSO>("Assets/ScriptableObjects/Dungeon/SunkenSanctumLayout.asset");
-        sanctumLayout.Configure(6, new[] { sanctumEncounter }, sanctumEncounter);
-        EditorUtility.SetDirty(sanctumLayout);
+        // RuinedWarden stands in as Area 2 boss until M8.2 adds the second boss.
+        var layout = LoadOrCreate<DungeonLayoutConfigSO>($"{DungeonDir}/SunkenSanctumLayout.asset");
+        layout.Configure(6, new[] { encounter }, bossEncounter);
+        EditorUtility.SetDirty(layout);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
@@ -82,76 +71,82 @@ public static class ContentExpansionSetup
         if (Application.isBatchMode) EditorApplication.Exit(0);
     }
 
-    private static EnemyProjectile CreateProjectilePrefab(string path, Sprite sprite)
+    private static GameObject BuildEnemy(string name, Color32 body, Color32 eye, EnemyStatsSO stats, GameEvent diedEvent,
+        TransformRuntimeSet playerSet, EnemyProjectile projectile)
     {
-        EnsureDir(path);
-        var go = new GameObject("EnemyProjectile");
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = sprite;
-        var col = go.AddComponent<CircleCollider2D>();
-        col.isTrigger = true;
-        col.radius = 0.25f;
-        go.AddComponent<EnemyProjectile>();
-        var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
-        Object.DestroyImmediate(go);
-        return prefab.GetComponent<EnemyProjectile>();
-    }
-
-    private static GameObject CreateMeleeEnemyPrefab(
-        string path, string name, Sprite sprite, EnemyStatsSO stats, TransformRuntimeSet playerSet, GameEvent diedEvent)
-    {
-        EnsureDir(path);
         var go = new GameObject(name);
-        go.AddComponent<SpriteRenderer>().sprite = sprite;
+        go.AddComponent<SpriteRenderer>().sprite = CreateSprite(name + "Placeholder", 16, body, eye);
+
         var rb = go.AddComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
-        go.AddComponent<BoxCollider2D>().size = new Vector2(0.75f, 0.5f);
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+
+        var col = go.AddComponent<BoxCollider2D>();
+        col.size = new Vector2(0.75f, 0.5f);
+        col.offset = new Vector2(0f, -0.25f);
+
+        EnemyAI ai;
+        if (projectile != null)
+        {
+            var ranged = go.AddComponent<RangedEnemyAI>();
+            ranged.ConfigureProjectile(projectile, 7f, 2.5f);
+            ai = ranged;
+        }
+        else
+        {
+            ai = go.AddComponent<EnemyAI>();
+        }
+        ai.Configure(stats, playerSet);
+
         go.AddComponent<HealthComponent>();
         go.AddComponent<DamageFlashFeedback>();
         go.AddComponent<KnockbackReceiver>();
-        go.AddComponent<EnemyAI>().Configure(stats, playerSet);
         go.AddComponent<EnemyLifecycle>().Configure(stats, diedEvent);
-        var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
+        return SavePrefab(go);
+    }
+
+    private static GameObject SavePrefab(GameObject go)
+    {
+        var prefab = PrefabUtility.SaveAsPrefabAsset(go, $"{PrefabDir}/{go.name}.prefab");
         Object.DestroyImmediate(go);
         return prefab;
     }
 
-    private static GameObject CreateRangedEnemyPrefab(
-        string path, string name, Sprite sprite, EnemyStatsSO stats, TransformRuntimeSet playerSet, GameEvent diedEvent, EnemyProjectile projPrefab)
+    private static EnemyStatsSO CreateStats(string name, float hp, float kbResist, float speed, float detect, float range,
+        float damage, float cooldown, float windup, float knockback)
     {
-        EnsureDir(path);
-        var go = new GameObject(name);
-        go.AddComponent<SpriteRenderer>().sprite = sprite;
-        var rb = go.AddComponent<Rigidbody2D>();
-        rb.gravityScale = 0f;
-        rb.freezeRotation = true;
-        go.AddComponent<BoxCollider2D>().size = new Vector2(0.75f, 0.5f);
-        go.AddComponent<HealthComponent>();
-        go.AddComponent<DamageFlashFeedback>();
-        go.AddComponent<KnockbackReceiver>();
-        go.AddComponent<RangedEnemyAI>().Configure(stats, playerSet, projPrefab);
-        go.AddComponent<EnemyLifecycle>().Configure(stats, diedEvent);
-        var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
-        Object.DestroyImmediate(go);
-        return prefab;
+        var stats = LoadOrCreate<EnemyStatsSO>($"{StatsDir}/{name}.asset");
+        stats.Configure(hp, kbResist, speed, detect, range, damage, cooldown, windup, knockback);
+        EditorUtility.SetDirty(stats);
+        return stats;
     }
 
-    private static Sprite EnsureSprite(string path, int size, Color32 body, Color32 accent)
+    private static T LoadOrCreate<T>(string path) where T : ScriptableObject
     {
+        var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+        if (asset != null) return asset;
+        asset = ScriptableObject.CreateInstance<T>();
+        AssetDatabase.CreateAsset(asset, path);
+        return asset;
+    }
+
+    // [PLACEHOLDER] art: outlined square with a two-pixel accent; PixelArtPostprocessor handles import settings.
+    private static Sprite CreateSprite(string name, int size, Color32 body, Color32 accent)
+    {
+        string path = $"{SpriteDir}/{name}.png";
         if (!File.Exists(path))
         {
-            EnsureDir(path);
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            var clear = new Color32(0, 0, 0, 0);
+            var outline = new Color32(20, 14, 24, 255);
+            int lo = size / 4, hi = size - 1 - size / 4;
             for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
             {
-                for (int x = 0; x < size; x++)
-                {
-                    bool inBody = x >= 1 && x <= size - 2 && y >= 1 && y <= size - 2;
-                    bool isCore = x >= size / 3 && x <= (size * 2) / 3 && y >= size / 3 && y <= (size * 2) / 3;
-                    tex.SetPixel(x, y, !inBody ? clear : (isCore ? accent : body));
-                }
+                bool inBody = x >= lo && x <= hi && y >= lo / 2 && y <= hi;
+                bool border = inBody && (x == lo || x == hi || y == lo / 2 || y == hi);
+                bool isAccent = y == hi - size / 4 && (x == lo + 2 || x == hi - 2);
+                tex.SetPixel(x, y, !inBody ? new Color32(0, 0, 0, 0) : border ? outline : isAccent ? accent : body);
             }
             tex.Apply();
             File.WriteAllBytes(path, tex.EncodeToPNG());
@@ -159,23 +154,5 @@ public static class ContentExpansionSetup
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
         }
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
-    }
-
-    private static T LoadOrCreate<T>(string path) where T : ScriptableObject
-    {
-        EnsureDir(path);
-        var asset = AssetDatabase.LoadAssetAtPath<T>(path);
-        if (asset == null)
-        {
-            asset = ScriptableObject.CreateInstance<T>();
-            AssetDatabase.CreateAsset(asset, path);
-        }
-        return asset;
-    }
-
-    private static void EnsureDir(string filePath)
-    {
-        string dir = Path.GetDirectoryName(filePath);
-        if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
     }
 }

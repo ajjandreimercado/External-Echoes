@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: SunkenSanctumEncounter
   m_EditorClassIdentifier: EternalEchoes.Dungeon::EternalEchoes.Dungeon.EncounterConfigSO
   _spawns:
-  - Prefab: {fileID: 2209690803911302377, guid: e1383376b01fddf42aa5a26591874d53, type: 3}
-    Offset: {x: 4, y: 2}
-  - Prefab: {fileID: 471079084603319344, guid: 8d907a87872cad7428c4d1f334e094d3, type: 3}
-    Offset: {x: 6, y: -1.5}
+  - Prefab: {fileID: 3536161623186277580, guid: e92687d651009b5478079144c23dd10b, type: 3}
+    Offset: {x: -2.5, y: 1.5}
+  - Prefab: {fileID: 3536161623186277580, guid: e92687d651009b5478079144c23dd10b, type: 3}
+    Offset: {x: 2.5, y: 1.5}
+  - Prefab: {fileID: 2363789580753575752, guid: 3364f950500b6554599978818122a490, type: 3}
+    Offset: {x: 0, y: 3}

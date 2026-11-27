@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 10400c2b08f49474db86e6a7b17524b2
+guid: b5253ea8dc0eeeb4cabda7c8498aa907
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -116,10 +116,10 @@ TextureImporter:
       name: ShadowStalkerPlaceholder_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 16
-        height: 16
+        x: 3
+        y: 1
+        width: 10
+        height: 12
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

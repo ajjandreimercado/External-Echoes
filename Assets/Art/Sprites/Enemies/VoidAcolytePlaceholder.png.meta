@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 6052e7b987b2d3e4cb5348b3e2c49856
+guid: 33ab99967a60bb841a3a3636537d410f
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -116,10 +116,10 @@ TextureImporter:
       name: VoidAcolytePlaceholder_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 16
-        height: 16
+        x: 3
+        y: 1
+        width: 10
+        height: 12
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
