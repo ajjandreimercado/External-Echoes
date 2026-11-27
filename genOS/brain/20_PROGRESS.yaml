@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M4.4
+current_milestone: M4.5
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Dungeon, Roguelite, Enemies]
+systems_in_scope: [Roguelite, Dungeon]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M4.3 completed successfully. Created EternalEchoes.Roguelite assembly with RunUpgradeSO, UpgradeSelector (distinct 3-choice random selection), and RunUpgradeTracker (in-memory run modifiers cleared on reset). Generated 4 starter RunUpgradeSO assets in Assets/ScriptableObjects/Upgrades/. Verified with 31/31 passing EditMode unit tests. Advanced milestone pointer to M4.4 (First Mini-Boss Archetype & Boss Encounter). Next agent: kickoff M4.4."
+session_summary: "M4.4 completed successfully. Created RuinedWarden mini-boss archetype ([PLACEHOLDER] 24x24 sprite, RuinedWardenStats.asset with 220 HP and 0.65 knockback resistance, MiniBossDiedEvent.asset, RuinedWarden.prefab, and RuinedWardenEncounter.asset) wired into RuinedKingdomLayout.asset. Verified with 32/32 passing EditMode unit tests. Advanced milestone pointer to M4.5 (Expedition Run Lifecycle & Death/Reset Loop). Next agent: kickoff M4.5."

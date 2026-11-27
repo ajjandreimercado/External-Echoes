@@ -15,4 +15,4 @@ MonoBehaviour:
   _totalRooms: 5
   _combatEncounters:
   - {fileID: 11400000, guid: 694f0e3c7a175b44697ff5603f61ec35, type: 2}
-  _miniBossEncounter: {fileID: 11400000, guid: 694f0e3c7a175b44697ff5603f61ec35, type: 2}
+  _miniBossEncounter: {fileID: 11400000, guid: b53bf4f62a4074d49be9524ccca8a52d, type: 2}
