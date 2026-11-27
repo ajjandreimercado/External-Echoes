@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M3
+current_milestone: M4
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Enemies, Combat]
+systems_in_scope: [Dungeon, Roguelite]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M3.4 completed successfully. Placed SkeletonSentinel_1 and SkeletonSentinel_2 into GameScene.unity at safe engagement distances via FirstEncounterSetup.cs. Verified scene composition and Player <-> Enemy combat loop with 25/25 passing EditMode unit tests. All M3 children (M3.1-M3.4) are now done. Awaiting human confirmation to close M3 (Enemies) and begin M4 (Roguelite Loop)."
+session_summary: "M3 (Enemies) completed and confirmed by human (M3.1-M3.4 all done, 25/25 EditMode tests passing). Advanced milestone pointer to M4 (Roguelite Loop). Next agent: kickoff M4 to define M4.x child milestones and begin dungeon/roguelite loop."

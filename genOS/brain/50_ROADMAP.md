@@ -33,12 +33,12 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M2.5 | M2 | done | Melee Attack & Skill Ability |
 | M2.6 | M2 | done | Dodge Roll with i-frames |
 | M2.7 | M2 | done | Mobile Touch Controls & Player HUD |
-| M3 | — | active | Enemies |
+| M3 | — | done | Enemies |
 | M3.1 | M3 | done | Enemy Data Architecture & RuntimeTarget Anchor |
 | M3.2 | M3 | done | Base Enemy AI State Machine & Melee Enemy |
 | M3.3 | M3 | done | Combat Feedback, Hit/Death & Pooling Reset |
 | M3.4 | M3 | done | First Enemy Encounter in GameScene |
-| M4 | — | planned | Roguelite Loop |
+| M4 | — | active | Roguelite Loop |
 | M5 | — | planned | Story |
 | M6 | — | planned | Progression & Save |
 | M7 | — | planned | Mobile Polish |
@@ -173,7 +173,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M2.4, M2.5, M2.6
 
 ### M3 — Enemies
-- **Status:** active
+- **Status:** done
 - **Objective:** Enemy AI, damage, health, combat feedback, first enemy encounter.
 - **Children:** M3.1–M3.4
 - **Done when:** All M3 children are `done` and the human confirms before M4 starts.
@@ -204,7 +204,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M3.3
 
 ### M4 — Roguelite Loop
-- **Status:** planned
+- **Status:** active
 - **Objective:** Dungeon rooms, encounter generation, rewards, upgrade selection, first mini-boss.
 - **Systems:** [[Dungeon]], [[Roguelite]]
 
