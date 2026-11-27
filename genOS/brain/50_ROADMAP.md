@@ -57,7 +57,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M7.1 | M7 | done | Safe-Area Touch UI & Pause Menu |
 | M7.2 | M7 | done | Pooled Audio & SFX Pipeline |
 | M7.3 | M7 | done | Mobile Frame-Rate & Battery Tuning |
-| M7.4 | M7 | active | Full-Game Android APK Verification |
+| M7.4 | M7 | done | Full-Game Android APK Verification |
 | M8 | — | planned | Content Expansion |
 
 ---
@@ -338,7 +338,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M7.2
 
 #### M7.4 — Full-Game Android APK Verification
-- **Status:** active
+- **Status:** done
 - **Objective:** Build and verify updated `EternalEchoes.apk` with all M2–M7 systems.
 - **Completion criteria:** APK builds cleanly, passes `verify_android_build.ps1`, and launches on device if attached.
 - **Dependencies:** M7.1, M7.2, M7.3
