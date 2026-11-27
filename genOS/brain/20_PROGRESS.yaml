@@ -14,10 +14,10 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M1.7
+current_milestone: M1.8
 
 # Active scene or primary file in focus, if any
-current_scene: null
+current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M1.6 completed successfully. Verified Unity Input System package (com.unity.inputsystem@1.20.1) and activeInputHandler: 1. Created Assets/Settings/GameInputActions.inputactions with Player (Move, Attack, Dodge, Skill, Pause) and UI action maps across Keyboard&Mouse, Gamepad, and Touch schemes. Generated C# wrapper Assets/Scripts/Core/GameInputActions.cs via Unity batchmode and verified with tests/verify_input_system.ps1. Documented in Input.md and advanced milestone pointer to M1.7 (Create initial game scene). Next agent: kickoff M1.7."
+session_summary: "M1.7 completed successfully. Created Assets/Scenes/GameScene.unity via InitialSceneSetup.cs with Main Camera (URP 2D, #0D0B14 background, PixelPerfectCamera 16 PPU 320x180 UpscaleRenderTexture), Global Light 2D, and EventSystem (InputSystemUIInputModule bound to GameInputActions). Registered GameScene.unity as primary build scene in EditorBuildSettings.asset and verified zero warnings/errors. Advanced milestone pointer to M1.8 (Verify Android build). Next agent: kickoff M1.8."

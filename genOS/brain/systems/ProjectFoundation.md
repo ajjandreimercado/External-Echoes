@@ -48,7 +48,7 @@ Unity 6 project setup: URP 2D, pixel-art rendering, folder layout, Android build
   - `Prefabs/`: Entity and environment prefabs (`Player`, `Enemies`, `Dungeon`, `UI`, `Audio`)
   - `Art/`: Visual assets (`Animations`, `Materials`, `Tilemaps`, `Sprites/Characters`, `Sprites/Enemies`, `Sprites/Environment`, `Sprites/Items`, `Sprites/UI`)
   - `Audio/`: Sound files (`Music`, `SFX`)
-  - `Scenes/`: Scene files (`SampleScene.unity`)
+  - `Scenes/`: Scene files (`GameScene.unity` [primary build scene], `SampleScene.unity`)
   - `Settings/`: Engine and URP configuration assets
   - `Editor/`: Editor-only tools and import postprocessors
 

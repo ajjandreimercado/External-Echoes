@@ -23,8 +23,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.4 | M1 | done | Configure pixel-art rendering |
 | M1.5 | M1 | done | Organize project folders |
 | M1.6 | M1 | done | Configure Input System |
-| M1.7 | M1 | active | Create initial game scene |
-| M1.8 | M1 | planned | Verify Android build |
+| M1.7 | M1 | done | Create initial game scene |
+| M1.8 | M1 | active | Verify Android build |
 | M2 | — | planned | Player |
 | M3 | — | planned | Enemies |
 | M4 | — | planned | Roguelite Loop |
@@ -95,13 +95,13 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 - **Dependencies:** M1.2
 
 ### M1.7 — Create initial game scene
-- **Status:** active
+- **Status:** done
 - **Objective:** Bootstrap/initial scene with camera configured for pixel art and a 2D global light.
 - **Completion criteria:** Scene plays in Editor with zero console errors.
 - **Dependencies:** M1.4, M1.6
 
 ### M1.8 — Verify Android build
-- **Status:** planned
+- **Status:** active
 - **Objective:** Produce an APK and run it on a device or emulator.
 - **Completion criteria:** App launches in landscape and shows the initial scene.
 - **Dependencies:** M1.3, M1.7
