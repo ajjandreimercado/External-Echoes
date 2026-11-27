@@ -45,6 +45,10 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M4.4 | M4 | done | First Mini-Boss Archetype & Boss Encounter |
 | M4.5 | M4 | done | Expedition Run Lifecycle & Death/Reset Loop |
 | M5 | — | active | Story |
+| M5.1 | M5 | done | Story Flags, Memories & Quest State Registry |
+| M5.2 | M5 | active | Data-Driven Dialogue & Choice Engine |
+| M5.3 | M5 | planned | Collectible Memories & First Narrative Quest |
+| M5.4 | M5 | planned | The Last Haven Hub Scene & NPC Interaction |
 | M6 | — | planned | Progression & Save |
 | M7 | — | planned | Mobile Polish |
 | M8 | — | planned | Content Expansion |
@@ -248,7 +252,33 @@ Children are defined when each phase becomes active.
 ### M5 — Story
 - **Status:** active
 - **Objective:** Hub environment, NPC dialogue, memory collection, story flags, first narrative quest.
+- **Children:** M5.1–M5.4
+- **Done when:** All M5 children are `done` and the human confirms before M6 starts.
 - **Systems:** [[Story]], [[Progression]]
+
+#### M5.1 — Story Flags, Memories & Quest State Registry
+- **Status:** done
+- **Objective:** `StoryStateTracker`, `MemoryFragmentSO`, `QuestDefinitionSO`, and `ExportState`/`ImportState` for persistence.
+- **Completion criteria:** Story flags, memories, and quest stages track and round-trip cleanly in EditMode tests.
+- **Dependencies:** M4
+
+#### M5.2 — Data-Driven Dialogue & Choice Engine
+- **Status:** active
+- **Objective:** `DialogueSequenceSO` (flag-gated choices & rewards) and `DialogueRunner`.
+- **Completion criteria:** Dialogue advances lines, filters choices by story flags, and grants flags on selection.
+- **Dependencies:** M5.1
+
+#### M5.3 — Collectible Memories & First Narrative Quest
+- **Status:** planned
+- **Objective:** `MemoryPickup` world trigger and `Quest_FallenCrown` progression.
+- **Completion criteria:** Collecting a memory in-world unlocks it in `StoryStateTracker` and advances quest state.
+- **Dependencies:** M5.1, M5.2
+
+#### M5.4 — The Last Haven Hub Scene & NPC Interaction
+- **Status:** planned
+- **Objective:** `Assets/Scenes/LastHavenHub.unity` with PixelPerfectCamera, Global Light 2D, Player, Elder NPC, and Expedition Portal.
+- **Completion criteria:** Hub scene loads cleanly and NPC dialogue interaction works.
+- **Dependencies:** M5.2, M5.3
 
 ### M6 — Progression & Save
 - **Status:** planned

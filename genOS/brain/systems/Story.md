@@ -4,7 +4,7 @@
 Dialogue, choices, story flags, quests, memories, and endings integrated into gameplay.
 
 ## Status
-`unstarted`
+`in_progress`
 
 ## Responsibilities
 - NPC dialogue and dialogue choices
@@ -16,7 +16,9 @@ Dialogue, choices, story flags, quests, memories, and endings integrated into ga
 - [[SaveSystem]]
 
 ## Runtime References
-- _TBD_ (no Unity project yet)
+- Assembly: `Assets/Scripts/Story/EternalEchoes.Story.asmdef`
+- Narrative State: `StoryStateTracker.cs` (`StoryStateData` `ExportState`/`ImportState`), `MemoryFragmentSO.cs`, `QuestDefinitionSO.cs`
+- Assets: `Assets/ScriptableObjects/Dialogue/Memory_FirstEcho.asset`, `Assets/ScriptableObjects/Events/MemoryCollectedEvent.asset`
 
 ## Invariants
 - Narrative is delivered through exploration and gameplay, not cutscenes only

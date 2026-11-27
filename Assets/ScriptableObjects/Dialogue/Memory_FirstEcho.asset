@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60a2a1c99d144fa498de5b6621b6956a, type: 3}
+  m_Name: Memory_FirstEcho
+  m_EditorClassIdentifier: EternalEchoes.Story::EternalEchoes.Story.MemoryFragmentSO
+  _memoryId: mem_first_echo
+  _title: Shattered Banner
+  _loreText: A torn violet standard of the Fallen Kingdom, still warm with fading
+    echo light.
+  _grantedStoryFlag: found_first_echo
