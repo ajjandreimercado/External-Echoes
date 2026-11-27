@@ -35,8 +35,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M2.7 | M2 | done | Mobile Touch Controls & Player HUD |
 | M3 | — | active | Enemies |
 | M3.1 | M3 | done | Enemy Data Architecture & RuntimeTarget Anchor |
-| M3.2 | M3 | active | Base Enemy AI State Machine & Melee Enemy |
-| M3.3 | M3 | planned | Combat Feedback, Hit/Death & Pooling Reset |
+| M3.2 | M3 | done | Base Enemy AI State Machine & Melee Enemy |
+| M3.3 | M3 | active | Combat Feedback, Hit/Death & Pooling Reset |
 | M3.4 | M3 | planned | First Enemy Encounter in GameScene |
 | M4 | — | planned | Roguelite Loop |
 | M5 | — | planned | Story |
@@ -186,13 +186,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M2.4
 
 #### M3.2 — Base Enemy AI State Machine & Melee Enemy
-- **Status:** active
+- **Status:** done
 - **Objective:** `EnemyAI` state machine (`Idle`, `Chase`, `WindupAttack`, `Dead`), `[PLACEHOLDER]` 16×16 sprite, and `SkeletonSentinel.prefab`.
 - **Completion criteria:** Enemy detects player via `TransformRuntimeSet`, chases, telegraphs, and executes melee attack.
 - **Dependencies:** M3.1
 
 #### M3.3 — Combat Feedback, Hit/Death & Pooling Reset
-- **Status:** planned
+- **Status:** active
 - **Objective:** Wire `HealthComponent`, `DamageFlashFeedback`, `KnockbackReceiver`, and `ResetEnemy()` pooling hook on Enemy prefab.
 - **Completion criteria:** Enemy takes damage, flashes, receives knockback, dies cleanly, and resets state for pooling.
 - **Dependencies:** M3.2
