@@ -43,7 +43,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M4.2 | M4 | done | Procedural Room Sequence & Dungeon Flow |
 | M4.3 | M4 | done | Temporary Run Upgrades & Random Selection |
 | M4.4 | M4 | done | First Mini-Boss Archetype & Boss Encounter |
-| M4.5 | M4 | active | Expedition Run Lifecycle & Death/Reset Loop |
+| M4.5 | M4 | done | Expedition Run Lifecycle & Death/Reset Loop |
 | M5 | — | planned | Story |
 | M6 | — | planned | Progression & Save |
 | M7 | — | planned | Mobile Polish |
@@ -240,7 +240,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M4.1, M4.2
 
 #### M4.5 — Expedition Run Lifecycle & Death/Reset Loop
-- **Status:** active
+- **Status:** done
 - **Objective:** `ExpeditionManager` (run start, room progression, `PlayerDiedEvent` / victory reset).
 - **Completion criteria:** Death or victory resets run state cleanly without touching persistent data.
 - **Dependencies:** M4.2, M4.3, M4.4

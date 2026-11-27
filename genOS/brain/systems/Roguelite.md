@@ -18,6 +18,7 @@ Run lifecycle: expedition start/reset, rewards, and temporary run upgrades.
 ## Runtime References
 - Assembly: `Assets/Scripts/Roguelite/EternalEchoes.Roguelite.asmdef`
 - Temporary Upgrades: `RunUpgradeSO.cs`, `UpgradeSelector.cs`, `RunUpgradeTracker.cs`
+- Expedition Lifecycle: `ExpeditionManager.cs`, `Assets/ScriptableObjects/Variables/RunCurrency.asset`
 - Starter Assets: `Assets/ScriptableObjects/Upgrades/` (`EchoingEdge`, `PhantomStride`, `IronResolve`, `EndlessBreath`)
 
 ## Invariants

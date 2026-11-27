@@ -2,7 +2,8 @@
     "name": "EternalEchoes.Roguelite",
     "rootNamespace": "EternalEchoes.Roguelite",
     "references": [
-        "EternalEchoes.Core"
+        "EternalEchoes.Core",
+        "EternalEchoes.Dungeon"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
