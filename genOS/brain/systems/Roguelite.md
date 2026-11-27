@@ -4,7 +4,7 @@
 Run lifecycle: expedition start/reset, rewards, and temporary run upgrades.
 
 ## Status
-`unstarted`
+`in_progress`
 
 ## Responsibilities
 - Expedition start, death and reset
@@ -16,7 +16,9 @@ Run lifecycle: expedition start/reset, rewards, and temporary run upgrades.
 - [[SaveSystem]]
 
 ## Runtime References
-- _TBD_ (no Unity project yet)
+- Assembly: `Assets/Scripts/Roguelite/EternalEchoes.Roguelite.asmdef`
+- Temporary Upgrades: `RunUpgradeSO.cs`, `UpgradeSelector.cs`, `RunUpgradeTracker.cs`
+- Starter Assets: `Assets/ScriptableObjects/Upgrades/` (`EchoingEdge`, `PhantomStride`, `IronResolve`, `EndlessBreath`)
 
 ## Invariants
 - Run state is discarded on expedition end

@@ -8,6 +8,7 @@
         "EternalEchoes.UI",
         "EternalEchoes.Enemies",
         "EternalEchoes.Dungeon",
+        "EternalEchoes.Roguelite",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",

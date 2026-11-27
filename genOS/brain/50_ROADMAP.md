@@ -41,8 +41,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M4 | — | active | Roguelite Loop |
 | M4.1 | M4 | done | Enemy Object Pool & Encounter Wave Config |
 | M4.2 | M4 | done | Procedural Room Sequence & Dungeon Flow |
-| M4.3 | M4 | active | Temporary Run Upgrades & Random Selection |
-| M4.4 | M4 | planned | First Mini-Boss Archetype & Boss Encounter |
+| M4.3 | M4 | done | Temporary Run Upgrades & Random Selection |
+| M4.4 | M4 | active | First Mini-Boss Archetype & Boss Encounter |
 | M4.5 | M4 | planned | Expedition Run Lifecycle & Death/Reset Loop |
 | M5 | — | planned | Story |
 | M6 | — | planned | Progression & Save |
@@ -228,13 +228,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M4.1
 
 #### M4.3 — Temporary Run Upgrades & Random Selection
-- **Status:** active
+- **Status:** done
 - **Objective:** `RunUpgradeSO`, `RunUpgradeTracker` (run-only modifiers), and 3-choice random upgrade selector.
 - **Completion criteria:** Random upgrade selection picks distinct upgrades and applies/clears run modifiers cleanly.
 - **Dependencies:** M4.2
 
 #### M4.4 — First Mini-Boss Archetype & Boss Encounter
-- **Status:** planned
+- **Status:** active
 - **Objective:** `RuinedWardenStats.asset`, `[PLACEHOLDER]` sprite, `RuinedWarden.prefab`, and Boss encounter config.
 - **Completion criteria:** Mini-boss spawns in Boss room, fights player, and fires victory event on death.
 - **Dependencies:** M4.1, M4.2
