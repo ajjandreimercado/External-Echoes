@@ -50,6 +50,9 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M5.3 | M5 | done | Collectible Memories & First Narrative Quest |
 | M5.4 | M5 | done | The Last Haven Hub Scene & NPC Interaction |
 | M6 | — | active | Progression & Save |
+| M6.1 | M6 | done | Local Offline Save System |
+| M6.2 | M6 | active | Permanent Upgrades & Unlockable Equipment |
+| M6.3 | M6 | planned | Progression & Save Integration |
 | M7 | — | planned | Mobile Polish |
 | M8 | — | planned | Content Expansion |
 
@@ -283,7 +286,27 @@ Children are defined when each phase becomes active.
 ### M6 — Progression & Save
 - **Status:** active
 - **Objective:** Permanent upgrades, equipment, unlockables, save system.
+- **Children:** M6.1–M6.3
+- **Done when:** All M6 children are `done` and the human confirms before M7 starts.
 - **Systems:** [[Progression]], [[SaveSystem]]
+
+#### M6.1 — Local Offline Save System
+- **Status:** done
+- **Objective:** `EternalEchoes.SaveSystem` (`PersistentSaveData`, atomic `JsonSaveStorage`).
+- **Completion criteria:** Save, load, and delete round-trip cleanly offline without run-state contamination.
+- **Dependencies:** M5
+
+#### M6.2 — Permanent Upgrades & Unlockable Equipment
+- **Status:** active
+- **Objective:** `PermanentUpgradeSO`, `EquipmentItemSO`, and `ProgressionManager`.
+- **Completion criteria:** Currency purchases upgrade levels and unlocks/equips equipment cleanly.
+- **Dependencies:** M6.1
+
+#### M6.3 — Progression & Save Integration
+- **Status:** planned
+- **Objective:** `GamePersistenceCoordinator` bridging `ProgressionManager` + `StoryStateTracker` ↔ `JsonSaveStorage`.
+- **Completion criteria:** Full persistent state round-trips through JSON storage in EditMode tests.
+- **Dependencies:** M5.1, M6.2
 
 ### M7 — Mobile Polish
 - **Status:** planned

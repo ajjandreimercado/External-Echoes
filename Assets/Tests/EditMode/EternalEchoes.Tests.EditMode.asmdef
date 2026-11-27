@@ -10,6 +10,7 @@
         "EternalEchoes.Dungeon",
         "EternalEchoes.Roguelite",
         "EternalEchoes.Story",
+        "EternalEchoes.SaveSystem",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",

@@ -4,7 +4,7 @@
 Reliable local offline persistence with persistent data separated from run data.
 
 ## Status
-`unstarted`
+`in_progress`
 
 ## Responsibilities
 - Persistent data: story progress, memories, permanent upgrades, unlocks, NPC/quest flags, settings
@@ -14,7 +14,8 @@ Reliable local offline persistence with persistent data separated from run data.
 - none
 
 ## Runtime References
-- _TBD_ (no Unity project yet)
+- Assembly: `Assets/Scripts/SaveSystem/EternalEchoes.SaveSystem.asmdef`
+- Storage & Schema: `PersistentSaveData.cs`, `JsonSaveStorage.cs` (`Application.persistentDataPath/eternal_echoes_save.json`)
 
 ## Invariants
 - Persistent and temporary (run) data are stored and reset separately

@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M6
+current_milestone: M6.2
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/LastHavenHub.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M5 (Story) completed and confirmed by human (M5.1-M5.4 all done, 37/37 EditMode tests passing). Advanced milestone pointer to M6 (Progression & Save). Next agent: kickoff M6 to define M6.x child milestones and begin permanent progression & offline save system."
+session_summary: "M6.1 completed successfully. Defined M6.1-M6.3 child milestones in 50_ROADMAP.md. Created EternalEchoes.SaveSystem assembly with PersistentSaveData (persistent-only schema) and atomic JsonSaveStorage. Verified with 38/38 passing EditMode unit tests. Advanced milestone pointer to M6.2 (Permanent Upgrades & Unlockable Equipment). Next agent: kickoff M6.2."
