@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M1.4
+current_milestone: M1.5
 
 # Active scene or primary file in focus, if any
 current_scene: null
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M1.3 completed successfully. Configured Android mobile build settings via Editor utility: switched active target to Android, set package identifier to com.eternalechoes.game, locked orientation to landscape only, set Min SDK to API 26 (Android 8.0), configured IL2CPP scripting backend and ARM64/ARMv7 architecture support. Documented settings in ProjectFoundation and advanced milestone pointer to M1.4 (Configure pixel-art rendering). Next agent: kickoff M1.4."
+session_summary: "M1.4 completed successfully. Established 16 PPU pixel-art import pipeline via AssetPostprocessor (Point filter, uncompressed, mipmaps disabled, alpha transparency). Verified automatic sprite import on 16x16 test sprite. Configured PixelPerfectCamera on Main Camera in SampleScene (refResolution 320x180, 16 PPU, upscaleRT, pixelSnapping). Documented settings in ProjectFoundation and advanced milestone pointer to M1.5 (Organize project folders). Next agent: kickoff M1.5."

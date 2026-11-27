@@ -20,8 +20,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.1 | M1 | done | Install Unity 6 LTS + Android modules |
 | M1.2 | M1 | done | Create Universal 2D (URP) project + Git |
 | M1.3 | M1 | done | Configure Android build settings |
-| M1.4 | M1 | active | Configure pixel-art rendering |
-| M1.5 | M1 | planned | Organize project folders |
+| M1.4 | M1 | done | Configure pixel-art rendering |
+| M1.5 | M1 | active | Organize project folders |
 | M1.6 | M1 | planned | Configure Input System |
 | M1.7 | M1 | planned | Create initial game scene |
 | M1.8 | M1 | planned | Verify Android build |
@@ -77,13 +77,13 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 - **Dependencies:** M1.2
 
 ### M1.4 — Configure pixel-art rendering
-- **Status:** active
+- **Status:** done
 - **Objective:** Pixel Perfect Camera, sprite import preset (point filter, no compression, agreed PPU), reference resolution.
 - **Completion criteria:** Test sprite renders crisp without shimmer at multiple aspect ratios.
 - **Dependencies:** M1.2
 
 ### M1.5 — Organize project folders
-- **Status:** planned
+- **Status:** active
 - **Objective:** Create the Assets/ folder structure from [[00_PROJECT]].
 - **Completion criteria:** Folders exist and are committed.
 - **Dependencies:** M1.2

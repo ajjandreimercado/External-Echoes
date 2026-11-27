@@ -28,6 +28,20 @@ Unity 6 project setup: URP 2D, pixel-art rendering, folder layout, Android build
   - Target API Level: Automatic (highest installed SDK)
   - Scripting Backend: IL2CPP (`ScriptingImplementation.IL2CPP`)
   - Target Architectures: ARM64 + ARMv7 (Google Play 64-bit compliant)
+- Pixel-Art Rendering Configuration:
+  - Standard Pixels Per Unit (PPU): 16 (16x16 pixels = 1 Unity world unit)
+  - Automatic Sprite Import (`Assets/Editor/PixelArtPostprocessor.cs`):
+    - Texture Type: Sprite (2D and UI)
+    - Filter Mode: Point (no filter)
+    - Compression: Uncompressed
+    - Mipmaps: Disabled
+    - Alpha Is Transparency: Enabled
+  - Camera Configuration (`SampleScene.unity`):
+    - Component: `PixelPerfectCamera` (URP 2D)
+    - Assets PPU: 16
+    - Reference Resolution: 320 x 180 (16:9 landscape base)
+    - Upscale Render Texture: Enabled
+    - Pixel Snapping: Enabled
 
 ## Invariants
 - Project must build for Android at all times after M1
