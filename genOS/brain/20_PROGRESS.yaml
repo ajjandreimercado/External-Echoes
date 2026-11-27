@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M5.3
+current_milestone: M5.4
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M5.2 completed successfully. Created DialogueSequenceSO and DialogueRunner (UI-decoupled dialogue & flag-gated choice branching). Generated Elder_HavenGreeting.asset. Verified with 35/35 passing EditMode unit tests. Advanced milestone pointer to M5.3 (Collectible Memories & First Narrative Quest). Next agent: kickoff M5.3."
+session_summary: "M5.3 completed successfully. Created MemoryPickup.cs, [PLACEHOLDER] MemoryOrbPlaceholder.png, Quest_FallenCrown.asset, and MemoryEchoPickup.prefab. Verified with 36/36 passing EditMode unit tests. Advanced milestone pointer to M5.4 (The Last Haven Hub Scene & NPC Interaction). Next agent: kickoff M5.4."

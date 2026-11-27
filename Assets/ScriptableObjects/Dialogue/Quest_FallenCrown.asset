@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3017d6f00bd74a64c9240efa12599942, type: 3}
+  m_Name: Quest_FallenCrown
+  m_EditorClassIdentifier: EternalEchoes.Story::EternalEchoes.Story.QuestDefinitionSO
+  _questId: quest_fallen_crown
+  _title: Echoes of the Fallen Crown
+  _steps:
+  - Recover the Shattered Banner memory in the ruins.
+  - Speak with Elder Veylan in The Last Haven.
+  - Defeat the Ruined Warden.
