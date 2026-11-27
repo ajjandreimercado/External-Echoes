@@ -26,6 +26,13 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.7 | M1 | done | Create initial game scene |
 | M1.8 | M1 | done | Verify Android build |
 | M2 | — | active | Player |
+| M2.1 | M2 | done | ScriptableObject Core Primitives & InputReader |
+| M2.2 | M2 | active | Player 8-Directional Movement & Camera Follow |
+| M2.3 | M2 | planned | Player Sprite & Animation State Machine |
+| M2.4 | M2 | planned | Health, Stamina & Damage/Death Foundation |
+| M2.5 | M2 | planned | Melee Attack & Skill Ability |
+| M2.6 | M2 | planned | Dodge Roll with i-frames |
+| M2.7 | M2 | planned | Mobile Touch Controls & Player HUD |
 | M3 | — | planned | Enemies |
 | M4 | — | planned | Roguelite Loop |
 | M5 | — | planned | Story |
@@ -115,7 +122,51 @@ Children are defined when each phase becomes active.
 ### M2 — Player
 - **Status:** active
 - **Objective:** Movement, camera, animations, combat, dodge, mobile controls.
+- **Children:** M2.1–M2.7
+- **Done when:** All M2 children are `done` and the human confirms before M3 starts.
 - **Systems:** [[Movement]], [[Combat]], [[Input]], [[UI]]
+
+#### M2.1 — ScriptableObject Core Primitives & InputReader
+- **Status:** done
+- **Objective:** Foundational SO primitives (`FloatVariable`, `GameEvent`, `GameEventListener`) and `InputReader` SO bridging `GameInputActions` to decoupled events.
+- **Completion criteria:** Core assembly compiles; EditMode unit tests pass.
+- **Dependencies:** M1.6
+
+#### M2.2 — Player 8-Directional Movement & Camera Follow
+- **Status:** active
+- **Objective:** Player prefab, `PlayerMovement` (Rigidbody2D 8-directional), `PlayerStatsSO`, and pixel-snapped camera follow.
+- **Completion criteria:** Player moves smoothly in 8 directions and camera follows without pixel shimmer.
+- **Dependencies:** M2.1, M1.7
+
+#### M2.3 — Player Sprite & Animation State Machine
+- **Status:** planned
+- **Objective:** Temporary labelled 16×16 sprite sheet, `AnimatorController` (`Idle`, `Walk`, `Attack`, `Dodge`, `Hurt`, `Dead`), and `PlayerAnimator`.
+- **Completion criteria:** Movement and state transitions drive animations cleanly.
+- **Dependencies:** M2.2
+
+#### M2.4 — Health, Stamina & Damage/Death Foundation
+- **Status:** planned
+- **Objective:** `IDamageable`, `HealthComponent`, `StaminaComponent`, SO HUD channels, damage flash feedback, and death/respawn handling.
+- **Completion criteria:** Health/stamina update SO channels; taking lethal damage triggers death event.
+- **Dependencies:** M2.1, M2.2
+
+#### M2.5 — Melee Attack & Skill Ability
+- **Status:** planned
+- **Objective:** `PlayerCombat` (cooldown-gated melee hitbox, knockback) and base stamina-consuming Skill ability.
+- **Completion criteria:** Attack and Skill trigger on input, respect cooldowns/stamina, and deal damage to `IDamageable` targets.
+- **Dependencies:** M2.3, M2.4
+
+#### M2.6 — Dodge Roll with i-frames
+- **Status:** planned
+- **Objective:** `PlayerDodge` directional dash with stamina cost, cooldown, and temporary invulnerability frames.
+- **Completion criteria:** Dodge grants i-frames for configured duration and respects cooldown/stamina.
+- **Dependencies:** M2.2, M2.4
+
+#### M2.7 — Mobile Touch Controls & Player HUD
+- **Status:** planned
+- **Objective:** Landscape UI `Canvas`, left virtual joystick (`OnScreenStick`), touch action buttons (`Attack`, `Dodge`, `Skill`, `Pause`), and Health/Energy HUD bars bound to SO variables.
+- **Completion criteria:** Touch controls drive player actions on Android; HUD reflects SO values with zero gameplay logic in UI scripts.
+- **Dependencies:** M2.4, M2.5, M2.6
 
 ### M3 — Enemies
 - **Status:** planned
