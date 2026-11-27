@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M1.8
+current_milestone: M1
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M1.8 APK build & binary verification completed: created Assets/Editor/AndroidBuildPipeline.cs, built Builds/Android/EternalEchoes.apk (68,326,486 bytes) via Unity 6.3 LTS batchmode (ExitCode 0), and verified com.eternalechoes.game, minSdkVersion 26, and arm64-v8a/armeabi-v7a native libraries via tests/verify_android_build.ps1. Live device/emulator launch not yet run (0 adb devices attached). Next: connect an Android device or emulator and run tests/verify_android_build.ps1 to verify live launch, then confirm M1 completion to advance to M2."
+session_summary: "M1.8 completed and verified on physical Android device (TECNO LJ6, Android OS 16 / API 36, PID 10331, arm64-v8a IL2CPP). All M1 children (M1.1-M1.8) are now done. Awaiting human confirmation to close M1 (Project Foundation) and begin M2 (Player)."

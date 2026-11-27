@@ -4,7 +4,7 @@
 Unity 6 project setup: URP 2D, pixel-art rendering, folder layout, Android build configuration.
 
 ## Status
-`in_progress`
+`complete`
 
 ## Responsibilities
 - Project/URP 2D renderer configuration
