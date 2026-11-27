@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M1
+current_milestone: M2
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [ProjectFoundation]
+systems_in_scope: [Movement, Combat, Input, UI]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M1.8 completed and verified on physical Android device (TECNO LJ6, Android OS 16 / API 36, PID 10331, arm64-v8a IL2CPP). All M1 children (M1.1-M1.8) are now done. Awaiting human confirmation to close M1 (Project Foundation) and begin M2 (Player)."
+session_summary: "M1 (Project Foundation) completed and confirmed by human (landscape display verified on TECNO LJ6). Advanced milestone pointer to M2 (Player). Note: 60_AGENTS.md defers technical-artist to M2, so consider running 'kickoff workforce' or 'kickoff M2' to define M2.x child milestones and begin player implementation."

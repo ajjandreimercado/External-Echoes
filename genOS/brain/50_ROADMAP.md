@@ -16,7 +16,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 
 | ID | Parent | Status | Title |
 |----|--------|--------|-------|
-| M1 | — | active | Project Foundation |
+| M1 | — | done | Project Foundation |
 | M1.1 | M1 | done | Install Unity 6 LTS + Android modules |
 | M1.2 | M1 | done | Create Universal 2D (URP) project + Git |
 | M1.3 | M1 | done | Configure Android build settings |
@@ -25,7 +25,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.6 | M1 | done | Configure Input System |
 | M1.7 | M1 | done | Create initial game scene |
 | M1.8 | M1 | done | Verify Android build |
-| M2 | — | planned | Player |
+| M2 | — | active | Player |
 | M3 | — | planned | Enemies |
 | M4 | — | planned | Roguelite Loop |
 | M5 | — | planned | Story |
@@ -43,7 +43,7 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 
 ## M1 — Project Foundation
 
-- **Status:** active
+- **Status:** done
 - **Objective:** A clean, correctly configured Unity 6 URP 2D project that builds for Android, ready for gameplay work.
 - **Success criteria:**
   - Unity 6 LTS installed with Android Build Support (SDK/NDK, OpenJDK).
@@ -113,7 +113,7 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 Children are defined when each phase becomes active.
 
 ### M2 — Player
-- **Status:** planned
+- **Status:** active
 - **Objective:** Movement, camera, animations, combat, dodge, mobile controls.
 - **Systems:** [[Movement]], [[Combat]], [[Input]], [[UI]]
 
