@@ -46,8 +46,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M4.5 | M4 | done | Expedition Run Lifecycle & Death/Reset Loop |
 | M5 | — | active | Story |
 | M5.1 | M5 | done | Story Flags, Memories & Quest State Registry |
-| M5.2 | M5 | active | Data-Driven Dialogue & Choice Engine |
-| M5.3 | M5 | planned | Collectible Memories & First Narrative Quest |
+| M5.2 | M5 | done | Data-Driven Dialogue & Choice Engine |
+| M5.3 | M5 | active | Collectible Memories & First Narrative Quest |
 | M5.4 | M5 | planned | The Last Haven Hub Scene & NPC Interaction |
 | M6 | — | planned | Progression & Save |
 | M7 | — | planned | Mobile Polish |
@@ -263,13 +263,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M4
 
 #### M5.2 — Data-Driven Dialogue & Choice Engine
-- **Status:** active
+- **Status:** done
 - **Objective:** `DialogueSequenceSO` (flag-gated choices & rewards) and `DialogueRunner`.
 - **Completion criteria:** Dialogue advances lines, filters choices by story flags, and grants flags on selection.
 - **Dependencies:** M5.1
 
 #### M5.3 — Collectible Memories & First Narrative Quest
-- **Status:** planned
+- **Status:** active
 - **Objective:** `MemoryPickup` world trigger and `Quest_FallenCrown` progression.
 - **Completion criteria:** Collecting a memory in-world unlocks it in `StoryStateTracker` and advances quest state.
 - **Dependencies:** M5.1, M5.2

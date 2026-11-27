@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00c6c328733e28c43b3bc7877292c705, type: 3}
+  m_Name: Elder_HavenGreeting
+  m_EditorClassIdentifier: EternalEchoes.Story::EternalEchoes.Story.DialogueSequenceSO
+  _sequenceId: elder_haven_greeting
+  _lines:
+  - Speaker: Elder Veylan
+    Text: Another cycle turns, warrior. What did you uncover in the ruins?
+    NextLineIndex: -1
+    Choices:
+    - ChoiceText: Show the Shattered Banner.
+      RequiredFlag: found_first_echo
+      GrantedFlag: elder_acknowledged_echo
+      TargetLineIndex: 1
+    - ChoiceText: I will return soon.
+      RequiredFlag: 
+      GrantedFlag: 
+      TargetLineIndex: -1
+  - Speaker: Elder Veylan
+    Text: The Fallen Crown's crest... Seek the Ruined Warden in the deep halls.
+    NextLineIndex: -1
+    Choices: []

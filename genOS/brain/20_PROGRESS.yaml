@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M5.2
+current_milestone: M5.3
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M5.1 completed successfully. Defined M5.1-M5.4 child milestones in 50_ROADMAP.md. Created EternalEchoes.Story assembly with MemoryFragmentSO, QuestDefinitionSO, and StoryStateTracker (with ExportState/ImportState for M6 SaveSystem). Generated Memory_FirstEcho.asset and MemoryCollectedEvent.asset. Verified with 34/34 passing EditMode unit tests. Advanced milestone pointer to M5.2 (Data-Driven Dialogue & Choice Engine). Next agent: kickoff M5.2."
+session_summary: "M5.2 completed successfully. Created DialogueSequenceSO and DialogueRunner (UI-decoupled dialogue & flag-gated choice branching). Generated Elder_HavenGreeting.asset. Verified with 35/35 passing EditMode unit tests. Advanced milestone pointer to M5.3 (Collectible Memories & First Narrative Quest). Next agent: kickoff M5.3."

@@ -18,7 +18,8 @@ Dialogue, choices, story flags, quests, memories, and endings integrated into ga
 ## Runtime References
 - Assembly: `Assets/Scripts/Story/EternalEchoes.Story.asmdef`
 - Narrative State: `StoryStateTracker.cs` (`StoryStateData` `ExportState`/`ImportState`), `MemoryFragmentSO.cs`, `QuestDefinitionSO.cs`
-- Assets: `Assets/ScriptableObjects/Dialogue/Memory_FirstEcho.asset`, `Assets/ScriptableObjects/Events/MemoryCollectedEvent.asset`
+- Dialogue Engine: `DialogueSequenceSO.cs`, `DialogueRunner.cs`
+- Assets: `Assets/ScriptableObjects/Dialogue/Memory_FirstEcho.asset`, `Elder_HavenGreeting.asset`, `Assets/ScriptableObjects/Events/MemoryCollectedEvent.asset`
 
 ## Invariants
 - Narrative is delivered through exploration and gameplay, not cutscenes only
