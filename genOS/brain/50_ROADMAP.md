@@ -38,13 +38,13 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M3.2 | M3 | done | Base Enemy AI State Machine & Melee Enemy |
 | M3.3 | M3 | done | Combat Feedback, Hit/Death & Pooling Reset |
 | M3.4 | M3 | done | First Enemy Encounter in GameScene |
-| M4 | — | active | Roguelite Loop |
+| M4 | — | done | Roguelite Loop |
 | M4.1 | M4 | done | Enemy Object Pool & Encounter Wave Config |
 | M4.2 | M4 | done | Procedural Room Sequence & Dungeon Flow |
 | M4.3 | M4 | done | Temporary Run Upgrades & Random Selection |
 | M4.4 | M4 | done | First Mini-Boss Archetype & Boss Encounter |
 | M4.5 | M4 | done | Expedition Run Lifecycle & Death/Reset Loop |
-| M5 | — | planned | Story |
+| M5 | — | active | Story |
 | M6 | — | planned | Progression & Save |
 | M7 | — | planned | Mobile Polish |
 | M8 | — | planned | Content Expansion |
@@ -209,7 +209,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M3.3
 
 ### M4 — Roguelite Loop
-- **Status:** active
+- **Status:** done
 - **Objective:** Dungeon rooms, encounter generation, rewards, upgrade selection, first mini-boss.
 - **Children:** M4.1–M4.5
 - **Done when:** All M4 children are `done` and the human confirms before M5 starts.
@@ -246,7 +246,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M4.2, M4.3, M4.4
 
 ### M5 — Story
-- **Status:** planned
+- **Status:** active
 - **Objective:** Hub environment, NPC dialogue, memory collection, story flags, first narrative quest.
 - **Systems:** [[Story]], [[Progression]]
 
