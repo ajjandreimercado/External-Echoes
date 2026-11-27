@@ -4,6 +4,7 @@
     "references": [
         "EternalEchoes.Core",
         "EternalEchoes.Movement",
+        "EternalEchoes.Combat",
         "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

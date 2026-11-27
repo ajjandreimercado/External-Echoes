@@ -4,7 +4,7 @@
 Damage, hit detection, cooldowns, knockback, skills, and combat feedback shared by player and enemies.
 
 ## Status
-`unstarted`
+`in_progress`
 
 ## Responsibilities
 - Health and stamina/energy
@@ -17,10 +17,14 @@ Damage, hit detection, cooldowns, knockback, skills, and combat feedback shared 
 - [[Movement]]
 
 ## Runtime References
-- _TBD_ (no Unity project yet)
+- Assembly: `Assets/Scripts/Combat/EternalEchoes.Combat.asmdef`
+- Contracts & Components: `IDamageable.cs`, `HealthComponent.cs`, `StaminaComponent.cs`, `DamageFlashFeedback.cs`
+- ScriptableObject Channels: `Assets/ScriptableObjects/Variables/PlayerCurrentHealth.asset`, `PlayerMaxHealth.asset`, `PlayerCurrentStamina.asset`, `PlayerMaxStamina.asset`, `Assets/ScriptableObjects/Events/PlayerDiedEvent.asset`
+- Wired on `Assets/Prefabs/Player/Player.prefab`
 
 ## Invariants
-- _TBD_
+- Health/stamina state changes sync to `FloatVariable` SOs so HUD never couples directly to `Player`
+- `HealthComponent.IsInvulnerable` gates incoming damage cleanly for i-frames (M2.6)
 
 ## Notes
 - Category: gameplay

@@ -15,6 +15,9 @@ GameObject:
   - component: {fileID: 8075090643220804565}
   - component: {fileID: 8590781093430969262}
   - component: {fileID: 7053279847060488497}
+  - component: {fileID: 488823883879856035}
+  - component: {fileID: 6728389736016596040}
+  - component: {fileID: 4510865447970121702}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -217,3 +220,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4c0b427b5898974aa1b2b5477916bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EternalEchoes.Movement::EternalEchoes.Movement.PlayerAnimator
+--- !u!114 &488823883879856035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7091115f0e3d86d47845e9d705280caf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.HealthComponent
+  _maxHealth: 100
+  _currentHealthVar: {fileID: 11400000, guid: 5247b3b15c605994dbab39708eb9d6d5, type: 2}
+  _maxHealthVar: {fileID: 11400000, guid: f064aed3e82472c498a0fb0b03e235be, type: 2}
+  _onDamagedEvent: {fileID: 0}
+  _onDiedEvent: {fileID: 11400000, guid: b3a541b3757ec74458468b167588c50d, type: 2}
+--- !u!114 &6728389736016596040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 057dc42bb7ced684dbfb284ff25b6c7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.StaminaComponent
+  _maxStamina: 100
+  _regenPerSecond: 20
+  _regenDelay: 0.6
+  _currentStaminaVar: {fileID: 11400000, guid: 1e5d2d622e0ab8b45ac918a35e1df4fa, type: 2}
+  _maxStaminaVar: {fileID: 11400000, guid: e8264fb431eaf3042ac727cf4acb5b9a, type: 2}
+--- !u!114 &4510865447970121702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04272282d909de45be5047848659acc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.DamageFlashFeedback
+  _flashColor: {r: 1, g: 0.35, b: 0.4, a: 1}
+  _flashDuration: 0.1
