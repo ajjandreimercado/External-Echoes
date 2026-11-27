@@ -4,7 +4,7 @@
 Permanent upgrades, unlockable equipment/weapons, and the hub (The Last Haven).
 
 ## Status
-`in_progress`
+`complete`
 
 ## Responsibilities
 - Permanent upgrades
@@ -17,7 +17,7 @@ Permanent upgrades, unlockable equipment/weapons, and the hub (The Last Haven).
 
 ## Runtime References
 - Assembly: `Assets/Scripts/Progression/EternalEchoes.Progression.asmdef`
-- Meta-Progression: `PermanentUpgradeSO.cs`, `EquipmentItemSO.cs`, `ProgressionManager.cs`
+- Meta-Progression: `PermanentUpgradeSO.cs`, `EquipmentItemSO.cs`, `ProgressionManager.cs`, `GamePersistenceCoordinator.cs`
 - Assets: `Assets/ScriptableObjects/Upgrades/Perm_Vitality.asset`, `Perm_Might.asset`, `Assets/ScriptableObjects/Items/Weapon_IronSword.asset`, `Weapon_EchoBlade.asset`
 
 ## Invariants

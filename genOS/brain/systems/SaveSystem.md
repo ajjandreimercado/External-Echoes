@@ -4,7 +4,7 @@
 Reliable local offline persistence with persistent data separated from run data.
 
 ## Status
-`in_progress`
+`complete`
 
 ## Responsibilities
 - Persistent data: story progress, memories, permanent upgrades, unlocks, NPC/quest flags, settings

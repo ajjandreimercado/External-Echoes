@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M6.3
+current_milestone: M6
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/LastHavenHub.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M6.2 completed successfully. Created EternalEchoes.Progression assembly with PermanentUpgradeSO, EquipmentItemSO, and ProgressionManager (Echo Shards, upgrade purchases, weapon unlocks/equip, ExportToSaveData/ImportFromSaveData). Generated Perm_Vitality, Perm_Might, Weapon_IronSword, and Weapon_EchoBlade assets. Verified with 39/39 passing EditMode unit tests. Advanced milestone pointer to M6.3 (Progression & Save Integration). Next agent: kickoff M6.3."
+session_summary: "M6.3 completed successfully. Created GamePersistenceCoordinator bridging ProgressionManager and StoryStateTracker with offline JsonSaveStorage. Verified full persistent save/load round-trip with 40/40 passing EditMode unit tests. All M6 children (M6.1-M6.3) are now done. Awaiting human confirmation to close M6 (Progression & Save) and begin M7 (Mobile Polish)."

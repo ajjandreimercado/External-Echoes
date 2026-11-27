@@ -3,7 +3,8 @@
     "rootNamespace": "EternalEchoes.Progression",
     "references": [
         "EternalEchoes.Core",
-        "EternalEchoes.SaveSystem"
+        "EternalEchoes.SaveSystem",
+        "EternalEchoes.Story"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
