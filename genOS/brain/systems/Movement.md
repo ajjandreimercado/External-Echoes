@@ -4,7 +4,7 @@
 Player 8-directional movement, dodge, and top-down camera follow.
 
 ## Status
-`in_progress`
+`complete`
 
 ## Responsibilities
 - 8-directional movement

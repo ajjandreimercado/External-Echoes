@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M2
+current_milestone: M3
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [UI, Input, Combat, Movement]
+systems_in_scope: [Enemies, Combat]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M2.7 completed successfully. Created EternalEchoes.UI assembly, ResourceBarUI.cs (presentation-only FloatVariable bar), and PlayerHUDCanvas.prefab (1280x720 landscape CanvasScaler, OnScreenStick left joystick, Attack/Dodge/Skill/Pause OnScreenButtons, Health & Stamina bars), and wired into GameScene.unity. Verified with 18/18 passing EditMode unit tests. All M2 children (M2.1-M2.7) are now done. Awaiting human confirmation to close M2 (Player) and begin M3 (Enemies)."
+session_summary: "M2 (Player) completed and confirmed by human (M2.1-M2.7 all done, 18/18 EditMode tests passing). Advanced milestone pointer to M3 (Enemies). Next agent: kickoff M3 to define M3.x child milestones and begin enemy architecture."

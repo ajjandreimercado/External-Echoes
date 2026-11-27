@@ -25,7 +25,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.6 | M1 | done | Configure Input System |
 | M1.7 | M1 | done | Create initial game scene |
 | M1.8 | M1 | done | Verify Android build |
-| M2 | — | active | Player |
+| M2 | — | done | Player |
 | M2.1 | M2 | done | ScriptableObject Core Primitives & InputReader |
 | M2.2 | M2 | done | Player 8-Directional Movement & Camera Follow |
 | M2.3 | M2 | done | Player Sprite & Animation State Machine |
@@ -33,7 +33,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M2.5 | M2 | done | Melee Attack & Skill Ability |
 | M2.6 | M2 | done | Dodge Roll with i-frames |
 | M2.7 | M2 | done | Mobile Touch Controls & Player HUD |
-| M3 | — | planned | Enemies |
+| M3 | — | active | Enemies |
 | M4 | — | planned | Roguelite Loop |
 | M5 | — | planned | Story |
 | M6 | — | planned | Progression & Save |
@@ -120,7 +120,7 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 Children are defined when each phase becomes active.
 
 ### M2 — Player
-- **Status:** active
+- **Status:** done
 - **Objective:** Movement, camera, animations, combat, dodge, mobile controls.
 - **Children:** M2.1–M2.7
 - **Done when:** All M2 children are `done` and the human confirms before M3 starts.
@@ -169,7 +169,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M2.4, M2.5, M2.6
 
 ### M3 — Enemies
-- **Status:** planned
+- **Status:** active
 - **Objective:** Enemy AI, damage, health, combat feedback, first enemy encounter.
 - **Systems:** [[Enemies]], [[Combat]]
 
