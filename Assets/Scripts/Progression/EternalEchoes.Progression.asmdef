@@ -1,0 +1,17 @@
+{
+    "name": "EternalEchoes.Progression",
+    "rootNamespace": "EternalEchoes.Progression",
+    "references": [
+        "EternalEchoes.Core",
+        "EternalEchoes.SaveSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -11,6 +11,7 @@
         "EternalEchoes.Roguelite",
         "EternalEchoes.Story",
         "EternalEchoes.SaveSystem",
+        "EternalEchoes.Progression",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",

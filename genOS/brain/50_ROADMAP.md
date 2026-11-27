@@ -51,8 +51,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M5.4 | M5 | done | The Last Haven Hub Scene & NPC Interaction |
 | M6 | — | active | Progression & Save |
 | M6.1 | M6 | done | Local Offline Save System |
-| M6.2 | M6 | active | Permanent Upgrades & Unlockable Equipment |
-| M6.3 | M6 | planned | Progression & Save Integration |
+| M6.2 | M6 | done | Permanent Upgrades & Unlockable Equipment |
+| M6.3 | M6 | active | Progression & Save Integration |
 | M7 | — | planned | Mobile Polish |
 | M8 | — | planned | Content Expansion |
 
@@ -297,13 +297,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M5
 
 #### M6.2 — Permanent Upgrades & Unlockable Equipment
-- **Status:** active
+- **Status:** done
 - **Objective:** `PermanentUpgradeSO`, `EquipmentItemSO`, and `ProgressionManager`.
 - **Completion criteria:** Currency purchases upgrade levels and unlocks/equips equipment cleanly.
 - **Dependencies:** M6.1
 
 #### M6.3 — Progression & Save Integration
-- **Status:** planned
+- **Status:** active
 - **Objective:** `GamePersistenceCoordinator` bridging `ProgressionManager` + `StoryStateTracker` ↔ `JsonSaveStorage`.
 - **Completion criteria:** Full persistent state round-trips through JSON storage in EditMode tests.
 - **Dependencies:** M5.1, M6.2
