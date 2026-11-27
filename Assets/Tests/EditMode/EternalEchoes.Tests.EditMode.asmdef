@@ -7,6 +7,7 @@
         "EternalEchoes.Combat",
         "EternalEchoes.UI",
         "EternalEchoes.Enemies",
+        "EternalEchoes.Dungeon",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",

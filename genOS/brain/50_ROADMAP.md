@@ -39,6 +39,11 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M3.3 | M3 | done | Combat Feedback, Hit/Death & Pooling Reset |
 | M3.4 | M3 | done | First Enemy Encounter in GameScene |
 | M4 | — | active | Roguelite Loop |
+| M4.1 | M4 | done | Enemy Object Pool & Encounter Wave Config |
+| M4.2 | M4 | active | Procedural Room Sequence & Dungeon Flow |
+| M4.3 | M4 | planned | Temporary Run Upgrades & Random Selection |
+| M4.4 | M4 | planned | First Mini-Boss Archetype & Boss Encounter |
+| M4.5 | M4 | planned | Expedition Run Lifecycle & Death/Reset Loop |
 | M5 | — | planned | Story |
 | M6 | — | planned | Progression & Save |
 | M7 | — | planned | Mobile Polish |
@@ -206,7 +211,39 @@ Children are defined when each phase becomes active.
 ### M4 — Roguelite Loop
 - **Status:** active
 - **Objective:** Dungeon rooms, encounter generation, rewards, upgrade selection, first mini-boss.
+- **Children:** M4.1–M4.5
+- **Done when:** All M4 children are `done` and the human confirms before M5 starts.
 - **Systems:** [[Dungeon]], [[Roguelite]]
+
+#### M4.1 — Enemy Object Pool & Encounter Wave Config
+- **Status:** done
+- **Objective:** `EnemyPool` (pooling via `EnemyLifecycle.ResetEnemy()`), `EncounterConfigSO`, and `RoomEncounterController`.
+- **Completion criteria:** Pool reuses inactive enemies; `RoomEncounterController` fires `OnRoomCleared` when all enemies die.
+- **Dependencies:** M3.3
+
+#### M4.2 — Procedural Room Sequence & Dungeon Flow
+- **Status:** active
+- **Objective:** `RoomType` (`Combat`, `Treasure`, `MiniBoss`), seeded `DungeonRunGenerator`, and `DungeonRoomManager`.
+- **Completion criteria:** Seeded generator produces valid room sequence ending in Mini-Boss; manager advances rooms cleanly.
+- **Dependencies:** M4.1
+
+#### M4.3 — Temporary Run Upgrades & Random Selection
+- **Status:** planned
+- **Objective:** `RunUpgradeSO`, `RunUpgradeTracker` (run-only modifiers), and 3-choice random upgrade selector.
+- **Completion criteria:** Random upgrade selection picks distinct upgrades and applies/clears run modifiers cleanly.
+- **Dependencies:** M4.2
+
+#### M4.4 — First Mini-Boss Archetype & Boss Encounter
+- **Status:** planned
+- **Objective:** `RuinedWardenStats.asset`, `[PLACEHOLDER]` sprite, `RuinedWarden.prefab`, and Boss encounter config.
+- **Completion criteria:** Mini-boss spawns in Boss room, fights player, and fires victory event on death.
+- **Dependencies:** M4.1, M4.2
+
+#### M4.5 — Expedition Run Lifecycle & Death/Reset Loop
+- **Status:** planned
+- **Objective:** `ExpeditionManager` (run start, room progression, `PlayerDiedEvent` / victory reset).
+- **Completion criteria:** Death or victory resets run state cleanly without touching persistent data.
+- **Dependencies:** M4.2, M4.3, M4.4
 
 ### M5 — Story
 - **Status:** planned

@@ -4,7 +4,7 @@
 Procedural arrangement of dungeon rooms and encounters per expedition.
 
 ## Status
-`unstarted`
+`in_progress`
 
 ## Responsibilities
 - Randomized room arrangement
@@ -15,10 +15,12 @@ Procedural arrangement of dungeon rooms and encounters per expedition.
 - [[Enemies]]
 
 ## Runtime References
-- _TBD_ (no Unity project yet)
+- Assembly: `Assets/Scripts/Dungeon/EternalEchoes.Dungeon.asmdef`
+- Pooling & Encounters: `EnemyPool.cs`, `EncounterConfigSO.cs`, `RoomEncounterController.cs`
+- Assets: `Assets/ScriptableObjects/Dungeon/StarterEncounter.asset`, `Assets/ScriptableObjects/Events/RoomClearedEvent.asset`
 
 ## Invariants
-- _TBD_
+- Enemies are spawned/reused through `EnemyPool` (`EnemyLifecycle.ResetEnemy()`) — zero runtime `Instantiate`/`Destroy` churn during encounters
 
 ## Notes
 - Category: gameplay
