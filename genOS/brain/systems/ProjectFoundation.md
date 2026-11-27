@@ -50,7 +50,8 @@ Unity 6 project setup: URP 2D, pixel-art rendering, folder layout, Android build
   - `Audio/`: Sound files (`Music`, `SFX`)
   - `Scenes/`: Scene files (`GameScene.unity` [primary build scene], `SampleScene.unity`)
   - `Settings/`: Engine and URP configuration assets
-  - `Editor/`: Editor-only tools and import postprocessors
+  - `Editor/`: Editor-only tools, import postprocessors, and automated build pipelines (`AndroidBuildPipeline.cs`, `InitialSceneSetup.cs`, `PixelArtPostprocessor.cs`)
+  - Android APK Build Output (gitignored): `Builds/Android/EternalEchoes.apk` (68.3 MB, `com.eternalechoes.game`, minSdkVersion 26, `arm64-v8a` + `armeabi-v7a`)
 
 ## Invariants
 - Project must build for Android at all times after M1
