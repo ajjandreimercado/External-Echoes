@@ -13,6 +13,10 @@ GameObject:
   - component: {fileID: 2091247058325235724}
   - component: {fileID: 5506402955665944061}
   - component: {fileID: 6036405547607638689}
+  - component: {fileID: 3948702854160865891}
+  - component: {fileID: 3216029324837631551}
+  - component: {fileID: 7229274304235950854}
+  - component: {fileID: 5105633869312234078}
   m_Layer: 0
   m_Name: SkeletonSentinel
   m_TagString: Untagged
@@ -181,3 +185,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyAI
   _stats: {fileID: 11400000, guid: 4d61d540c103e274dbc626958e9d361d, type: 2}
   _playerSet: {fileID: 11400000, guid: 80ee809a07b7d5745bb5498833bdfd5e, type: 2}
+--- !u!114 &3948702854160865891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3655926386557775479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7091115f0e3d86d47845e9d705280caf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.HealthComponent
+  _maxHealth: 100
+  _currentHealthVar: {fileID: 0}
+  _maxHealthVar: {fileID: 0}
+  _onDamagedEvent: {fileID: 0}
+  _onDiedEvent: {fileID: 0}
+--- !u!114 &3216029324837631551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3655926386557775479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04272282d909de45be5047848659acc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.DamageFlashFeedback
+  _flashColor: {r: 1, g: 0.35, b: 0.4, a: 1}
+  _flashDuration: 0.1
+--- !u!114 &7229274304235950854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3655926386557775479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b6427ac1ee244c41b21d6e2d0fcbee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Combat::EternalEchoes.Combat.KnockbackReceiver
+  _knockbackResistance: 0
+  _decayRate: 18
+--- !u!114 &5105633869312234078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3655926386557775479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54eb99db58f893841a4fcc76086eeb77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyLifecycle
+  _stats: {fileID: 11400000, guid: 4d61d540c103e274dbc626958e9d361d, type: 2}
+  _onEnemyDiedEvent: {fileID: 11400000, guid: d5db16ec8afc5c94da5f0f4b82be6059, type: 2}

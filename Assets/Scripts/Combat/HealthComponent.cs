@@ -48,6 +48,13 @@ namespace EternalEchoes.Combat
             SyncVariables();
         }
 
+        public void SetMaxHealth(float maxHealth, bool reset = true)
+        {
+            _maxHealth = Mathf.Max(1f, maxHealth);
+            if (reset) ResetHealth();
+            else SyncVariables();
+        }
+
         public void ResetHealth()
         {
             _currentHealth = _maxHealth;

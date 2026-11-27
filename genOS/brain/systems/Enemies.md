@@ -18,7 +18,8 @@ Extensible enemy architecture: melee, ranged, fast, elite, bosses with behavior 
 ## Runtime References
 - Assembly: `Assets/Scripts/Enemies/EternalEchoes.Enemies.asmdef`
 - Archetype SO: `Assets/Scripts/Enemies/EnemyStatsSO.cs`, `Assets/ScriptableObjects/Enemies/SkeletonSentinelStats.asset`
-- AI & Prefab: `Assets/Scripts/Enemies/EnemyAI.cs`, `Assets/Prefabs/Enemies/SkeletonSentinel.prefab`, `Assets/Art/Sprites/Enemies/SkeletonSentinelPlaceholder.png` ([PLACEHOLDER])
+- AI & Prefab: `Assets/Scripts/Enemies/EnemyAI.cs`, `EnemyLifecycle.cs`, `Assets/Prefabs/Enemies/SkeletonSentinel.prefab`, `Assets/Art/Sprites/Enemies/SkeletonSentinelPlaceholder.png` ([PLACEHOLDER])
+- Events: `Assets/ScriptableObjects/Events/EnemyDiedEvent.asset`
 - Player Target Anchor: `Assets/ScriptableObjects/RuntimeSets/PlayerTransformSet.asset` (`TransformRuntimeSet`)
 
 ## Invariants
