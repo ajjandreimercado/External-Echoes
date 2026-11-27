@@ -42,6 +42,15 @@ Unity 6 project setup: URP 2D, pixel-art rendering, folder layout, Android build
     - Reference Resolution: 320 x 180 (16:9 landscape base)
     - Upscale Render Texture: Enabled
     - Pixel Snapping: Enabled
+- Project Folder Layout (`Assets/`):
+  - `Scripts/`: Domain modules (`Core`, `Movement`, `Combat`, `Enemies`, `Dungeon`, `Roguelite`, `Story`, `Progression`, `SaveSystem`, `UI`, `Audio`)
+  - `ScriptableObjects/`: Data channels and assets (`Variables`, `Events`, `RuntimeSets`, `Items`, `Abilities`, `Enemies`, `Upgrades`, `Dialogue`)
+  - `Prefabs/`: Entity and environment prefabs (`Player`, `Enemies`, `Dungeon`, `UI`, `Audio`)
+  - `Art/`: Visual assets (`Animations`, `Materials`, `Tilemaps`, `Sprites/Characters`, `Sprites/Enemies`, `Sprites/Environment`, `Sprites/Items`, `Sprites/UI`)
+  - `Audio/`: Sound files (`Music`, `SFX`)
+  - `Scenes/`: Scene files (`SampleScene.unity`)
+  - `Settings/`: Engine and URP configuration assets
+  - `Editor/`: Editor-only tools and import postprocessors
 
 ## Invariants
 - Project must build for Android at all times after M1

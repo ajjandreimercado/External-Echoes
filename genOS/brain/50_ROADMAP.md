@@ -21,8 +21,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M1.2 | M1 | done | Create Universal 2D (URP) project + Git |
 | M1.3 | M1 | done | Configure Android build settings |
 | M1.4 | M1 | done | Configure pixel-art rendering |
-| M1.5 | M1 | active | Organize project folders |
-| M1.6 | M1 | planned | Configure Input System |
+| M1.5 | M1 | done | Organize project folders |
+| M1.6 | M1 | active | Configure Input System |
 | M1.7 | M1 | planned | Create initial game scene |
 | M1.8 | M1 | planned | Verify Android build |
 | M2 | — | planned | Player |
@@ -83,13 +83,13 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 - **Dependencies:** M1.2
 
 ### M1.5 — Organize project folders
-- **Status:** active
+- **Status:** done
 - **Objective:** Create the Assets/ folder structure from [[00_PROJECT]].
 - **Completion criteria:** Folders exist and are committed.
 - **Dependencies:** M1.2
 
 ### M1.6 — Configure Input System
-- **Status:** planned
+- **Status:** active
 - **Objective:** Input System package active; base input actions asset (Move, Attack, Dodge, Skill, Pause) with Gamepad/Touch and Keyboard&Mouse schemes.
 - **Completion criteria:** Active Input Handling = Input System; actions asset exists.
 - **Dependencies:** M1.2

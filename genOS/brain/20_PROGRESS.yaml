@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M1.5
+current_milestone: M1.6
 
 # Active scene or primary file in focus, if any
 current_scene: null
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [ProjectFoundation]
+systems_in_scope: [ProjectFoundation, Input]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M1.4 completed successfully. Established 16 PPU pixel-art import pipeline via AssetPostprocessor (Point filter, uncompressed, mipmaps disabled, alpha transparency). Verified automatic sprite import on 16x16 test sprite. Configured PixelPerfectCamera on Main Camera in SampleScene (refResolution 320x180, 16 PPU, upscaleRT, pixelSnapping). Documented settings in ProjectFoundation and advanced milestone pointer to M1.5 (Organize project folders). Next agent: kickoff M1.5."
+session_summary: "M1.5 completed successfully. Scaffolded full architectural folder hierarchy under Assets/ (Scripts, ScriptableObjects, Prefabs, Art, Audio) with .gitkeep placeholders and generated official Unity .meta files via batchmode refresh. Documented layout in ProjectFoundation and advanced milestone pointer to M1.6 (Configure Input System). Next agent: kickoff M1.6."
