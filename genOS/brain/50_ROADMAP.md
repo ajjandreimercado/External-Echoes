@@ -37,7 +37,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M3.1 | M3 | done | Enemy Data Architecture & RuntimeTarget Anchor |
 | M3.2 | M3 | done | Base Enemy AI State Machine & Melee Enemy |
 | M3.3 | M3 | done | Combat Feedback, Hit/Death & Pooling Reset |
-| M3.4 | M3 | active | First Enemy Encounter in GameScene |
+| M3.4 | M3 | done | First Enemy Encounter in GameScene |
 | M4 | — | planned | Roguelite Loop |
 | M5 | — | planned | Story |
 | M6 | — | planned | Progression & Save |
@@ -198,7 +198,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M3.2
 
 #### M3.4 — First Enemy Encounter in GameScene
-- **Status:** active
+- **Status:** done
 - **Objective:** Place initial test encounter in `GameScene.unity` and verify Player ↔ Enemy combat loop.
 - **Completion criteria:** Encounter plays cleanly with zero errors; EditMode tests pass.
 - **Dependencies:** M3.3

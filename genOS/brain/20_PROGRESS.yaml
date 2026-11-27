@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M3.4
+current_milestone: M3
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M3.3 completed successfully. Added HealthComponent.SetMaxHealth and EnemyLifecycle (SO-driven vitals initialization, death handling, and pooling-ready ResetEnemy()). Wired HealthComponent, DamageFlashFeedback, KnockbackReceiver, EnemyLifecycle, and EnemyDiedEvent.asset onto SkeletonSentinel.prefab. Verified with 23/23 passing EditMode unit tests. Advanced milestone pointer to M3.4 (First Enemy Encounter in GameScene). Next agent: kickoff M3.4."
+session_summary: "M3.4 completed successfully. Placed SkeletonSentinel_1 and SkeletonSentinel_2 into GameScene.unity at safe engagement distances via FirstEncounterSetup.cs. Verified scene composition and Player <-> Enemy combat loop with 25/25 passing EditMode unit tests. All M3 children (M3.1-M3.4) are now done. Awaiting human confirmation to close M3 (Enemies) and begin M4 (Roguelite Loop)."
