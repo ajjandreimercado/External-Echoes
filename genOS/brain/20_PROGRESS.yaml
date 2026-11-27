@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M4.2
+current_milestone: M4.3
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Dungeon, Roguelite]
+systems_in_scope: [Roguelite, Dungeon]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M4.1 completed successfully. Defined M4.1-M4.5 child milestones in 50_ROADMAP.md. Created EternalEchoes.Dungeon assembly with EncounterConfigSO, EnemyPool (pooling via EnemyLifecycle.ResetEnemy()), and RoomEncounterController. Generated StarterEncounter.asset and RoomClearedEvent.asset. Verified with 27/27 passing EditMode unit tests. Advanced milestone pointer to M4.2 (Procedural Room Sequence & Dungeon Flow). Next agent: kickoff M4.2."
+session_summary: "M4.2 completed successfully. Created RoomType/RoomNode, DungeonLayoutConfigSO, seeded DungeonRunGenerator, and DungeonRoomManager. Generated RuinedKingdomLayout.asset. Verified with 29/29 passing EditMode unit tests. Advanced milestone pointer to M4.3 (Temporary Run Upgrades & Random Selection). Next agent: kickoff M4.3."

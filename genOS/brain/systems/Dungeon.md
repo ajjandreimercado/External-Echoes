@@ -17,7 +17,8 @@ Procedural arrangement of dungeon rooms and encounters per expedition.
 ## Runtime References
 - Assembly: `Assets/Scripts/Dungeon/EternalEchoes.Dungeon.asmdef`
 - Pooling & Encounters: `EnemyPool.cs`, `EncounterConfigSO.cs`, `RoomEncounterController.cs`
-- Assets: `Assets/ScriptableObjects/Dungeon/StarterEncounter.asset`, `Assets/ScriptableObjects/Events/RoomClearedEvent.asset`
+- Procedural Flow: `RoomType.cs`, `DungeonLayoutConfigSO.cs`, `DungeonRunGenerator.cs`, `DungeonRoomManager.cs`
+- Assets: `Assets/ScriptableObjects/Dungeon/StarterEncounter.asset`, `RuinedKingdomLayout.asset`, `Assets/ScriptableObjects/Events/RoomClearedEvent.asset`
 
 ## Invariants
 - Enemies are spawned/reused through `EnemyPool` (`EnemyLifecycle.ResetEnemy()`) — zero runtime `Instantiate`/`Destroy` churn during encounters
