@@ -55,8 +55,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M6.3 | M6 | done | Progression & Save Integration |
 | M7 | — | active | Mobile Polish |
 | M7.1 | M7 | done | Safe-Area Touch UI & Pause Menu |
-| M7.2 | M7 | active | Pooled Audio & SFX Pipeline |
-| M7.3 | M7 | planned | Mobile Frame-Rate & Battery Tuning |
+| M7.2 | M7 | done | Pooled Audio & SFX Pipeline |
+| M7.3 | M7 | active | Mobile Frame-Rate & Battery Tuning |
 | M7.4 | M7 | planned | Full-Game Android APK Verification |
 | M8 | — | planned | Content Expansion |
 
@@ -326,13 +326,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M2.7
 
 #### M7.2 — Pooled Audio & SFX Pipeline
-- **Status:** active
+- **Status:** done
 - **Objective:** `EternalEchoes.Audio` (`SoundCueSO`, `AudioPoolPlayer`) for mobile-friendly SFX and music playback.
 - **Completion criteria:** Pooled `AudioSource`s play cues without runtime allocation churn.
 - **Dependencies:** M1.5
 
 #### M7.3 — Mobile Frame-Rate & Battery Tuning
-- **Status:** planned
+- **Status:** active
 - **Objective:** `MobilePerformanceConfigurator` (`60 FPS` target, `vSyncCount = 0`, `NeverSleep`).
 - **Completion criteria:** Performance settings apply cleanly on mobile and pass EditMode tests.
 - **Dependencies:** M7.2

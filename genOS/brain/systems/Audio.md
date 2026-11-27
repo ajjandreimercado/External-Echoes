@@ -4,20 +4,22 @@
 Sound effects, ambience, and music.
 
 ## Status
-`unstarted`
+`complete`
 
 ## Responsibilities
 - SFX triggers
 - Music and ambience
 
 ## Dependencies
-- _TBD_
+- none
 
 ## Runtime References
-- _TBD_ (no Unity project yet)
+- Assembly: `Assets/Scripts/Audio/EternalEchoes.Audio.asmdef`
+- Pooled Playback & Cues: `SoundCueSO.cs`, `AudioPoolPlayer.cs`
+- Prefab: `Assets/Prefabs/Audio/AudioPoolPlayer.prefab`
 
 ## Invariants
-- _TBD_
+- SFX playback uses pre-allocated pooled `AudioSource`s (`AudioPoolPlayer`) — zero runtime `AddComponent` churn
 
 ## Notes
 - Category: presentation

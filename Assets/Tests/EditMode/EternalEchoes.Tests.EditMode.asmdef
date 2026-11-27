@@ -12,6 +12,7 @@
         "EternalEchoes.Story",
         "EternalEchoes.SaveSystem",
         "EternalEchoes.Progression",
+        "EternalEchoes.Audio",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",
