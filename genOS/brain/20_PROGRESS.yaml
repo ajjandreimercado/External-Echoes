@@ -14,14 +14,14 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M2.3
+current_milestone: M2.4
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Movement, Input]
+systems_in_scope: [Combat, Movement, Input]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M2.2 completed successfully. Created EternalEchoes.Movement assembly with PlayerStatsSO, PlayerMovement (8-directional Rigidbody2D velocity + FacingDirection), and PixelPerfectCameraFollow (16-PPU pixel-grid snapping). Generated [PLACEHOLDER] 16x16 sprite, PlayerStats.asset, and self-contained Assets/Prefabs/Player/Player.prefab, and wired Player + camera follow in GameScene.unity. Verified with 6/6 passing EditMode unit tests. Advanced milestone pointer to M2.3 (Player Sprite & Animation State Machine). Next agent: kickoff M2.3."
+session_summary: "M2.3 completed successfully. Created [PLACEHOLDER] 6-frame 16x16 sprite sheet (PlayerSheetPlaceholder.png), 6 AnimationClips, and PlayerAnimatorController.controller (Idle, Walk, Attack, Dodge, Hurt, Dead). Implemented PlayerAnimator.cs using hashed Animator parameters and SpriteRenderer.flipX, and wired it onto Player.prefab. Verified with 9/9 passing EditMode unit tests. Advanced milestone pointer to M2.4 (Health, Stamina & Damage/Death Foundation). Next agent: kickoff M2.4."

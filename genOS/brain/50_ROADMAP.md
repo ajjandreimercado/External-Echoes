@@ -28,8 +28,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M2 | — | active | Player |
 | M2.1 | M2 | done | ScriptableObject Core Primitives & InputReader |
 | M2.2 | M2 | done | Player 8-Directional Movement & Camera Follow |
-| M2.3 | M2 | active | Player Sprite & Animation State Machine |
-| M2.4 | M2 | planned | Health, Stamina & Damage/Death Foundation |
+| M2.3 | M2 | done | Player Sprite & Animation State Machine |
+| M2.4 | M2 | active | Health, Stamina & Damage/Death Foundation |
 | M2.5 | M2 | planned | Melee Attack & Skill Ability |
 | M2.6 | M2 | planned | Dodge Roll with i-frames |
 | M2.7 | M2 | planned | Mobile Touch Controls & Player HUD |
@@ -139,13 +139,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M2.1, M1.7
 
 #### M2.3 — Player Sprite & Animation State Machine
-- **Status:** active
+- **Status:** done
 - **Objective:** Temporary labelled 16×16 sprite sheet, `AnimatorController` (`Idle`, `Walk`, `Attack`, `Dodge`, `Hurt`, `Dead`), and `PlayerAnimator`.
 - **Completion criteria:** Movement and state transitions drive animations cleanly.
 - **Dependencies:** M2.2
 
 #### M2.4 — Health, Stamina & Damage/Death Foundation
-- **Status:** planned
+- **Status:** active
 - **Objective:** `IDamageable`, `HealthComponent`, `StaminaComponent`, SO HUD channels, damage flash feedback, and death/respawn handling.
 - **Completion criteria:** Health/stamina update SO channels; taking lethal damage triggers death event.
 - **Dependencies:** M2.1, M2.2

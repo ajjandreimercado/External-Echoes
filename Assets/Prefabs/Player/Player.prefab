@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 3912038619641490969}
   - component: {fileID: 4349179636281611682}
   - component: {fileID: 8075090643220804565}
+  - component: {fileID: 8590781093430969262}
+  - component: {fileID: 7053279847060488497}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -84,7 +86,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3536530938591342608, guid: d051e50a2a6a56e49b4fe51ec0742940, type: 3}
+  m_Sprite: {fileID: 308645981, guid: 2f9161c6484c5e44988914e58ba4781f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -159,7 +161,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.625, y: 0.875}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 0.625, y: 0.875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -181,3 +183,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Movement::EternalEchoes.Movement.PlayerMovement
   _inputReader: {fileID: 11400000, guid: 5960c58aead90894bb3ed3ed8b90a26d, type: 2}
   _stats: {fileID: 11400000, guid: 84412daa1d6fedf49b201b296c54c45a, type: 2}
+--- !u!95 &8590781093430969262
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1ef4a9bd301abcd4b8dc2230352b0a8d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7053279847060488497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802602373701909120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4c0b427b5898974aa1b2b5477916bc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Movement::EternalEchoes.Movement.PlayerAnimator
