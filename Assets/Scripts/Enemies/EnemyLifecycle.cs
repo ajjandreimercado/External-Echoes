@@ -7,7 +7,7 @@ namespace EternalEchoes.Enemies
     /// <summary>
     /// Initializes enemy vitals from EnemyStatsSO and manages death/pooling reset.
     /// </summary>
-    [RequireComponent(typeof(HealthComponent), typeof(EnemyAI))]
+    [RequireComponent(typeof(HealthComponent))]
     public class EnemyLifecycle : MonoBehaviour
     {
         [SerializeField] private EnemyStatsSO _stats;
@@ -54,14 +54,14 @@ namespace EternalEchoes.Enemies
                 _health.ResetHealth();
             }
 
-            _ai.ResetState();
+            if (_ai != null) _ai.ResetState();
             if (_collider != null) _collider.enabled = true;
         }
 
         public void HandleDied()
         {
             CacheComponents();
-            _ai.MarkDead();
+            if (_ai != null) _ai.MarkDead();
             if (_collider != null) _collider.enabled = false;
             if (_onEnemyDiedEvent != null) _onEnemyDiedEvent.Raise();
             gameObject.SetActive(false);

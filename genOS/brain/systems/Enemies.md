@@ -17,8 +17,8 @@ Extensible enemy architecture: melee, ranged, fast, elite, bosses with behavior 
 
 ## Runtime References
 - Assembly: `Assets/Scripts/Enemies/EternalEchoes.Enemies.asmdef`
-- Archetype SO: `Assets/Scripts/Enemies/EnemyStatsSO.cs`, `Assets/ScriptableObjects/Enemies/SkeletonSentinelStats.asset`, `RuinedWardenStats.asset`
-- AI & Prefab: `Assets/Scripts/Enemies/EnemyAI.cs`, `EnemyLifecycle.cs`, `SkeletonSentinel.prefab`, `RuinedWarden.prefab` ([PLACEHOLDER] sprites)
+- Archetype SO: `Assets/Scripts/Enemies/EnemyStatsSO.cs`, `SkeletonSentinelStats.asset`, `RuinedWardenStats.asset`, `ShadowStalkerStats.asset`, `VoidAcolyteStats.asset`
+- AI & Prefab: `EnemyAI.cs`, `RangedEnemyAI.cs`, `EnemyProjectile.cs`, `EnemyLifecycle.cs`, `SkeletonSentinel.prefab`, `RuinedWarden.prefab`, `ShadowStalker.prefab`, `VoidAcolyte.prefab` ([PLACEHOLDER] sprites)
 - Events: `Assets/ScriptableObjects/Events/EnemyDiedEvent.asset`, `MiniBossDiedEvent.asset`
 - Scene Encounter: `SkeletonSentinel_1`, `SkeletonSentinel_2` in `Assets/Scenes/GameScene.unity`
 - Player Target Anchor: `Assets/ScriptableObjects/RuntimeSets/PlayerTransformSet.asset` (`TransformRuntimeSet`)

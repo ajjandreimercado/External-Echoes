@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M8
+current_milestone: M8.2
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M7 (Mobile Polish) completed and confirmed by human (M7.1-M7.4 all done, 46/46 EditMode tests passing, live APK verified on TECNO LJ6). Advanced milestone pointer to M8 (Content Expansion). Next agent: kickoff M8 to define M8.x child milestones (additional enemy archetypes, dungeon areas, NPC storylines, and multiple endings)."
+session_summary: "M8.1 completed successfully. Defined M8.1-M8.3 child milestones in 50_ROADMAP.md. Created EnemyProjectile.cs, RangedEnemyAI.cs, ShadowStalker.prefab, VoidAcolyte.prefab, EnemyProjectile.prefab, SunkenSanctumEncounter.asset, and SunkenSanctumLayout.asset. Verified with 47/47 passing EditMode unit tests. Advanced milestone pointer to M8.2 (Second Boss & Expanded Upgrade/Memory Pool). Next agent: kickoff M8.2."
