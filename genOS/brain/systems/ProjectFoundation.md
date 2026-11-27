@@ -20,6 +20,14 @@ Unity 6 project setup: URP 2D, pixel-art rendering, folder layout, Android build
 - Modules installed: Android Build Support, Android SDK & NDK Tools, OpenJDK, Windows Standalone Build Support
 - Universal 2D (URP) Project root: `C:\Users\AJ_JAN\Desktop\AJ\Eternal Echos\`
 - Git Repository initialized on branch `main`
+- Android Build Configuration:
+  - Active Target: Android (`BuildTarget.Android`)
+  - Application Identifier: `com.eternalechoes.game`
+  - Orientation: Landscape only (`allowedAutorotateToPortrait = false`, `allowedAutorotateToPortraitUpsideDown = false`, `allowedAutorotateToLandscapeLeft = true`, `allowedAutorotateToLandscapeRight = true`)
+  - Minimum API Level: Android 8.0 "Oreo" (API level 26)
+  - Target API Level: Automatic (highest installed SDK)
+  - Scripting Backend: IL2CPP (`ScriptingImplementation.IL2CPP`)
+  - Target Architectures: ARM64 + ARMv7 (Google Play 64-bit compliant)
 
 ## Invariants
 - Project must build for Android at all times after M1

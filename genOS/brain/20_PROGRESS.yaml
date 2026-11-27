@@ -14,7 +14,7 @@ last_agent: agy-agent
 last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M1.3
+current_milestone: M1.4
 
 # Active scene or primary file in focus, if any
 current_scene: null
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M1.2 completed successfully. Scaffolded Unity 6 Universal 2D (URP) project from official template, configured comprehensive Unity and genOS .gitignore, verified editor batch launch and package compilation (URP 17.3.0, Input System 1.20.1), and created initial Git commit on main branch. Advanced active milestone to M1.3 (Configure Android build settings). Next agent: kickoff M1.3."
+session_summary: "M1.3 completed successfully. Configured Android mobile build settings via Editor utility: switched active target to Android, set package identifier to com.eternalechoes.game, locked orientation to landscape only, set Min SDK to API 26 (Android 8.0), configured IL2CPP scripting backend and ARM64/ARMv7 architecture support. Documented settings in ProjectFoundation and advanced milestone pointer to M1.4 (Configure pixel-art rendering). Next agent: kickoff M1.4."
