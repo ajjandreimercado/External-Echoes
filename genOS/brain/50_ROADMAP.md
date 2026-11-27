@@ -18,8 +18,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 |----|--------|--------|-------|
 | M1 | — | active | Project Foundation |
 | M1.1 | M1 | done | Install Unity 6 LTS + Android modules |
-| M1.2 | M1 | active | Create Universal 2D (URP) project + Git |
-| M1.3 | M1 | planned | Configure Android build settings |
+| M1.2 | M1 | done | Create Universal 2D (URP) project + Git |
+| M1.3 | M1 | active | Configure Android build settings |
 | M1.4 | M1 | planned | Configure pixel-art rendering |
 | M1.5 | M1 | planned | Organize project folders |
 | M1.6 | M1 | planned | Configure Input System |
@@ -65,13 +65,13 @@ Strictly M1 → M8 in order. One task at a time. Each phase requires human confi
 - **Dependencies:** none
 
 ### M1.2 — Create Universal 2D (URP) project + Git
-- **Status:** active
+- **Status:** done
 - **Objective:** New project from the Universal 2D template; Git repository initialized with a Unity-appropriate `.gitignore`.
 - **Completion criteria:** Project opens with the URP 2D Renderer active; first commit made.
 - **Dependencies:** M1.1
 
 ### M1.3 — Configure Android build settings
-- **Status:** planned
+- **Status:** active
 - **Objective:** Android platform active; landscape orientation; package name, minimum API level, IL2CPP + ARM64.
 - **Completion criteria:** Settings applied and documented in [[ProjectFoundation]].
 - **Dependencies:** M1.2
