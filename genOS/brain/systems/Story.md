@@ -4,7 +4,7 @@
 Dialogue, choices, story flags, quests, memories, and endings integrated into gameplay.
 
 ## Status
-`in_progress`
+`complete`
 
 ## Responsibilities
 - NPC dialogue and dialogue choices
@@ -18,8 +18,8 @@ Dialogue, choices, story flags, quests, memories, and endings integrated into ga
 ## Runtime References
 - Assembly: `Assets/Scripts/Story/EternalEchoes.Story.asmdef`
 - Narrative State: `StoryStateTracker.cs` (`StoryStateData` `ExportState`/`ImportState`), `MemoryFragmentSO.cs`, `QuestDefinitionSO.cs`
-- Dialogue Engine: `DialogueSequenceSO.cs`, `DialogueRunner.cs`
-- World Pickups: `MemoryPickup.cs`, `Assets/Prefabs/Dungeon/MemoryEchoPickup.prefab` ([PLACEHOLDER] orb)
+- Dialogue Engine: `DialogueSequenceSO.cs`, `DialogueRunner.cs`, `DialogueInteractable.cs`
+- World Pickups & Hub: `MemoryPickup.cs`, `Assets/Prefabs/Dungeon/MemoryEchoPickup.prefab`, `Assets/Scenes/LastHavenHub.unity`
 - Assets: `Assets/ScriptableObjects/Dialogue/Memory_FirstEcho.asset`, `Elder_HavenGreeting.asset`, `Quest_FallenCrown.asset`, `Assets/ScriptableObjects/Events/MemoryCollectedEvent.asset`
 
 ## Invariants

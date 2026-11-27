@@ -48,7 +48,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M5.1 | M5 | done | Story Flags, Memories & Quest State Registry |
 | M5.2 | M5 | done | Data-Driven Dialogue & Choice Engine |
 | M5.3 | M5 | done | Collectible Memories & First Narrative Quest |
-| M5.4 | M5 | active | The Last Haven Hub Scene & NPC Interaction |
+| M5.4 | M5 | done | The Last Haven Hub Scene & NPC Interaction |
 | M6 | — | planned | Progression & Save |
 | M7 | — | planned | Mobile Polish |
 | M8 | — | planned | Content Expansion |
@@ -275,7 +275,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M5.1, M5.2
 
 #### M5.4 — The Last Haven Hub Scene & NPC Interaction
-- **Status:** active
+- **Status:** done
 - **Objective:** `Assets/Scenes/LastHavenHub.unity` with PixelPerfectCamera, Global Light 2D, Player, Elder NPC, and Expedition Portal.
 - **Completion criteria:** Hub scene loads cleanly and NPC dialogue interaction works.
 - **Dependencies:** M5.2, M5.3
