@@ -58,7 +58,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M7.2 | M7 | done | Pooled Audio & SFX Pipeline |
 | M7.3 | M7 | done | Mobile Frame-Rate & Battery Tuning |
 | M7.4 | M7 | done | Full-Game Android APK Verification |
-| M8 | — | active | Content Expansion |
+| M8 | — | done | Content Expansion |
 | M8.1 | M8 | done | Fast & Ranged Enemy Archetypes + Area 2 |
 | M8.2 | M8 | done | Second Boss & Expanded Upgrade/Memory Pool |
 | M8.3 | M8 | done | Multiple Endings & NPC Storyline Finale |
@@ -347,7 +347,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M7.1, M7.2, M7.3
 
 ### M8 — Content Expansion
-- **Status:** active
+- **Status:** done
 - **Objective:** More dungeon areas, enemies, bosses, NPC storylines, multiple endings.
 - **Children:** M8.1–M8.3
 - **Done when:** All M8 children are `done` and the human confirms final project milestone completion.

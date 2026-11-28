@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M8.3 completed successfully. Implemented EndingDefinitionSO, stateless deterministic EndingEvaluator, 3 ending assets (Ending_CycleContinues, Ending_CrownReclaimed, Ending_EternalAwakening), and branching Elder_FinaleDialogue.asset. Verified with 57/57 passing EditMode unit tests. All M8 children (M8.1-M8.3) are now done; M8 awaits human confirmation for final project milestone completion."
+session_summary: "M8 (Content Expansion) confirmed complete by human. All roadmap milestones M1-M8 (M8.1-M8.3) are done, with 57/57 EditMode tests passing."
