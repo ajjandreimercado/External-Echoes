@@ -5,16 +5,16 @@
 schema_version: 2
 
 # ISO date of last SHUTDOWN update (YYYY-MM-DD)
-last_updated: 2026-11-27
+last_updated: 2026-11-28
 
 # Who last wrote this file (e.g. cursor-agent, agy-agent, agency:unity-specialist)
-last_agent: claude-code
+last_agent: agy-agent
 
 # Host that last wrote this file (e.g. cursor, antigravity, other)
-last_ide: claude-desktop
+last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M8.3
+current_milestone: M8
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -35,4 +35,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M8.2 completed successfully. Created AbyssalSovereign second boss (350 HP, 0.75 knockback resistance, AbyssalSovereignDiedEvent.asset, AbyssalSovereign.prefab, AbyssalSovereignEncounter.asset) wired into SunkenSanctumLayout.asset, plus Memory_SovereignFall, Memory_HavenOath, SovereignFury, and AbyssalWard. Verified with 52/52 passing EditMode unit tests. Advanced milestone pointer to M8.3 (Multiple Endings & NPC Storyline Finale). Next agent: kickoff M8.3."
+session_summary: "M8.3 completed successfully. Implemented EndingDefinitionSO, stateless deterministic EndingEvaluator, 3 ending assets (Ending_CycleContinues, Ending_CrownReclaimed, Ending_EternalAwakening), and branching Elder_FinaleDialogue.asset. Verified with 57/57 passing EditMode unit tests. All M8 children (M8.1-M8.3) are now done; M8 awaits human confirmation for final project milestone completion."

@@ -61,7 +61,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M8 | — | active | Content Expansion |
 | M8.1 | M8 | done | Fast & Ranged Enemy Archetypes + Area 2 |
 | M8.2 | M8 | done | Second Boss & Expanded Upgrade/Memory Pool |
-| M8.3 | M8 | active | Multiple Endings & NPC Storyline Finale |
+| M8.3 | M8 | done | Multiple Endings & NPC Storyline Finale |
 
 ---
 
@@ -366,7 +366,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M8.1
 
 #### M8.3 — Multiple Endings & NPC Storyline Finale
-- **Status:** active
+- **Status:** done
 - **Objective:** `EndingDefinitionSO`, `EndingEvaluator` (3 endings), and expanded `Elder_FinaleDialogue.asset`.
 - **Completion criteria:** Ending evaluator deterministically resolves all 3 endings from persistent story flags.
 - **Dependencies:** M5.2, M8.2
