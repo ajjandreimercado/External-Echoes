@@ -4,7 +4,8 @@ using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 
 // Art.md spec for .aseprite under Assets/Art/Sprites: 16 PPU, point filter, uncompressed,
-// feet pivot (bottom-centre, 2px up) for Characters/ and Enemies/.
+// Characters/ and Enemies/: transform sits a quarter-canvas above the feet (feet are 2px above the canvas
+// bottom), matching the old centred placeholders so existing foot colliders and spawn points stay correct.
 public class AsepriteImportDefaults : AssetPostprocessor
 {
     private const string SpritesRoot = "Assets/Art/Sprites/";
@@ -31,7 +32,7 @@ public class AsepriteImportDefaults : AssetPostprocessor
             int canvasHeight = ReadCanvasHeight(assetPath);
             importer.pivotSpace = PivotSpaces.Canvas;
             importer.pivotAlignment = SpriteAlignment.Custom;
-            importer.customPivotPosition = new Vector2(0.5f, FeetOffsetPixels / (float)canvasHeight);
+            importer.customPivotPosition = new Vector2(0.5f, 0.25f + FeetOffsetPixels / (float)canvasHeight);
         }
     }
 

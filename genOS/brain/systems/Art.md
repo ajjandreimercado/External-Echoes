@@ -23,7 +23,7 @@ Own the visual spec and asset pipeline so every sprite drawn in Aseprite drops i
 ## Invariants
 - 16 PPU everywhere, point filter, no compression (the pixel-perfect camera depends on it).
 - Tiles 16×16. Hero, NPCs and regular enemies 32×32 canvas. Bosses 48×48. Projectiles 16×16.
-- Character pivot at the feet (bottom-centre, 2px up) so existing foot colliders (0.75×0.5) stay correct.
+- Feet sit 2px above the canvas bottom; the pivot is a quarter-canvas above the feet (8px on 32px, 12px on 48px). This matches the old centred placeholders, so foot colliders (0.75×0.5 at y −0.25), spawns and camera framing stay correct.
 - One master palette (dark fantasy: purple, blue, violet, muted gold, plus skin and red accent); every sprite stays on it.
 - Directional art: down / up / side rows; left = side + `flipX` (already in `PlayerAnimator`).
 - Final art is AI-drawn in Aseprite and human-approved per asset (DEC-004): the human sees every sprite as an image before it is wired into the game.

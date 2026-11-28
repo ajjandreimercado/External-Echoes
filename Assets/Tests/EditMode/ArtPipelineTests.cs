@@ -21,7 +21,7 @@ namespace EternalEchoes.Tests.EditMode
             {
                 Assert.AreEqual(16f, sprite.pixelsPerUnit, sprite.name);
                 Assert.AreEqual(FilterMode.Point, sprite.texture.filterMode, sprite.name);
-                Assert.AreEqual(new Vector2(16f, 2f), sprite.pivot, $"{sprite.name}: feet pivot (bottom-centre, 2px up)");
+                Assert.AreEqual(new Vector2(16f, 10f), sprite.pivot, $"{sprite.name}: origin 8px above the feet (feet 2px up)");
             }
 
             var importer = (AsepriteImporter)AssetImporter.GetAtPath(FixturePath);

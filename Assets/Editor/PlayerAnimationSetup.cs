@@ -19,7 +19,7 @@ public static class PlayerAnimationSetup
     [MenuItem("Eternal Echoes/Setup/Setup Player Animations")]
     public static void Execute()
     {
-        AssetDatabase.ImportAsset(HeroPath);
+        AssetDatabase.ImportAsset(HeroPath, ImportAssetOptions.ForceUpdate); // re-applies AsepriteImportDefaults
         var imported = AssetDatabase.LoadAllAssetsAtPath(HeroPath).OfType<AnimationClip>().ToArray();
         if (imported.Length == 0)
         {

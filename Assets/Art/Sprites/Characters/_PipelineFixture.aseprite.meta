@@ -77,7 +77,7 @@ ScriptedImporter:
     layerImportMode: 1
     defaultPivotSpace: 0
     defaultPivotAlignment: 9
-    customPivotPosition: {x: 0.5, y: 0.0625}
+    customPivotPosition: {x: 0.5, y: 0.3125}
     mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
@@ -92,7 +92,7 @@ ScriptedImporter:
     layerImportMode: 1
     defaultPivotSpace: 0
     defaultPivotAlignment: 9
-    customPivotPosition: {x: 0.5, y: 0.0625}
+    customPivotPosition: {x: 0.5, y: 0.3125}
     mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
@@ -127,7 +127,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.5, y: 0.0625}
+    pivot: {x: 0.5, y: 0.3125}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,7 +137,7 @@ ScriptedImporter:
       y: 4
       width: 32
       height: 32
-    spriteID: 23602c2a3cf88a04c84105c0f6bcfe39
+    spriteID: 2bd4abe2521f0c94bad1ff2a946929fd
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -148,7 +148,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.5, y: 0.0625}
+    pivot: {x: 0.5, y: 0.3125}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -158,7 +158,7 @@ ScriptedImporter:
       y: 44
       width: 32
       height: 32
-    spriteID: e3a883dda16772842a089c888a9d437b
+    spriteID: 397c60bab5997fe45b302ae0903c7c73
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -190,7 +190,7 @@ ScriptedImporter:
         y: 0
         width: 32
         height: 32
-      spriteId: 23602c2a3cf88a04c84105c0f6bcfe39
+      spriteId: 2bd4abe2521f0c94bad1ff2a946929fd
     - name: Frame_1
       frameIndex: 1
       additiveSortOrder: 0
@@ -199,7 +199,7 @@ ScriptedImporter:
         y: 0
         width: 32
         height: 32
-      spriteId: e3a883dda16772842a089c888a9d437b
+      spriteId: 397c60bab5997fe45b302ae0903c7c73
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
