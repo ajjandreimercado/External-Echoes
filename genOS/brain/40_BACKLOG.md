@@ -15,6 +15,7 @@ Durable ad-hoc queue for non-milestone work (bugs, ideas). AI-owned. See `AGENTS
 <!-- Queued work not yet started -->
 - [TASK-001] Source/compose SFX and music for existing SoundCueSOs (Audio folders empty; outside M9)
 - [TASK-002] Play enemy Death clips: EnemyLifecycle.HandleDied deactivates the pooled enemy at once, so the drawn Death tag never shows; delay deactivation by the clip length without breaking pooling (ref: M9.3)
+- [TASK-003] Per-area room theming: GameScene always paints CastleTiles; swap to SanctumTiles (already built under Assets/Art/Tilemaps/SanctumTiles) when the Sunken Sanctum layout runs (ref: M9.4)
 
 ## Done
 
