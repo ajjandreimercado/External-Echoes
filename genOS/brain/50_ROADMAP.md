@@ -67,8 +67,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M9.2 | M9 | done | Player Hero Sprite & Directional Animation |
 | M9.3 | M9 | done | Enemy & Boss Sprites |
 | M9.4 | M9 | done | Environment Tilesets & Room Painting |
-| M9.5 | M9 | active | NPC, Item, Prop & UI Art |
-| M9.6 | M9 | planned | Full-Game Art Verification |
+| M9.5 | M9 | done | NPC, Item, Prop & UI Art |
+| M9.6 | M9 | active | Full-Game Art Verification |
 
 ---
 
@@ -410,13 +410,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M9.1
 
 #### M9.5 — NPC, Item, Prop & UI Art
-- **Status:** active
+- **Status:** done
 - **Objective:** Elder NPC, memory orb, expedition portal, HUD (portrait, HP/stamina bars, buttons, joystick), upgrade cards, dialogue box.
 - **Completion criteria:** Human approves; HUD and Mobile UI tests pass; touch target sizes unchanged.
 - **Dependencies:** M9.1
 
 #### M9.6 — Full-Game Art Verification
-- **Status:** planned
+- **Status:** active
 - **Objective:** Delete placeholder files; HD-2D lighting and post-processing pass (bloom, vignette) within the mobile budget; full visual pass in Editor and on Android APK.
 - **Completion criteria:** No placeholder references; all EditMode tests pass; APK builds and the human signs off on device.
 - **Dependencies:** M9.2–M9.5

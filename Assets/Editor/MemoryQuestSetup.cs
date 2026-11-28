@@ -5,19 +5,32 @@ using EternalEchoes.Story;
 
 public static class MemoryQuestSetup
 {
-    private const string SpritePath = "Assets/Art/Sprites/Items/MemoryOrbPlaceholder.png";
+    private const string OrbArtPath = "Assets/Art/Sprites/Items/MemoryOrb.aseprite";
+    private const string OrbAnimDir = "Assets/Art/Animations/Items";
     private const string QuestPath = "Assets/ScriptableObjects/Dialogue/Quest_FallenCrown.asset";
     private const string MemoryPath = "Assets/ScriptableObjects/Dialogue/Memory_FirstEcho.asset";
     private const string PrefabPath = "Assets/Prefabs/Dungeon/MemoryEchoPickup.prefab";
 
+    /// <summary>M9.5: animated orb art on the existing pickup prefab.</summary>
+    public static void ApplyArt()
+    {
+        var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+        try
+        {
+            AsepriteAnimation.Animate(root, OrbArtPath, "MemoryOrb", OrbAnimDir);
+            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
     [MenuItem("Eternal Echoes/Setup/Create Memory Pickup & First Quest")]
     public static void Execute()
     {
-        Debug.Log("[MemoryQuestSetup] Creating MemoryOrbPlaceholder, Quest_FallenCrown, and MemoryEchoPickup.prefab...");
+        Debug.Log("[MemoryQuestSetup] Creating Quest_FallenCrown, and MemoryEchoPickup.prefab...");
 
-        CreatePlaceholderOrbIfNeeded();
-
-        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath);
         var memory = AssetDatabase.LoadAssetAtPath<MemoryFragmentSO>(MemoryPath);
 
         EnsureDirectory(Path.GetDirectoryName(QuestPath));
@@ -40,8 +53,8 @@ public static class MemoryQuestSetup
 
         EnsureDirectory(Path.GetDirectoryName(PrefabPath));
         var go = new GameObject("MemoryEchoPickup");
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = sprite;
+        go.AddComponent<SpriteRenderer>();
+        AsepriteAnimation.Animate(go, OrbArtPath, "MemoryOrb", OrbAnimDir);
 
         var col = go.AddComponent<CircleCollider2D>();
         col.isTrigger = true;
@@ -57,35 +70,6 @@ public static class MemoryQuestSetup
         AssetDatabase.Refresh();
         Debug.Log("[MemoryQuestSetup] Completed successfully.");
         if (Application.isBatchMode) EditorApplication.Exit(0);
-    }
-
-    private static void CreatePlaceholderOrbIfNeeded()
-    {
-        if (File.Exists(SpritePath)) return;
-
-        EnsureDirectory(Path.GetDirectoryName(SpritePath));
-        var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
-        var clear = new Color32(0, 0, 0, 0);
-        var aura = new Color32(145, 95, 225, 255);
-        var core = new Color32(235, 200, 110, 255);
-
-        for (int y = 0; y < 16; y++)
-        {
-            for (int x = 0; x < 16; x++)
-            {
-                float dx = x - 7.5f;
-                float dy = y - 7.5f;
-                float d = Mathf.Sqrt(dx * dx + dy * dy);
-                if (d <= 2.5f) tex.SetPixel(x, y, core);
-                else if (d <= 5.5f) tex.SetPixel(x, y, aura);
-                else tex.SetPixel(x, y, clear);
-            }
-        }
-
-        tex.Apply();
-        File.WriteAllBytes(SpritePath, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(SpritePath, ImportAssetOptions.ForceUpdate);
     }
 
     private static void EnsureDirectory(string dir)

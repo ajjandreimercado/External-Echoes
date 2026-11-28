@@ -1,3 +1,4 @@
+using System.Linq;
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -9,7 +10,7 @@ using EternalEchoes.UI;
 
 public static class PlayerHUDSetup
 {
-    private const string UiSpritePath = "Assets/Art/Sprites/UI/UIWhiteSquare.png";
+    private const string UiArtDir = "Assets/Art/Sprites/UI";
     private const string HudPrefabPath = "Assets/Prefabs/UI/PlayerHUDCanvas.prefab";
     private const string ScenePath = "Assets/Scenes/GameScene.unity";
     private const string VariablesDir = "Assets/ScriptableObjects/Variables";
@@ -19,7 +20,6 @@ public static class PlayerHUDSetup
     {
         Debug.Log("[PlayerHUDSetup] Creating UI sprite, PlayerHUDCanvas.prefab, and wiring GameScene...");
 
-        Sprite uiSprite = EnsureUiSprite();
         var curHp = AssetDatabase.LoadAssetAtPath<FloatVariable>($"{VariablesDir}/PlayerCurrentHealth.asset");
         var maxHp = AssetDatabase.LoadAssetAtPath<FloatVariable>($"{VariablesDir}/PlayerMaxHealth.asset");
         var curStam = AssetDatabase.LoadAssetAtPath<FloatVariable>($"{VariablesDir}/PlayerCurrentStamina.asset");
@@ -36,20 +36,21 @@ public static class PlayerHUDSetup
 
         root.AddComponent<GraphicRaycaster>();
 
-        // 1. Top-Left Resource Bars
-        CreateResourceBar(root.transform, "HealthBar", uiSprite, new Vector2(24f, -24f), new Color(0.82f, 0.18f, 0.24f, 1f), curHp, maxHp);
-        CreateResourceBar(root.transform, "StaminaBar", uiSprite, new Vector2(24f, -60f), new Color(0.24f, 0.72f, 0.85f, 1f), curStam, maxStam);
+        // 1. Top-Left portrait + resource bars (pixel art drawn at 1/4 of these sizes: 320x180 game, 1280x720 canvas)
+        CreatePortrait(root.transform);
+        CreateResourceBar(root.transform, "HealthBar", "HudHealthFill", new Vector2(132f, -28f), curHp, maxHp);
+        CreateResourceBar(root.transform, "StaminaBar", "HudStaminaFill", new Vector2(132f, -72f), curStam, maxStam);
 
         // 2. Bottom-Left Virtual Joystick
-        CreateJoystick(root.transform, uiSprite);
+        CreateJoystick(root.transform);
 
         // 3. Bottom-Right Touch Action Buttons
-        CreateActionButton(root.transform, "AttackButton", uiSprite, new Vector2(1f, 0f), new Vector2(-130f, 115f), 112f, "<Gamepad>/buttonWest", new Color(0.85f, 0.35f, 0.25f, 0.75f));
-        CreateActionButton(root.transform, "DodgeButton", uiSprite, new Vector2(1f, 0f), new Vector2(-260f, 90f), 88f, "<Gamepad>/buttonSouth", new Color(0.35f, 0.65f, 0.9f, 0.75f));
-        CreateActionButton(root.transform, "SkillButton", uiSprite, new Vector2(1f, 0f), new Vector2(-115f, 245f), 88f, "<Gamepad>/buttonNorth", new Color(0.62f, 0.38f, 0.88f, 0.75f));
+        CreateActionButton(root.transform, "AttackButton", "ButtonAttack", new Vector2(1f, 0f), new Vector2(-130f, 115f), 112f, "<Gamepad>/buttonWest");
+        CreateActionButton(root.transform, "DodgeButton", "ButtonDodge", new Vector2(1f, 0f), new Vector2(-260f, 90f), 88f, "<Gamepad>/buttonSouth");
+        CreateActionButton(root.transform, "SkillButton", "ButtonSkill", new Vector2(1f, 0f), new Vector2(-115f, 245f), 88f, "<Gamepad>/buttonNorth");
 
         // 4. Top-Right Pause Button
-        CreateActionButton(root.transform, "PauseButton", uiSprite, new Vector2(1f, 1f), new Vector2(-56f, -56f), 64f, "<Gamepad>/start", new Color(0.25f, 0.22f, 0.32f, 0.8f));
+        CreateActionButton(root.transform, "PauseButton", "ButtonPause", new Vector2(1f, 1f), new Vector2(-56f, -56f), 64f, "<Gamepad>/start");
 
         EnsureDirectory(Path.GetDirectoryName(HudPrefabPath));
         var prefab = PrefabUtility.SaveAsPrefabAsset(root, HudPrefabPath);
@@ -75,9 +76,8 @@ public static class PlayerHUDSetup
     private static void CreateResourceBar(
         Transform parent,
         string name,
-        Sprite sprite,
+        string fillArt,
         Vector2 anchoredPos,
-        Color fillColor,
         FloatVariable currentVar,
         FloatVariable maxVar)
     {
@@ -88,31 +88,28 @@ public static class PlayerHUDSetup
         bgRect.anchorMax = new Vector2(0f, 1f);
         bgRect.pivot = new Vector2(0f, 1f);
         bgRect.anchoredPosition = anchoredPos;
-        bgRect.sizeDelta = new Vector2(260f, 24f);
+        bgRect.sizeDelta = new Vector2(264f, 32f);
 
-        var bgImg = bgGo.AddComponent<Image>();
-        bgImg.sprite = sprite;
-        bgImg.color = new Color(0.1f, 0.08f, 0.14f, 0.85f);
+        bgGo.AddComponent<Image>().sprite = UiSprite("HudBarFrame");
 
         var fillGo = new GameObject("Fill");
         fillGo.transform.SetParent(bgGo.transform, false);
         var fillRect = fillGo.AddComponent<RectTransform>();
         fillRect.anchorMin = Vector2.zero;
         fillRect.anchorMax = Vector2.one;
-        fillRect.offsetMin = new Vector2(3f, 3f);
-        fillRect.offsetMax = new Vector2(-3f, -3f);
+        fillRect.offsetMin = new Vector2(4f, 4f); // one art pixel inside the frame
+        fillRect.offsetMax = new Vector2(-4f, -4f);
 
         var fillImg = fillGo.AddComponent<Image>();
-        fillImg.sprite = sprite;
+        fillImg.sprite = UiSprite(fillArt);
         fillImg.type = Image.Type.Filled;
         fillImg.fillMethod = Image.FillMethod.Horizontal;
-        fillImg.color = fillColor;
 
         var bar = fillGo.AddComponent<ResourceBarUI>();
         bar.Configure(currentVar, maxVar);
     }
 
-    private static void CreateJoystick(Transform parent, Sprite sprite)
+    private static void CreateJoystick(Transform parent)
     {
         var baseGo = new GameObject("VirtualJoystick");
         baseGo.transform.SetParent(parent, false);
@@ -124,8 +121,8 @@ public static class PlayerHUDSetup
         baseRect.sizeDelta = new Vector2(160f, 160f);
 
         var baseImg = baseGo.AddComponent<Image>();
-        baseImg.sprite = sprite;
-        baseImg.color = new Color(1f, 1f, 1f, 0.16f);
+        baseImg.sprite = UiSprite("JoystickBase");
+        baseImg.color = new Color(1f, 1f, 1f, 0.6f);
 
         var knobGo = new GameObject("StickKnob");
         knobGo.transform.SetParent(baseGo.transform, false);
@@ -133,8 +130,8 @@ public static class PlayerHUDSetup
         knobRect.sizeDelta = new Vector2(72f, 72f);
 
         var knobImg = knobGo.AddComponent<Image>();
-        knobImg.sprite = sprite;
-        knobImg.color = new Color(0.85f, 0.78f, 0.95f, 0.65f);
+        knobImg.sprite = UiSprite("JoystickKnob");
+        knobImg.color = new Color(1f, 1f, 1f, 0.9f);
 
         var stick = knobGo.AddComponent<OnScreenStick>();
         stick.movementRange = 45f;
@@ -144,12 +141,11 @@ public static class PlayerHUDSetup
     private static void CreateActionButton(
         Transform parent,
         string name,
-        Sprite sprite,
+        string art,
         Vector2 anchor,
         Vector2 anchoredPos,
         float size,
-        string controlPath,
-        Color color)
+        string controlPath)
     {
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
@@ -160,29 +156,28 @@ public static class PlayerHUDSetup
         rect.anchoredPosition = anchoredPos;
         rect.sizeDelta = new Vector2(size, size);
 
-        var img = go.AddComponent<Image>();
-        img.sprite = sprite;
-        img.color = color;
+        go.AddComponent<Image>().sprite = UiSprite(art);
 
         var btn = go.AddComponent<OnScreenButton>();
         btn.controlPath = controlPath;
     }
 
-    private static Sprite EnsureUiSprite()
+    private static void CreatePortrait(Transform parent)
     {
-        if (!File.Exists(UiSpritePath))
-        {
-            EnsureDirectory(Path.GetDirectoryName(UiSpritePath));
-            var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
-            var pixels = new Color32[16 * 16];
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, 255);
-            tex.SetPixels32(pixels);
-            tex.Apply();
-            File.WriteAllBytes(UiSpritePath, tex.EncodeToPNG());
-            Object.DestroyImmediate(tex);
-            AssetDatabase.ImportAsset(UiSpritePath, ImportAssetOptions.ForceUpdate);
-        }
-        return AssetDatabase.LoadAssetAtPath<Sprite>(UiSpritePath);
+        var go = new GameObject("Portrait");
+        go.transform.SetParent(parent, false);
+        var rect = go.AddComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(24f, -24f);
+        rect.sizeDelta = new Vector2(96f, 96f);
+        go.AddComponent<Image>().sprite = UiSprite("HudPortrait");
+    }
+
+    private static Sprite UiSprite(string art)
+    {
+        string path = $"{UiArtDir}/{art}.aseprite";
+        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+        return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First();
     }
 
     private static void EnsureDirectory(string dir)

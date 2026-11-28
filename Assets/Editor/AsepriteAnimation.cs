@@ -20,6 +20,31 @@ public static class AsepriteAnimation
             .Select(c => RootBoundCopy(c, $"{outDir}/{prefix}_{c.name}.anim")).ToArray();
     }
 
+    /// <summary>Sprite + Animator with one state per Aseprite tag; "Idle" (or the first tag) is the default.</summary>
+    public static void Animate(GameObject go, string asepritePath, string name, string animDir)
+    {
+        var clips = ImportClips(asepritePath, animDir, name);
+        string Tag(AnimationClip c) => c.name.Substring(name.Length + 1); // assets are <name>_<tag>
+        var idle = clips.FirstOrDefault(c => Tag(c) == "Idle") ?? clips[0];
+        go.GetComponent<SpriteRenderer>().sprite = FirstSprite(idle);
+
+        string controllerPath = $"{animDir}/{name}.controller";
+        if (File.Exists(controllerPath)) AssetDatabase.DeleteAsset(controllerPath);
+        var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+        var machine = controller.layers[0].stateMachine;
+        foreach (var clip in clips)
+        {
+            var state = machine.AddState(Tag(clip));
+            state.motion = clip;
+            if (clip == idle) machine.defaultState = state;
+        }
+        EditorUtility.SetDirty(controller);
+
+        var animator = go.GetComponent<Animator>();
+        if (animator == null) animator = go.AddComponent<Animator>(); // not ??: Unity fake-null
+        animator.runtimeAnimatorController = controller;
+    }
+
     public static Sprite FirstSprite(AnimationClip clip) =>
         AnimationUtility.GetObjectReferenceCurve(clip, SpriteBinding)[0].value as Sprite;
 
@@ -81,26 +106,7 @@ public static class EnemyArt
 
     private static void Wire(GameObject go, string asepritePath, string name, bool stateDriven)
     {
-        var clips = AsepriteAnimation.ImportClips(asepritePath, AnimDir, name);
-        string Tag(AnimationClip c) => c.name.Substring(name.Length + 1); // assets are <name>_<tag>
-        var idle = clips.First(c => Tag(c) == "Idle");
-        go.GetComponent<SpriteRenderer>().sprite = AsepriteAnimation.FirstSprite(idle);
-
-        string controllerPath = $"{AnimDir}/{name}.controller";
-        if (File.Exists(controllerPath)) AssetDatabase.DeleteAsset(controllerPath);
-        var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
-        var machine = controller.layers[0].stateMachine;
-        foreach (var clip in clips)
-        {
-            var state = machine.AddState(Tag(clip));
-            state.motion = clip;
-            if (clip == idle) machine.defaultState = state;
-        }
-        EditorUtility.SetDirty(controller);
-
-        var animator = go.GetComponent<Animator>();
-        if (animator == null) animator = go.AddComponent<Animator>(); // not ??: Unity fake-null
-        animator.runtimeAnimatorController = controller;
+        AsepriteAnimation.Animate(go, asepritePath, name, AnimDir);
         if (stateDriven && go.GetComponent<EnemyAnimator>() == null) go.AddComponent<EnemyAnimator>();
     }
 }

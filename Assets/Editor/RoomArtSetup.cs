@@ -1,7 +1,6 @@
 using System.IO;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -137,10 +136,8 @@ public static class RoomArtSetup
         sr.sprite = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.name).First();
         sr.sortingOrder = order;
 
-        var clips = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().ToArray();
-        if (clips.Length > 0 && AnimationUtility.GetObjectReferenceCurveBindings(clips[0]).Length > 0 &&
-            AnimationUtility.GetObjectReferenceCurve(clips[0], AnimationUtility.GetObjectReferenceCurveBindings(clips[0])[0]).Length > 1)
-            go.AddComponent<Animator>().runtimeAnimatorController = PropController(path, prop);
+        if (AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count() > 1)
+            AsepriteAnimation.Animate(go, path, prop, AnimDir); // animated props (torch flicker)
 
         if (!light) return;
         var l = new GameObject("Light", typeof(Light2D)).GetComponent<Light2D>();
@@ -150,15 +147,5 @@ public static class RoomArtSetup
         l.intensity = 1.1f;
         l.pointLightOuterRadius = 4.5f;
         l.pointLightInnerRadius = 0.5f;
-    }
-
-    private static AnimatorController PropController(string asepritePath, string prop)
-    {
-        var clips = AsepriteAnimation.ImportClips(asepritePath, AnimDir, prop);
-        string path = $"{AnimDir}/{prop}.controller";
-        if (File.Exists(path)) AssetDatabase.DeleteAsset(path);
-        var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
-        controller.layers[0].stateMachine.AddState("Idle").motion = clips[0];
-        return controller;
     }
 }

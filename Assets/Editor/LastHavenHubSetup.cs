@@ -17,16 +17,32 @@ public static class LastHavenHubSetup
     private const string HudPrefabPath = "Assets/Prefabs/UI/PlayerHUDCanvas.prefab";
     private const string InputActionsPath = "Assets/Settings/GameInputActions.inputactions";
     private const string ElderDialoguePath = "Assets/ScriptableObjects/Dialogue/Elder_HavenGreeting.asset";
-    private const string ElderSpritePath = "Assets/Art/Sprites/Characters/ElderNpcPlaceholder.png";
-    private const string PortalSpritePath = "Assets/Art/Sprites/Environment/ExpeditionPortalPlaceholder.png";
+    private const string ElderArtPath = "Assets/Art/Sprites/Characters/ElderVeylan.aseprite";
+    private const string PortalArtPath = "Assets/Art/Sprites/Environment/ExpeditionPortal.aseprite";
+    public const string HubAnimDir = "Assets/Art/Animations/Hub";
+
+    /// <summary>M9.5: puts the Aseprite art on the Elder and portal already in the hub scene.</summary>
+    [MenuItem("Eternal Echoes/Setup/Apply Hub Art")]
+    public static void ApplyArt()
+    {
+        var scene = EditorSceneManager.OpenScene(HubScenePath, OpenSceneMode.Single);
+        foreach (var go in scene.GetRootGameObjects())
+        {
+            if (go.name == "ElderVeylan") AsepriteAnimation.Animate(go, ElderArtPath, "ElderVeylan", HubAnimDir);
+            if (go.name == "ExpeditionPortal") AsepriteAnimation.Animate(go, PortalArtPath, "ExpeditionPortal", HubAnimDir);
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        MemoryQuestSetup.ApplyArt();
+        AssetDatabase.SaveAssets();
+        Debug.Log("[LastHavenHubSetup] Hub art applied.");
+        if (Application.isBatchMode) EditorApplication.Exit(0);
+    }
 
     [MenuItem("Eternal Echoes/Setup/Create Last Haven Hub Scene")]
     public static void Execute()
     {
         Debug.Log("[LastHavenHubSetup] Creating LastHavenHub.unity...");
-
-        CreatePlaceholderSprite(ElderSpritePath, new Color32(190, 180, 210, 255), new Color32(218, 178, 86, 255));
-        CreatePlaceholderSprite(PortalSpritePath, new Color32(95, 55, 175, 255), new Color32(145, 210, 245, 255));
 
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -88,8 +104,8 @@ public static class LastHavenHubSetup
         // 6. Elder Veylan NPC
         var elderGo = new GameObject("ElderVeylan");
         elderGo.transform.position = new Vector3(-3f, 1f, 0f);
-        var elderSr = elderGo.AddComponent<SpriteRenderer>();
-        elderSr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ElderSpritePath);
+        elderGo.AddComponent<SpriteRenderer>();
+        AsepriteAnimation.Animate(elderGo, ElderArtPath, "ElderVeylan", HubAnimDir);
         var elderCol = elderGo.AddComponent<CircleCollider2D>();
         elderCol.isTrigger = true;
         elderCol.radius = 1.1f;
@@ -100,13 +116,14 @@ public static class LastHavenHubSetup
         // 7. Expedition Portal
         var portalGo = new GameObject("ExpeditionPortal");
         portalGo.transform.position = new Vector3(4f, 0f, 0f);
-        var portalSr = portalGo.AddComponent<SpriteRenderer>();
-        portalSr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PortalSpritePath);
+        portalGo.AddComponent<SpriteRenderer>();
+        AsepriteAnimation.Animate(portalGo, PortalArtPath, "ExpeditionPortal", HubAnimDir);
         var portalCol = portalGo.AddComponent<CircleCollider2D>();
         portalCol.isTrigger = true;
         portalCol.radius = 1.0f;
 
         EditorSceneManager.SaveScene(scene, HubScenePath);
+        // Re-run Eternal Echoes/Setup/Paint Rooms after this: a new hub scene has no room yet.
 
         EditorBuildSettings.scenes = new[]
         {
@@ -118,32 +135,5 @@ public static class LastHavenHubSetup
         AssetDatabase.Refresh();
         Debug.Log("[LastHavenHubSetup] Completed successfully.");
         if (Application.isBatchMode) EditorApplication.Exit(0);
-    }
-
-    private static void CreatePlaceholderSprite(string path, Color32 primary, Color32 accent)
-    {
-        if (File.Exists(path)) return;
-        string dir = Path.GetDirectoryName(path);
-        if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
-
-        var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
-        var clear = new Color32(0, 0, 0, 0);
-        var outline = new Color32(20, 16, 28, 255);
-
-        for (int y = 0; y < 16; y++)
-        {
-            for (int x = 0; x < 16; x++)
-            {
-                bool inBody = x >= 4 && x <= 11 && y >= 2 && y <= 13;
-                bool isBorder = inBody && (x == 4 || x == 11 || y == 2 || y == 13);
-                bool isAccent = inBody && y >= 10 && y <= 11 && x >= 6 && x <= 9;
-                tex.SetPixel(x, y, !inBody ? clear : (isBorder ? outline : (isAccent ? accent : primary)));
-            }
-        }
-
-        tex.Apply();
-        File.WriteAllBytes(path, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
     }
 }
