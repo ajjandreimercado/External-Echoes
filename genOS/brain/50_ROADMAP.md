@@ -69,6 +69,10 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M9.4 | M9 | done | Environment Tilesets & Room Painting |
 | M9.5 | M9 | done | NPC, Item, Prop & UI Art |
 | M9.6 | M9 | active | Full-Game Art Verification |
+| M10 | — | active | Visual Overhaul (handcrafted gothic environments) |
+| M10.1 | M10 | done | Castle Ruins Dungeon Environment (Sequence 3) |
+| M10.2 | M10 | active | Swap Castle Ruins Arena into GameScene |
+| M10.3 | M10 | active | Atmosphere, Lighting, Animation & Ancient Portal (Sequence 4) |
 
 ---
 
@@ -420,3 +424,28 @@ Children are defined when each phase becomes active.
 - **Objective:** Delete placeholder files; HD-2D lighting and post-processing pass (bloom, vignette) within the mobile budget; full visual pass in Editor and on Android APK.
 - **Completion criteria:** No placeholder references; all EditMode tests pass; APK builds and the human signs off on device.
 - **Dependencies:** M9.2–M9.5
+
+### M10 — Visual Overhaul
+- **Status:** active
+- **Objective:** Replace the repetitive environment art with handcrafted dark-gothic environments to the Sequence 2 standards (`docs/art/sequence2/Sequence2_StyleGuide.md`, DEC-007), one biome at a time, each human-approved before the next.
+- **Children:** M10.1, M10.2, M10.3
+- **Done when:** Each approved biome replaces its production room art without changing gameplay; EditMode tests pass; human signs off on device.
+- **Systems:** [[Art]], [[Dungeon]]
+
+#### M10.1 — Castle Ruins Dungeon Environment (Sequence 3)
+- **Status:** done (human approved 2026-11-29)
+- **Objective:** Floor, wall, architecture, prop, magic and animated libraries as layered Aseprite sources (`ArtSource/Dungeon/`) with PNG exports, six composed rooms (corridor, pillared chamber, library, burial, ritual, portal) in the separate test scene `Assets/Scenes/DungeonArtTest.unity`.
+- **Completion criteria:** Human approves the art and rooms; test scene walkable with existing player movement/collision; EditMode tests pass; production scenes untouched until approval.
+- **Dependencies:** Sequence 2 approval (DEC-007)
+
+#### M10.2 — Swap Castle Ruins Arena into GameScene
+- **Status:** active (swap executed 2026-11-29; awaiting human on-device sign-off)
+- **Objective:** One origin-centred combat arena in GameScene painted from the M10.1 library (encounters spawn at origin + offsets); Y-sort renderer as URP default with pivot sort points on character prefabs; hub keeps Haven art.
+- **Completion criteria:** All encounter spawn offsets and the player spawn on clear floor (tested); updated RoomArtTests + new DungeonArenaTests pass with the full EditMode suite; APK built and human signs off on device (also closes M9.6).
+- **Dependencies:** M10.1
+
+#### M10.3 — Atmosphere, Lighting, Animation & Ancient Portal (Sequence 4)
+- **Status:** active (awaiting human approval; report `docs/art/sequence4/Sequence4_Atmosphere.md`)
+- **Objective:** Flicker/pulse lighting with footprint shadows, ambient animation (crystals, banners, hanging chains/cage), restrained particles (dust, fog, embers, sparks, runes), sorting groups, and the 64x80 ancient portal with Dormant/Activate/Active/Deactivate replacing the hub portal visuals (trigger preserved).
+- **Completion criteria:** Play-tests via existing controls pass (movement, wall + pillar collision, attack/dodge, portal activate/deactivate); EditMode suite passes; human approves on device.
+- **Dependencies:** M10.2

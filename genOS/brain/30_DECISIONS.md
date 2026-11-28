@@ -17,6 +17,7 @@ Keep the Index in sync with entries below. Do not leave blank placeholder rows.
 
 | ID | Status | Date | Title |
 |----|--------|------|-------|
+| DEC-007 | accepted | 2026-11-29 | Sequence 2 visual standards and palette v2 (62 colours) |
 | DEC-006 | accepted | 2026-11-28 | M9 runs autonomously; art approval moves to end-of-milestone review |
 | DEC-005 | accepted | 2026-11-28 | HD-2D / 2.5D pixel-art JRPG art direction |
 | DEC-004 | accepted | 2026-11-28 | AI-drawn Aseprite pixel art is final art; concept key art is the visual target |
@@ -42,6 +43,13 @@ Keep the Index in sync with entries below. Do not leave blank placeholder rows.
 ## Decisions
 
 <!-- Entries go below. Newest first preferred. -->
+
+### DEC-007: Sequence 2 visual standards and palette v2 (62 colours)
+- **Status:** accepted
+- **Date:** 2026-11-29
+- **Reason:** Human approved the Sequence 2 art direction (2026-11-29) and asked for Sequence 3 production.
+- **Impact:** `docs/art/sequence2/Sequence2_StyleGuide.md` is the art standard (materials, value plan, outline rules, depth layers, acceptance criteria). Palette v2 = indices 1–32 frozen + 33–62 appended (`docs/art/sequence2/EternalEchoes_Palette_v2.gpl`); existing sprites unaffected. Environment work uses PNG sheets exported from layered Aseprite sources in `ArtSource/Dungeon/` (outside `Assets/`), sliced by `DungeonArtSetup`. Light-level proposal (biome globals) still to be confirmed on device. Extends DEC-005.
+- **Supersedes:** none
 
 ### DEC-006: M9 runs autonomously; art approval moves to end-of-milestone review
 - **Status:** accepted

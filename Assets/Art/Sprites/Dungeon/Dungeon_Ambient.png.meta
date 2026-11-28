@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: ac9d73247a48cf542a46be2b7bfb0850
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6953038948988144145
+    second: Dungeon_Ambient_0
+  - first:
+      213: 5692830487964029778
+    second: Dungeon_Ambient_1
+  - first:
+      213: 7678998566108592076
+    second: Dungeon_Ambient_2
+  - first:
+      213: -4006654587904227778
+    second: Dungeon_Ambient_3
+  - first:
+      213: 7822713567816877496
+    second: Dungeon_Ambient_4
+  - first:
+      213: -8966396878711171257
+    second: Dungeon_Ambient_5
+  - first:
+      213: -1622597218414980263
+    second: Dungeon_Ambient_6
+  - first:
+      213: 701021061317200393
+    second: Dungeon_Ambient_7
+  - first:
+      213: -3663718590482424821
+    second: Dungeon_Ambient_8
+  - first:
+      213: -4219756909525013678
+    second: Dungeon_Ambient_9
+  - first:
+      213: -6545745466891807094
+    second: Dungeon_Ambient_10
+  - first:
+      213: 5869575563180416727
+    second: Dungeon_Ambient_11
+  - first:
+      213: 186132191285950872
+    second: Dungeon_Ambient_12
+  - first:
+      213: 4361048128246676901
+    second: Dungeon_Ambient_13
+  - first:
+      213: -2730486499726962067
+    second: Dungeon_Ambient_14
+  - first:
+      213: 1674824817450748991
+    second: Dungeon_Ambient_15
+  - first:
+      213: -7947075700489829891
+    second: Dungeon_Ambient_16
+  - first:
+      213: -4029291518929821240
+    second: Dungeon_Ambient_17
+  - first:
+      213: 422615255432926011
+    second: Dungeon_Ambient_18
+  - first:
+      213: -6591388917823807995
+    second: Dungeon_Ambient_19
+  - first:
+      213: -7462737164297518077
+    second: Dungeon_Ambient_20
+  - first:
+      213: 7004265895870799331
+    second: Dungeon_Ambient_21
+  - first:
+      213: 5837620848761375730
+    second: Dungeon_Ambient_22
+  - first:
+      213: -3181382704204271375
+    second: Dungeon_Ambient_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Anim_CrystalViolet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af52b464cbacfe64dbc5da8a52cf0cdf
+      internalID: 1015914538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalViolet_1
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f62f0860663973e4f835bffa166462fa
+      internalID: 522479959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalViolet_2
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a07de81f9dda7af4487f9103f7ba2df9
+      internalID: 1461884960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalViolet_3
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b329b5a7a62a4284fb34313d46526677
+      internalID: -1408968142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf3ae8c5e07a9c442a197cdfd7565ce5
+      internalID: -1714149275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan_1
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70c486df94b8b9540936a2b91a03729e
+      internalID: -3515629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan_2
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b889d6742a5a1941a215db2f7cb67f2
+      internalID: -219885119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan_3
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee58d6b3a9b4e3b4c8d0f58d3f0653b9
+      internalID: 1168758435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerCrimson_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 658efbd648ddbf9409959200dad385a6
+      internalID: -998034121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerCrimson_1
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcd58656923a47d42b6103f85e312c8b
+      internalID: 1328068233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerCrimson_2
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54e259642a7ca07418364e72d64f0b3c
+      internalID: 1533081059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerCrimson_3
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 940cf487e2ecd2d4a852114c5d056ea4
+      internalID: 563558404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerTorn_0
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7416b0582b699943812729e0c22ca88
+      internalID: 1585618923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerTorn_1
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28b93b1164c95d54ca6eaf6f9fa02104
+      internalID: -1355525255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerTorn_2
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35031df29954da44b976910135011c6f
+      internalID: 1931460794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_BannerTorn_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 16
+        width: 16
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a85d0bc650820249adeb97c6fd55443
+      internalID: -1536549721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_ChainHanging_0
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 6
+        width: 9
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.97727275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d8f8f4c1250d354ba918931d512c67b
+      internalID: -1974554578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_ChainHanging_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 6
+        width: 9
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.97727275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ebf4f105d3c28345acd82a639fb1bfd
+      internalID: -1898572322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_ChainHanging_2
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 6
+        width: 9
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.97727275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adea7bec23e235d4c8dd4c59fb4b62c5
+      internalID: -146027901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_ChainHanging_3
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 6
+        width: 9
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.97727275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80ceabd2ba1c82542aeaacf20f117470
+      internalID: -1101165711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CageHanging_0
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 0
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.98}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c82598b3162cb5b4c880ca489bcca57b
+      internalID: -1014686360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CageHanging_1
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.98}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0c6c7831b286014ca2899398e7a5d1c
+      internalID: -1874696890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CageHanging_2
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 0
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.98}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec1e30048ae2d9e4c9b798361f82c4ed
+      internalID: 470577123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CageHanging_3
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.98}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a1ecf564f611548ae7044310c223ff
+      internalID: -1520565220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0f4f9b36e58d9af4295c7b41564c957e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Anim_BannerCrimson_0: -998034121
+      Anim_BannerCrimson_1: 1328068233
+      Anim_BannerCrimson_2: 1533081059
+      Anim_BannerCrimson_3: 563558404
+      Anim_BannerTorn_0: 1585618923
+      Anim_BannerTorn_1: -1355525255
+      Anim_BannerTorn_2: 1931460794
+      Anim_BannerTorn_3: -1536549721
+      Anim_CageHanging_0: -1014686360
+      Anim_CageHanging_1: -1874696890
+      Anim_CageHanging_2: 470577123
+      Anim_CageHanging_3: -1520565220
+      Anim_ChainHanging_0: -1974554578
+      Anim_ChainHanging_1: -1898572322
+      Anim_ChainHanging_2: -146027901
+      Anim_ChainHanging_3: -1101165711
+      Anim_CrystalCyan_0: -1714149275
+      Anim_CrystalCyan_1: -3515629
+      Anim_CrystalCyan_2: -219885119
+      Anim_CrystalCyan_3: 1168758435
+      Anim_CrystalViolet_0: 1015914538
+      Anim_CrystalViolet_1: 522479959
+      Anim_CrystalViolet_2: 1461884960
+      Anim_CrystalViolet_3: -1408968142
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -12,7 +12,7 @@ namespace EternalEchoes.Tests.EditMode
 {
     public class RoomArtTests
     {
-        [TestCase("Assets/Scenes/GameScene.unity")]
+        // GameScene moved to the M10.2 dungeon arena: covered by DungeonArenaTests.
         [TestCase("Assets/Scenes/LastHavenHub.unity")]
         public void Scene_HasPaintedFloorAndWalls(string scenePath)
         {

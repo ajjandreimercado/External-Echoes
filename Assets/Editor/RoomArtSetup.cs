@@ -8,7 +8,8 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
 // M9.4: paints a walled room (floor + 2-high back wall + ledge border) with props and warm 2D lights
-// into GameScene (castle) and LastHavenHub (haven). HD-2D mood comes from a dim global light (DEC-005).
+// into LastHavenHub (haven). HD-2D mood comes from a dim global light (DEC-005).
+// M10.2: GameScene is painted by DungeonArtSetup ("Paint GameScene Arena"); this script must not touch it.
 public static class RoomArtSetup
 {
     private const string EnvDir = "Assets/Art/Sprites/Environment";
@@ -29,14 +30,6 @@ public static class RoomArtSetup
     public static void Execute()
     {
         LoadTiles("SanctumTiles"); // ponytail: no runtime area theming yet (TASK-003); tiles ready for it
-
-        PaintScene("Assets/Scenes/GameScene.unity", "CastleTiles", 26, 16, 0.45f, (room, half, top) =>
-        {
-            for (int x = -9; x <= 9; x += 6) AddProp(room, "Torch", new Vector2(x + 0.5f, top - 1.4f), -5, light: true);
-            foreach (int x in new[] { -6, 6 }) AddProp(room, "Banner", new Vector2(x + 0.5f, top - 1.5f), -6);
-            foreach (var p in new[] { new Vector2(-half.x + 2f, -half.y + 2f), new Vector2(half.x - 2f, -half.y + 2f), new Vector2(-half.x + 2f, 2f) })
-                AddProp(room, "Crate", p, 0);
-        });
 
         PaintScene("Assets/Scenes/LastHavenHub.unity", "HavenTiles", 28, 16, 0.55f, (room, half, top) =>
         {

@@ -46,7 +46,7 @@ namespace EternalEchoes.Tests.EditMode
             {
                 Sprite SpriteOf(string go) => scene.GetRootGameObjects().First(g => g.name == go).GetComponent<SpriteRenderer>().sprite;
                 Assert.AreEqual("Assets/Art/Sprites/Characters/ElderVeylan.aseprite", ArtPath(SpriteOf("ElderVeylan")));
-                Assert.AreEqual("Assets/Art/Sprites/Environment/ExpeditionPortal.aseprite", ArtPath(SpriteOf("ExpeditionPortal")));
+                Assert.AreEqual("Assets/Art/Sprites/Dungeon/Portal_Ancient.png", ArtPath(SpriteOf("ExpeditionPortal")));   // Sequence 4 ancient portal
             }
             finally
             {

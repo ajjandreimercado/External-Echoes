@@ -1,0 +1,387 @@
+fileFormatVersion: 2
+guid: f494b5f3d8cb7b34b92aefa838fa38f9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3912978138091890219
+    second: Dungeon_Ambient_Glow_0
+  - first:
+      213: 4869317631929916612
+    second: Dungeon_Ambient_Glow_1
+  - first:
+      213: 5089315503245472962
+    second: Dungeon_Ambient_Glow_2
+  - first:
+      213: -1903643708665216944
+    second: Dungeon_Ambient_Glow_3
+  - first:
+      213: 9074504965717702415
+    second: Dungeon_Ambient_Glow_4
+  - first:
+      213: -5869664961937703813
+    second: Dungeon_Ambient_Glow_5
+  - first:
+      213: 5775819573283993866
+    second: Dungeon_Ambient_Glow_6
+  - first:
+      213: -4585573699548593858
+    second: Dungeon_Ambient_Glow_7
+  - first:
+      213: -8136531898067420760
+    second: Dungeon_Ambient_Glow_8
+  - first:
+      213: 2250853409094115763
+    second: Dungeon_Ambient_Glow_9
+  - first:
+      213: -7953306692122364681
+    second: Dungeon_Ambient_Glow_10
+  - first:
+      213: -8061489928747558827
+    second: Dungeon_Ambient_Glow_11
+  - first:
+      213: -3484191183855471010
+    second: Dungeon_Ambient_Glow_12
+  - first:
+      213: -6144010973706296177
+    second: Dungeon_Ambient_Glow_13
+  - first:
+      213: -1769006091544258245
+    second: Dungeon_Ambient_Glow_14
+  - first:
+      213: 3858303388205334525
+    second: Dungeon_Ambient_Glow_15
+  - first:
+      213: -7118496074886661619
+    second: Dungeon_Ambient_Glow_16
+  - first:
+      213: 5899409298580406544
+    second: Dungeon_Ambient_Glow_17
+  - first:
+      213: 4900638846202498087
+    second: Dungeon_Ambient_Glow_18
+  - first:
+      213: -1580322246232014591
+    second: Dungeon_Ambient_Glow_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Anim_CrystalViolet__E_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0028f71d00d74644cb2e90f5d25f239a
+      internalID: -603038303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalViolet__E_1
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cf976001dab74c4e91bab900a9a17e0
+      internalID: 2039751074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalViolet__E_2
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99d1e501f157b3745bdb73bda1d6d120
+      internalID: 1140687457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalViolet__E_3
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 24
+        width: 24
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d6bbd18f5b680443a7065b659397d14
+      internalID: 1946348013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan__E_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75781d22e02a4294d843097d32c43316
+      internalID: -227525473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan__E_1
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ad532eb665cf4f4385af46d118223f5
+      internalID: 1213090631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan__E_2
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5283c75ae358bc74aa456a95c11ff3fa
+      internalID: 1735301177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anim_CrystalCyan__E_3
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 24
+        width: 16
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.30769232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf0ccdb7657efbd4a86df5b7423c1e79
+      internalID: -954345865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 823cd59d3f7ef84418bbdf64d9e78949
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Anim_CrystalCyan__E_0: -227525473
+      Anim_CrystalCyan__E_1: 1213090631
+      Anim_CrystalCyan__E_2: 1735301177
+      Anim_CrystalCyan__E_3: -954345865
+      Anim_CrystalViolet__E_0: -603038303
+      Anim_CrystalViolet__E_1: 2039751074
+      Anim_CrystalViolet__E_2: 1140687457
+      Anim_CrystalViolet__E_3: 1946348013
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

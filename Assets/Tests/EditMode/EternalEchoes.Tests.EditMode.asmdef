@@ -13,13 +13,15 @@
         "EternalEchoes.SaveSystem",
         "EternalEchoes.Progression",
         "EternalEchoes.Audio",
+        "EternalEchoes.Visual",
         "Unity.2D.Aseprite.Editor",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Unity.RenderPipelines.Universal.2D.Runtime"
     ],
     "includePlatforms": [
         "Editor"

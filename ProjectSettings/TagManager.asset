@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -38,6 +38,33 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Void
+    uniqueID: 1995646112
+    locked: 0
+  - name: Ground
+    uniqueID: 2024493761
+    locked: 0
+  - name: GroundDecor
+    uniqueID: 1150257042
+    locked: 0
+  - name: Shadows
+    uniqueID: 1205848513
+    locked: 0
+  - name: WallsBack
+    uniqueID: 1966042580
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Foreground
+    uniqueID: 812974931
+    locked: 0
+  - name: FX
+    uniqueID: 1910366644
+    locked: 0
+  - name: Atmosphere
+    uniqueID: 1420028998
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

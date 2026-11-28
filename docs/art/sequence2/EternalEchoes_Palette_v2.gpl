@@ -1,0 +1,67 @@
+GIMP Palette
+Name: Eternal Echoes v2
+Columns: 8
+#
+0 0 0	index 0 transparent
+18 12 28	01 outline ink #120c1c
+31 22 48	02 deep indigo 1 #1f1630
+46 34 70	03 deep indigo #2e2246
+67 50 94	04 indigo mid #43325e
+92 74 125	05 dusk violet #5c4a7d
+74 42 122	06 dark violet #4a2a7a
+110 63 174	07 royal purple #6e3fae
+154 95 214	08 magical violet #9a5fd6
+196 142 240	09 lavender #c48ef0
+236 210 255	10 lavender light #ecd2ff
+29 42 68	11 midnight blue #1d2a44
+47 68 102	12 midnight mid #2f4466
+75 106 143	13 steel blue #4b6a8f
+119 152 184	14 sky steel #7798b8
+180 205 224	15 pale blue #b4cde0
+90 46 26	16 ember brown #5a2e1a
+154 82 35	17 rust #9a5223
+216 138 44	18 torch amber #d88a2c
+242 193 78	19 gold light #f2c14e
+255 240 168	20 flame core #fff0a8
+107 63 58	21 leather dark #6b3f3a
+168 103 90	22 leather #a8675a
+224 165 133	23 skin #e0a585
+244 211 181	24 skin light #f4d3b5
+232 228 216	25 bone light #e8e4d8
+62 15 30	26 crimson dark #3e0f1e
+122 26 42	27 muted crimson #7a1a2a
+184 46 54	28 banner red #b82e36
+228 90 74	29 blood light #e45a4a
+58 61 74	30 stone dark #3a3d4a
+93 97 112	31 stone gray #5d6170
+141 144 160	32 stone light #8d90a0
+25 25 32	33 charcoal deep #191920
+38 38 47	34 charcoal #26262f
+74 77 92	35 stone shadow #4a4d5c
+118 122 137	36 stone mid light #767a89
+179 181 191	37 stone highlight #b3b5bf
+217 216 214	38 marble white #d9d8d6
+15 26 29	39 teal abyss #0f1a1d
+24 42 45	40 teal deep #182a2d
+36 61 62	41 teal dark #243d3e
+53 85 82	42 teal stone #355552
+77 113 107	43 teal light #4d716b
+115 154 143	44 teal pale #739a8f
+29 42 31	45 moss deep #1d2a1f
+46 66 41	46 moss dark #2e4229
+74 98 50	47 moss green #4a6232
+116 137 63	48 moss light #74893f
+79 59 30	49 antique gold dark #4f3b1e
+138 106 52	50 antique gold #8a6a34
+194 160 90	51 antique gold light #c2a05a
+234 116 36	52 torch orange #ea7424
+143 136 189	53 cool lavender #8f88bd
+205 198 236	54 cool lavender light #cdc6ec
+35 121 154	55 spectral deep #23799a
+82 199 224	56 spectral cyan #52c7e0
+196 243 251	57 spectral white #c4f3fb
+42 27 23	58 old wood deep #2a1b17
+69 41 30	59 old wood dark #45291e
+107 67 44	60 old wood #6b432c
+166 158 136	61 bone mid #a69e88
+111 104 88	62 bone shadow #6f6858

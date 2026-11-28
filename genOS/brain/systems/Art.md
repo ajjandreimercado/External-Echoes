@@ -20,8 +20,15 @@ Own the visual spec and asset pipeline so every sprite drawn in Aseprite drops i
 - Master palette (approved 2026-11-28): `Assets/Art/Source/EternalEchoes_Palette.aseprite` (load it into every new sprite)
 - Game sprites: `.aseprite` saved straight into `Assets/Art/Sprites/**` (Characters, Enemies, Environment, Items, Effects, UI); import defaults in `Assets/Editor/AsepriteImportDefaults.cs`, guarded by `ArtPipelineTests`
 - Tags become clips through `AsepriteAnimation` (root-bound copies under `Assets/Art/Animations/**`). Wiring: `PlayerAnimationSetup` (hero blend trees), `EnemyArt` (enemies + `EnemyAnimator`), `RoomArtSetup` (tilemaps, props, lights, HD-2D volume `Assets/Settings/HD2DVolumeProfile.asset`), `LastHavenHubSetup.ApplyArt` (Elder, portal, memory orb), `PlayerHUDSetup` (HUD)
+- GameScene room = Castle Ruins arena from `Assets/Art/Sprites/Dungeon/dungeon_arena.json`, painted by `DungeonArtSetup` menu "4 Paint GameScene Arena" (origin-centred: encounters spawn at (0,0) + offsets; combat zone kept clear, guarded by `DungeonArenaTests`). `RoomArtSetup` now paints only LastHavenHub
+- All prefab/hub SpriteRenderers sort by Pivot (`DungeonArtSetup.ApplyPivotSorting`); prefab setup scripts do not set it, so re-run step 4 after them (DungeonArenaTests fails otherwise)
+- Sequence 4 (M10.3): visual-only runtime scripts in `Assets/Scripts/Visual/` (LightFlicker, GlowPulse, PortalVisualController); `DungeonAtmosphere` (menu 5) applies lights/shadows/particles/animation/sorting groups and the ancient portal (`ArtSource/Dungeon/Portal_Ancient.aseprite`); `DungeonPlayTest` (menus 6-7) drives the player with a virtual gamepad and writes `docs/art/sequence4/playtest_*.md`. Re-run order after repainting: menu 4 (arena) or 2 (test scene), then 5
+- Particle systems use sprite mode sized in world units: startSize = sprite pixels / 16, one sprite size per system
 - Re-run order after a HUD rebuild: `PlayerHUDSetup` then `MobileUIPolishSetup`. After a new hub scene: `LastHavenHubSetup` then `RoomArtSetup`
 - Art generators are scratch Python; the `.aseprite` files are the source of truth
+- Visual standard (DEC-007): `docs/art/sequence2/Sequence2_StyleGuide.md`; palette v2 `docs/art/sequence2/EternalEchoes_Palette_v2.gpl` (indices 1–32 frozen, 33–62 added)
+- Dungeon environment (M10.1): layered sources `ArtSource/Dungeon/*.aseprite` (outside `Assets/` so Unity does not double-import) + regen tools in `ArtSource/Dungeon/tools/`; PNG exports + `dungeon_unity.json` in `Assets/Art/Sprites/Dungeon/`; `Assets/Editor/DungeonArtSetup.cs` slices sheets (ISpriteEditorDataProvider), builds Tiles/clips and the test scene `Assets/Scenes/DungeonArtTest.unity`
+- Sorting layers (additive, Default unchanged): Void, Ground, GroundDecor, Shadows, WallsBack, **Default** (Y-sorted entities), Foreground, FX, Atmosphere. Y-sort lives in `Assets/Settings/Renderer2D_YSort.asset` (URP renderer index 1), the URP **default renderer** since M10.2
 
 ## Invariants
 - 16 PPU everywhere, point filter, no compression (the pixel-perfect camera depends on it).
@@ -34,6 +41,9 @@ Own the visual spec and asset pipeline so every sprite drawn in Aseprite drops i
 - One key light from the top-left on every asset; shadow side bottom-right. Outline: 1px near-black purple (`#120c1c`) on every sprite.
 - Ground shadows are separate sprites, never baked into character art, so characters sit correctly under 2D lights.
 - 2.5D depth comes from presentation (2D lights, ground shadows, layered Tilemaps, bloom/vignette), never from 3D models.
+- Entity props pivot 8px above their ground contact (same rule as characters) so Y-sorting compares like with like; footprint-only box colliders; wall tiles use Grid colliders so detailed wall art never changes collision.
+- Painted tilemap colliders must run `TilemapCollider2D.ProcessTilemapChanges()` + `CompositeCollider2D.GenerateGeometry()` before the scene is saved, or the saved composite is empty and walls block nothing (guarded by DungeonArenaTests)
+- Back walls are 3 tiles (48px) of face below a wall-top cap; wall tops/corners come from the 47-tile `WT_*` autotile set derived from the floor mask.
 
 ## Notes
 - Concept is 3/4 top-down with chibi proportions (~2 heads tall), dark outlines, warm torch/gold accents against cool purple.
