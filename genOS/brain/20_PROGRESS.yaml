@@ -5,7 +5,7 @@
 schema_version: 2
 
 # ISO date of last SHUTDOWN update (YYYY-MM-DD)
-last_updated: 2026-11-28
+last_updated: 2026-11-29
 
 # Who last wrote this file (e.g. cursor-agent, agy-agent, agency:unity-specialist)
 last_agent: claude-code
@@ -34,9 +34,8 @@ known_issues:
   - "Unity engine MCP deferred until engine tooling setup; Graphify can now be configured if desired"
 
 # Blockers requiring human decision or external input
-blocked:
-  - "M9.6 APK: Unity 6000.5.4f1 has no Android Build Support module (only 6000.3.29f1 does). Human installs it via Unity Hub, then run Eternal Echoes/Build/Build Android APK (AndroidBuildPipeline.BuildApk). Builds/Android/EternalEchoes.apk is a stale Nov 27 build."
+blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M9 autonomous run (DEC-006): M9.1-M9.5 done; M9.6 code complete (placeholders deleted, PlaceholderFreeTests, HD-2D bloom+vignette volume, EditMode 67/67). APK NOT built: Android module missing for 6000.5.4f1 (see blocked). Remaining: install module + build APK, human reviews all art and signs off on device (M9.6 completion criterion). Backlog TASK-002 (enemy death clips), TASK-003 (per-area room theming), TASK-004 (dialogue/upgrade UI views). Torch glow and bloom not verifiable in offscreen batch renders; check in Editor play mode or on device."
+session_summary: "M9 autonomous run (DEC-006): M9.1-M9.6 code complete (placeholders deleted, HD-2D bloom+vignette, EditMode 67/67). Android modules installed for 6000.5.4f1; fresh APK built 2026-11-29 at Builds/Android/EternalEchoes.apk (67 MB). Remaining for M9.6: human reviews all art and signs off on device; check torch glow/bloom and overall scene brightness (global light 0.45 reads very dark in editor renders). Backlog TASK-002 (enemy death clips), TASK-003 (per-area room theming), TASK-004 (dialogue/upgrade UI views)."
