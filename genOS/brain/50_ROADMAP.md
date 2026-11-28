@@ -62,12 +62,19 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M8.1 | M8 | done | Fast & Ranged Enemy Archetypes + Area 2 |
 | M8.2 | M8 | done | Second Boss & Expanded Upgrade/Memory Pool |
 | M8.3 | M8 | done | Multiple Endings & NPC Storyline Finale |
+| M9 | — | active | Art Integration |
+| M9.1 | M9 | done | Art Spec, Palette & Import Pipeline |
+| M9.2 | M9 | active | Player Hero Sprite & Directional Animation |
+| M9.3 | M9 | planned | Enemy & Boss Sprites |
+| M9.4 | M9 | planned | Environment Tilesets & Room Painting |
+| M9.5 | M9 | planned | NPC, Item, Prop & UI Art |
+| M9.6 | M9 | planned | Full-Game Art Verification |
 
 ---
 
 ## Suggested sequence
 
-Strictly M1 → M8 in order. One task at a time. Each phase requires human confirmation before the next begins ([[30_DECISIONS]] DEC-003).
+Strictly M1 → M9 in order. One task at a time. Each phase requires human confirmation before the next begins ([[30_DECISIONS]] DEC-003).
 
 ---
 
@@ -370,3 +377,46 @@ Children are defined when each phase becomes active.
 - **Objective:** `EndingDefinitionSO`, `EndingEvaluator` (3 endings), and expanded `Elder_FinaleDialogue.asset`.
 - **Completion criteria:** Ending evaluator deterministically resolves all 3 endings from persistent story flags.
 - **Dependencies:** M5.2, M8.2
+
+### M9 — Art Integration
+- **Status:** active
+- **Objective:** Replace every placeholder sprite with final pixel art drawn in Aseprite, matching `brain/references/concept-key-art.webp` (DEC-004). Audio is out of scope (see Backlog TASK-001).
+- **Children:** M9.1–M9.6
+- **Done when:** No `*Placeholder.png` is referenced by any scene, prefab or setup script; all EditMode tests pass; the human approves the in-game look.
+- **Systems:** [[Art]], [[Movement]], [[Enemies]], [[Dungeon]], [[UI]]
+
+#### M9.1 — Art Spec, Palette & Import Pipeline
+- **Status:** done
+- **Objective:** Lock sizes, pivots, palette and frame layout in [[Art]]; master palette file; import rule for 32px character sheets with feet pivot; `.aseprite` sources under `Assets/Art/Source`.
+- **Completion criteria:** Palette approved by human; EditMode test verifies import settings (16 PPU, point filter, no compression) and feet pivot for character sheets.
+- **Dependencies:** M8
+
+#### M9.2 — Player Hero Sprite & Directional Animation
+- **Status:** active
+- **Objective:** Hero (dark hair, red scarf/cape, sword) as a 32×32 sheet: idle, walk, attack, dodge, hurt, dead in down/up/side rows (left = side + flipX); Animator blend trees on existing `MoveX`/`MoveY`.
+- **Completion criteria:** Human approves the hero; EditMode test confirms each directional state has 3 clips with >1 frame (dead excepted); existing PlayerAnimation tests pass.
+- **Dependencies:** M9.1
+
+#### M9.3 — Enemy & Boss Sprites
+- **Status:** planned
+- **Objective:** Skeleton Sentinel, Shadow Stalker, Void Acolyte (+ projectile) at 32×32; Ruined Warden and Abyssal Sovereign at 48×48; idle/move/attack/death, side-facing with existing `flipX`.
+- **Completion criteria:** Human approves each; enemy prefabs reference final sheets; enemy tests pass.
+- **Dependencies:** M9.1
+
+#### M9.4 — Environment Tilesets & Room Painting
+- **Status:** planned
+- **Objective:** 16×16 tilesets for Area 1 (ruined castle), Area 2 (Sunken Sanctum) and The Last Haven; room setup paints floor/wall Tilemaps; torches and props with URP 2D lights (DEC-005).
+- **Completion criteria:** Each room type renders floor + walls in GameScene and LastHavenHub; Dungeon tests pass.
+- **Dependencies:** M9.1
+
+#### M9.5 — NPC, Item, Prop & UI Art
+- **Status:** planned
+- **Objective:** Elder NPC, memory orb, expedition portal, HUD (portrait, HP/stamina bars, buttons, joystick), upgrade cards, dialogue box.
+- **Completion criteria:** Human approves; HUD and Mobile UI tests pass; touch target sizes unchanged.
+- **Dependencies:** M9.1
+
+#### M9.6 — Full-Game Art Verification
+- **Status:** planned
+- **Objective:** Delete placeholder files; HD-2D lighting and post-processing pass (bloom, vignette) within the mobile budget; full visual pass in Editor and on Android APK.
+- **Completion criteria:** No placeholder references; all EditMode tests pass; APK builds and the human signs off on device.
+- **Dependencies:** M9.2–M9.5

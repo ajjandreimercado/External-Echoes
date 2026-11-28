@@ -13,6 +13,7 @@ Durable ad-hoc queue for non-milestone work (bugs, ideas). AI-owned. See `AGENTS
 ## Todo
 
 <!-- Queued work not yet started -->
+- [TASK-001] Source/compose SFX and music for existing SoundCueSOs (Audio folders empty; outside M9)
 
 ## Done
 

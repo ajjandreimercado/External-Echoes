@@ -13,10 +13,10 @@ This file tracks which specialist agents (e.g., Agency Agents) are active, defer
 - `engineering-mobile-release-engineer` (engineering/engineering-mobile-release-engineer.md) — M1 Android build configuration and APK verification (M1.3, M1.8); reuse in M7.
 
 ## Optional Specialists
-- none
+- `aseprite:*` plugin agents (animation-director, palette-smith, pixel-critic, rig-builder) — M9 art production in Aseprite (installed with the Aseprite AI Artist plugin).
+- `technical-artist` (game-development/technical-artist.md) — M9 import pipeline and animation wiring. **Proposed promotion; not installed yet.**
 
 ## Deferred Agents
-- `technical-artist` (game-development/technical-artist.md) — M2: pixel-art import pipeline, animation, 2D lighting.
 - `level-designer` (game-development/level-designer.md) — M4: room layouts, encounter pacing.
 - `economy-designer` (game-development/economy-designer.md) — M4/M6: upgrade and currency balance.
 - `narrative-designer` (game-development/narrative-designer.md) — M5: dialogue, memories, multiple endings.

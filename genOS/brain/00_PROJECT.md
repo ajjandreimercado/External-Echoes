@@ -50,7 +50,7 @@ Not applicable (commercial-quality game project).
 - Camera: top-down, landscape orientation
 - Input: Unity Input System
 - Platform: Android first; Windows PC later (keyboard + mouse without rewriting gameplay systems)
-- Art: custom 16-bit pixel art, refined in Aseprite (sprite sheets, animations)
+- Art: custom 16-bit pixel art drawn in Aseprite (sprite sheets, animations); visual target is `brain/references/concept-key-art.webp`
 - Tools: Aseprite (sprite art), Visual Studio (code), Git (version control)
 
 ## Core User Workflow / Domain Loop
@@ -64,8 +64,8 @@ Hub (The Last Haven: NPCs, permanent upgrades, memories, equipment) → start ex
 - No keyboard-dependent gameplay; large touch-friendly UI.
 - Modular, maintainable architecture: ScriptableObjects for configurable content, gameplay logic separated from UI, no oversized manager classes.
 - No deprecated Unity APIs; avoid unnecessary packages.
-- Visual direction: dark fantasy palette (purple, blue, violet, muted gold), atmospheric lighting, distinct silhouettes, consistent sprite dimensions, readable on mobile.
-- AI-generated art is concept material only; any temporary placeholder art must be explicitly labelled as temporary.
+- Visual direction: HD-2D / 2.5D pixel-art JRPG (DEC-005): chibi hand-pixelled sprites with modern depth, lighting and atmosphere; dark fantasy palette (purple, blue, violet, muted gold), atmospheric lighting, distinct silhouettes, consistent sprite dimensions, readable on mobile.
+- Final art is pixel art drawn by AI inside Aseprite (Aseprite AI Artist plugin), matched to the approved concept `brain/references/concept-key-art.webp`; the human approves each asset. Any remaining placeholder art must be explicitly labelled as temporary until replaced (DEC-004).
 - Never claim untested functionality works; validate each feature before proceeding.
 - Development follows phases in order (see roadmap); wait for human confirmation between phases.
 

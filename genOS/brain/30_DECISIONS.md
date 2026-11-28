@@ -17,6 +17,8 @@ Keep the Index in sync with entries below. Do not leave blank placeholder rows.
 
 | ID | Status | Date | Title |
 |----|--------|------|-------|
+| DEC-005 | accepted | 2026-11-28 | HD-2D / 2.5D pixel-art JRPG art direction |
+| DEC-004 | accepted | 2026-11-28 | AI-drawn Aseprite pixel art is final art; concept key art is the visual target |
 | DEC-003 | accepted | 2026-11-27 | Phased, one-task-at-a-time development |
 | DEC-002 | accepted | 2026-11-27 | Architecture: ScriptableObject content, logic/UI split, persistent vs run save data |
 | DEC-001 | accepted | 2026-11-27 | Stack: Unity 6 LTS, URP 2D, C#, Input System, Android first |
@@ -39,6 +41,20 @@ Keep the Index in sync with entries below. Do not leave blank placeholder rows.
 ## Decisions
 
 <!-- Entries go below. Newest first preferred. -->
+
+### DEC-005: HD-2D / 2.5D pixel-art JRPG art direction
+- **Status:** accepted
+- **Date:** 2026-11-28
+- **Reason:** Human set the art direction (2026-11-28): hand-pixelled chibi JRPG sprites shown with modern 2.5D depth, lighting and atmosphere, in the spirit of HD-2D games (inspiration only, nothing copied). Master palette approved the same day.
+- **Impact:** Sprites stay fully 2D, on the approved palette, with one shared perspective (3/4 top-down), outline treatment and light direction. Depth comes from presentation inside URP 2D (keeps DEC-001): 2D lights, separate ground shadows, layered Tilemaps, light post-processing (bloom, vignette). No 3D geometry, 3D models or painted HD characters. Post effects stay inside the mobile performance budget. Rules live in [[Art]]. Extends DEC-004.
+- **Supersedes:** none
+
+### DEC-004: AI-drawn Aseprite pixel art is final art; concept key art is the visual target
+- **Status:** accepted
+- **Date:** 2026-11-28
+- **Reason:** Human approved (2026-11-28) that sprites drawn by Claude live in Aseprite via the Aseprite AI Artist plugin count as final art, and supplied the concept sheet as the art direction. No AI image generators produce final assets.
+- **Impact:** Replaces the "AI art is concept-only" constraint in [[00_PROJECT]]. All M9 art is drawn in Aseprite (source `.aseprite` kept in repo), matched to `brain/references/concept-key-art.webp`, reviewed by the human per asset, exported as PNG sheets into `Assets/Art/Sprites`. Primary tool: Aseprite AI Artist (live); pixel-plugin is secondary.
+- **Supersedes:** none
 
 ### DEC-003: Phased, one-task-at-a-time development
 - **Status:** accepted

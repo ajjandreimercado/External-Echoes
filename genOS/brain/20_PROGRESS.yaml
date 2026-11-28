@@ -8,26 +8,28 @@ schema_version: 2
 last_updated: 2026-11-28
 
 # Who last wrote this file (e.g. cursor-agent, agy-agent, agency:unity-specialist)
-last_agent: agy-agent
+last_agent: claude-code
 
 # Host that last wrote this file (e.g. cursor, antigravity, other)
-last_ide: antigravity
+last_ide: claude-desktop
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M8
+current_milestone: M9.2
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Story, Enemies, Dungeon]
+systems_in_scope: [Art, Movement, Enemies, Dungeon, UI]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on: []
 
 # Known bugs or risks
 known_issues:
+  - "Older plans cite Unity 6000.3.29f1; project runs on 6000.5.4f1 (C:/Program Files/Unity/Hub/Editor/6000.5.4f1/Editor/Unity.exe). Running the old editor rewrites packages-lock.json."
+  - "pixel-plugin Windows fix lives in its plugin cache .mcp.json; a plugin update reverts it"
   - "Unity engine MCP deferred until engine tooling setup; Graphify can now be configured if desired"
 
 # Blockers requiring human decision or external input
@@ -35,4 +37,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M8 (Content Expansion) confirmed complete by human. All roadmap milestones M1-M8 (M8.1-M8.3) are done, with 57/57 EditMode tests passing."
+session_summary: "M9.1 done: master palette approved (Assets/Art/Source/EternalEchoes_Palette.aseprite); .aseprite import defaults (Assets/Editor/AsepriteImportDefaults.cs) guarded by ArtPipelineTests; EditMode 58/58. Human set HD-2D / 2.5D JRPG art direction (DEC-005, rules in systems/Art.md). Human must see every sprite as an image before it is wired in. Next: M9.2 hero sprite: write its detailed plan, draw the hero and send images for critique before touching PlayerAnimationSetup."

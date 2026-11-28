@@ -64,3 +64,4 @@ genOS supports two organizational layouts:
 | [[SaveSystem]] | data | `SaveSystem.md` |
 | [[UI]] | presentation | `UI.md` |
 | [[Audio]] | presentation | `Audio.md` |
+| [[Art]] | presentation | `Art.md` |
