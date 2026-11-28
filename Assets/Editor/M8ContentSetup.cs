@@ -10,7 +10,6 @@ using EternalEchoes.Story;
 
 public static class M8ContentSetup
 {
-    private const string SpritePath = "Assets/Art/Sprites/Enemies/AbyssalSovereignPlaceholder.png";
     private const string StatsPath = "Assets/ScriptableObjects/Enemies/AbyssalSovereignStats.asset";
     private const string DiedEventPath = "Assets/ScriptableObjects/Events/AbyssalSovereignDiedEvent.asset";
     private const string PrefabPath = "Assets/Prefabs/Enemies/AbyssalSovereign.prefab";
@@ -34,8 +33,6 @@ public static class M8ContentSetup
         }
 
         // 1. AbyssalSovereign Sprite, Stats, Event & Prefab
-        CreatePlaceholderBossSprite();
-        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath);
 
         var stats = LoadOrCreate<EnemyStatsSO>(StatsPath);
         stats.Configure(350f, 0.75f, 3.0f, 10f, 1.7f, 38f, 1.4f, 0.38f, 8f);
@@ -45,7 +42,7 @@ public static class M8ContentSetup
 
         EnsureDir(PrefabPath);
         var go = new GameObject("AbyssalSovereign");
-        go.AddComponent<SpriteRenderer>().sprite = sprite;
+        go.AddComponent<SpriteRenderer>();
         var rb = go.AddComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
@@ -57,6 +54,7 @@ public static class M8ContentSetup
         go.AddComponent<KnockbackReceiver>();
         go.AddComponent<EnemyAI>().Configure(stats, playerSet);
         go.AddComponent<EnemyLifecycle>().Configure(stats, diedEvent);
+        EnemyArt.Apply(go, "AbyssalSovereign");
 
         var bossPrefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabPath);
         Object.DestroyImmediate(go);
@@ -94,32 +92,6 @@ public static class M8ContentSetup
         AssetDatabase.Refresh();
         Debug.Log("[M8ContentSetup] Completed successfully.");
         if (Application.isBatchMode) EditorApplication.Exit(0);
-    }
-
-    private static void CreatePlaceholderBossSprite()
-    {
-        if (File.Exists(SpritePath)) return;
-        EnsureDir(SpritePath);
-        var tex = new Texture2D(24, 24, TextureFormat.RGBA32, false);
-        var clear = new Color32(0, 0, 0, 0);
-        var outline = new Color32(15, 10, 22, 255);
-        var cloak = new Color32(55, 32, 95, 255);
-        var core = new Color32(230, 85, 130, 255);
-
-        for (int y = 0; y < 24; y++)
-        {
-            for (int x = 0; x < 24; x++)
-            {
-                bool inBody = x >= 3 && x <= 20 && y >= 2 && y <= 21;
-                bool isBorder = inBody && (x == 3 || x == 20 || y == 2 || y == 21);
-                bool isCore = inBody && x >= 10 && x <= 13 && y >= 11 && y <= 14;
-                tex.SetPixel(x, y, !inBody ? clear : (isBorder ? outline : (isCore ? core : cloak)));
-            }
-        }
-        tex.Apply();
-        File.WriteAllBytes(SpritePath, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(SpritePath, ImportAssetOptions.ForceUpdate);
     }
 
     private static T LoadOrCreate<T>(string path) where T : ScriptableObject

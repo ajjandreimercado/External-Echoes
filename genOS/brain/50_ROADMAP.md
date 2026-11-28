@@ -64,9 +64,9 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M8.3 | M8 | done | Multiple Endings & NPC Storyline Finale |
 | M9 | — | active | Art Integration |
 | M9.1 | M9 | done | Art Spec, Palette & Import Pipeline |
-| M9.2 | M9 | active | Player Hero Sprite & Directional Animation |
-| M9.3 | M9 | planned | Enemy & Boss Sprites |
-| M9.4 | M9 | planned | Environment Tilesets & Room Painting |
+| M9.2 | M9 | done | Player Hero Sprite & Directional Animation |
+| M9.3 | M9 | done | Enemy & Boss Sprites |
+| M9.4 | M9 | active | Environment Tilesets & Room Painting |
 | M9.5 | M9 | planned | NPC, Item, Prop & UI Art |
 | M9.6 | M9 | planned | Full-Game Art Verification |
 
@@ -392,19 +392,19 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M8
 
 #### M9.2 — Player Hero Sprite & Directional Animation
-- **Status:** active
+- **Status:** done
 - **Objective:** Hero (dark hair, red scarf/cape, sword) as a 32×32 sheet: idle, walk, attack, dodge, hurt, dead in down/up/side rows (left = side + flipX); Animator blend trees on existing `MoveX`/`MoveY`.
 - **Completion criteria:** Human approves the hero; EditMode test confirms each directional state has 3 clips with >1 frame (dead excepted); existing PlayerAnimation tests pass.
 - **Dependencies:** M9.1
 
 #### M9.3 — Enemy & Boss Sprites
-- **Status:** planned
+- **Status:** done
 - **Objective:** Skeleton Sentinel, Shadow Stalker, Void Acolyte (+ projectile) at 32×32; Ruined Warden and Abyssal Sovereign at 48×48; idle/move/attack/death, side-facing with existing `flipX`.
 - **Completion criteria:** Human approves each; enemy prefabs reference final sheets; enemy tests pass.
 - **Dependencies:** M9.1
 
 #### M9.4 — Environment Tilesets & Room Painting
-- **Status:** planned
+- **Status:** active
 - **Objective:** 16×16 tilesets for Area 1 (ruined castle), Area 2 (Sunken Sanctum) and The Last Haven; room setup paints floor/wall Tilemaps; torches and props with URP 2D lights (DEC-005).
 - **Completion criteria:** Each room type renders floor + walls in GameScene and LastHavenHub; Dungeon tests pass.
 - **Dependencies:** M9.1

@@ -8,7 +8,6 @@ using EternalEchoes.Enemies;
 
 public static class MiniBossSetup
 {
-    private const string SpritePath = "Assets/Art/Sprites/Enemies/RuinedWardenPlaceholder.png";
     private const string StatsPath = "Assets/ScriptableObjects/Enemies/RuinedWardenStats.asset";
     private const string DiedEventPath = "Assets/ScriptableObjects/Events/MiniBossDiedEvent.asset";
     private const string PrefabPath = "Assets/Prefabs/Enemies/RuinedWarden.prefab";
@@ -22,9 +21,6 @@ public static class MiniBossSetup
     {
         Debug.Log("[MiniBossSetup] Creating RuinedWarden assets, prefab, and boss encounter...");
 
-        CreatePlaceholderSpriteIfNeeded();
-
-        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath);
         var playerSet = AssetDatabase.LoadAssetAtPath<TransformRuntimeSet>(PlayerSetPath);
         var starter = AssetDatabase.LoadAssetAtPath<EncounterConfigSO>(StarterEncounterPath);
 
@@ -53,8 +49,7 @@ public static class MiniBossSetup
         EnsureDirectory(Path.GetDirectoryName(PrefabPath));
         var go = new GameObject("RuinedWarden");
 
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = sprite;
+        go.AddComponent<SpriteRenderer>();
 
         var rb = go.AddComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
@@ -75,6 +70,7 @@ public static class MiniBossSetup
         var lifecycle = go.AddComponent<EnemyLifecycle>();
         lifecycle.Configure(stats, diedEvent);
 
+        EnemyArt.Apply(go, "RuinedWarden");
         var prefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabPath);
         Object.DestroyImmediate(go);
 
@@ -93,37 +89,6 @@ public static class MiniBossSetup
         AssetDatabase.Refresh();
         Debug.Log("[MiniBossSetup] Completed successfully.");
         if (Application.isBatchMode) EditorApplication.Exit(0);
-    }
-
-    private static void CreatePlaceholderSpriteIfNeeded()
-    {
-        if (File.Exists(SpritePath)) return;
-
-        EnsureDirectory(Path.GetDirectoryName(SpritePath));
-        var tex = new Texture2D(24, 24, TextureFormat.RGBA32, false);
-        var clear = new Color32(0, 0, 0, 0);
-        var outline = new Color32(18, 12, 26, 255);
-        var armor = new Color32(78, 52, 118, 255);
-        var gold = new Color32(218, 178, 86, 255);
-
-        for (int y = 0; y < 24; y++)
-        {
-            for (int x = 0; x < 24; x++)
-            {
-                bool inBody = x >= 4 && x <= 19 && y >= 2 && y <= 20;
-                bool isBorder = inBody && (x == 4 || x == 19 || y == 2 || y == 20);
-                bool isCrown = y >= 17 && y <= 19 && x >= 7 && x <= 16;
-                if (!inBody) tex.SetPixel(x, y, clear);
-                else if (isBorder) tex.SetPixel(x, y, outline);
-                else if (isCrown) tex.SetPixel(x, y, gold);
-                else tex.SetPixel(x, y, armor);
-            }
-        }
-
-        tex.Apply();
-        File.WriteAllBytes(SpritePath, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(SpritePath, ImportAssetOptions.ForceUpdate);
     }
 
     private static T LoadOrCreate<T>(string path) where T : ScriptableObject

@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 4625447510986491355}
   - component: {fileID: 6118838426717465630}
   - component: {fileID: 708992738502589343}
+  - component: {fileID: 6514670888162133988}
+  - component: {fileID: 4032474749568916649}
   m_Layer: 0
   m_Name: RuinedWarden
   m_TagString: Untagged
@@ -41,7 +43,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5339135818950430741
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -88,7 +90,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -5826071859414224849, guid: 9b34bd4bc6a5f2149ba220b63b954dd3, type: 3}
+  m_Sprite: {fileID: -7236477713311718638, guid: be0484b32dcbd5148ab6a46edae6127b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -98,6 +100,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!50 &5233851699272661161
 Rigidbody2D:
   serializedVersion: 5
@@ -162,8 +165,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.125, y: 1.3125}
+    pivot: {x: 0.5217391, y: 0.38709673}
+    oldSize: {x: 1.4375, y: 1.9375}
     newSize: {x: 1.125, y: 1.3125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -244,3 +247,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyLifecycle
   _stats: {fileID: 11400000, guid: 741db6bebd0690b469ae2d12a56badb9, type: 2}
   _onEnemyDiedEvent: {fileID: 11400000, guid: a53e00e6da2d9e74a91dc06f28e2ec5a, type: 2}
+--- !u!95 &6514670888162133988
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7097881754887944793}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 132ebbc7914371941876e21b85daea36, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4032474749568916649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7097881754887944793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9875ebae8ee37e743ba951ec21cddbd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyAnimator

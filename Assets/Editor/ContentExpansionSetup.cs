@@ -39,7 +39,8 @@ public static class ContentExpansionSetup
         var acolyteStats = CreateStats("VoidAcolyteStats", 45f, 0f, 2.4f, 10f, 6f, 18f, 1.8f, 0.4f, 3f);
 
         var projectileGo = new GameObject("EnemyProjectile");
-        projectileGo.AddComponent<SpriteRenderer>().sprite = CreateSprite("EnemyProjectilePlaceholder", 8, new Color32(150, 60, 230, 255), new Color32(230, 190, 255, 255));
+        projectileGo.AddComponent<SpriteRenderer>();
+        EnemyArt.ApplyProjectile(projectileGo);
         var projRb = projectileGo.AddComponent<Rigidbody2D>();
         projRb.bodyType = RigidbodyType2D.Kinematic;
         var projCol = projectileGo.AddComponent<CircleCollider2D>();
@@ -48,8 +49,8 @@ public static class ContentExpansionSetup
         projectileGo.AddComponent<EnemyProjectile>();
         var projectilePrefab = SavePrefab(projectileGo).GetComponent<EnemyProjectile>();
 
-        var stalker = BuildEnemy("ShadowStalker", new Color32(30, 30, 45, 255), new Color32(235, 60, 60, 255), stalkerStats, diedEvent, playerSet, null);
-        var acolyte = BuildEnemy("VoidAcolyte", new Color32(70, 30, 110, 255), new Color32(120, 230, 255, 255), acolyteStats, diedEvent, playerSet, projectilePrefab);
+        var stalker = BuildEnemy("ShadowStalker", stalkerStats, diedEvent, playerSet, null);
+        var acolyte = BuildEnemy("VoidAcolyte", acolyteStats, diedEvent, playerSet, projectilePrefab);
 
         var encounter = LoadOrCreate<EncounterConfigSO>($"{DungeonDir}/SunkenSanctumEncounter.asset");
         encounter.SetSpawns(new[]
@@ -71,11 +72,11 @@ public static class ContentExpansionSetup
         if (Application.isBatchMode) EditorApplication.Exit(0);
     }
 
-    private static GameObject BuildEnemy(string name, Color32 body, Color32 eye, EnemyStatsSO stats, GameEvent diedEvent,
+    private static GameObject BuildEnemy(string name, EnemyStatsSO stats, GameEvent diedEvent,
         TransformRuntimeSet playerSet, EnemyProjectile projectile)
     {
         var go = new GameObject(name);
-        go.AddComponent<SpriteRenderer>().sprite = CreateSprite(name + "Placeholder", 16, body, eye);
+        go.AddComponent<SpriteRenderer>();
 
         var rb = go.AddComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
@@ -103,6 +104,7 @@ public static class ContentExpansionSetup
         go.AddComponent<DamageFlashFeedback>();
         go.AddComponent<KnockbackReceiver>();
         go.AddComponent<EnemyLifecycle>().Configure(stats, diedEvent);
+        EnemyArt.Apply(go, name);
         return SavePrefab(go);
     }
 
@@ -132,27 +134,4 @@ public static class ContentExpansionSetup
     }
 
     // [PLACEHOLDER] art: outlined square with a two-pixel accent; PixelArtPostprocessor handles import settings.
-    private static Sprite CreateSprite(string name, int size, Color32 body, Color32 accent)
-    {
-        string path = $"{SpriteDir}/{name}.png";
-        if (!File.Exists(path))
-        {
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            var outline = new Color32(20, 14, 24, 255);
-            int lo = size / 4, hi = size - 1 - size / 4;
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                bool inBody = x >= lo && x <= hi && y >= lo / 2 && y <= hi;
-                bool border = inBody && (x == lo || x == hi || y == lo / 2 || y == hi);
-                bool isAccent = y == hi - size / 4 && (x == lo + 2 || x == hi - 2);
-                tex.SetPixel(x, y, !inBody ? new Color32(0, 0, 0, 0) : border ? outline : isAccent ? accent : body);
-            }
-            tex.Apply();
-            File.WriteAllBytes(path, tex.EncodeToPNG());
-            Object.DestroyImmediate(tex);
-            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
-        }
-        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
-    }
 }

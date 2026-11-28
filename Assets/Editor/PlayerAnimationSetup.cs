@@ -19,49 +19,22 @@ public static class PlayerAnimationSetup
     [MenuItem("Eternal Echoes/Setup/Setup Player Animations")]
     public static void Execute()
     {
-        AssetDatabase.ImportAsset(HeroPath, ImportAssetOptions.ForceUpdate); // re-applies AsepriteImportDefaults
-        var imported = AssetDatabase.LoadAllAssetsAtPath(HeroPath).OfType<AnimationClip>().ToArray();
-        if (imported.Length == 0)
+        var clips = AsepriteAnimation.ImportClips(HeroPath, AnimDir, "Hero");
+        if (clips.Length == 0)
         {
             Debug.LogError($"[PlayerAnimationSetup] No animation tags imported from {HeroPath}.");
             if (Application.isBatchMode) EditorApplication.Exit(1);
             return;
         }
-
-        if (!Directory.Exists(AnimDir)) Directory.CreateDirectory(AnimDir);
-        AnimationClip Clip(string tag) => RootBoundCopy(imported.First(c => c.name == tag));
+        AnimationClip Clip(string tag) => clips.First(c => c.name == $"Hero_{tag}");
 
         var controller = BuildController(Clip);
-        var firstSprite = AnimationUtility.GetObjectReferenceCurve(Clip("Idle_Down"), SpriteBinding)[0].value as Sprite;
+        var firstSprite = AsepriteAnimation.FirstSprite(Clip("Idle_Down"));
         WirePlayerPrefab(controller, firstSprite);
 
         AssetDatabase.SaveAssets();
         Debug.Log("[PlayerAnimationSetup] Completed successfully.");
         if (Application.isBatchMode) EditorApplication.Exit(0);
-    }
-
-    private static EditorCurveBinding SpriteBinding =>
-        EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
-
-    // The importer animates a child of its own prefab; the Player keeps its SpriteRenderer on the root.
-    private static AnimationClip RootBoundCopy(AnimationClip source)
-    {
-        string path = $"{AnimDir}/Hero_{source.name}.anim";
-        var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
-        if (clip == null)
-        {
-            clip = new AnimationClip();
-            AssetDatabase.CreateAsset(clip, path);
-        }
-
-        clip.ClearCurves();
-        clip.frameRate = source.frameRate;
-        var sourceBinding = AnimationUtility.GetObjectReferenceCurveBindings(source)
-            .First(b => b.type == typeof(SpriteRenderer) && b.propertyName == "m_Sprite");
-        AnimationUtility.SetObjectReferenceCurve(clip, SpriteBinding, AnimationUtility.GetObjectReferenceCurve(source, sourceBinding));
-        AnimationUtility.SetAnimationClipSettings(clip, AnimationUtility.GetAnimationClipSettings(source));
-        EditorUtility.SetDirty(clip);
-        return clip;
     }
 
     private static AnimatorController BuildController(System.Func<string, AnimationClip> clip)

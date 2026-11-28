@@ -34,6 +34,10 @@ public class AsepriteImportDefaults : AssetPostprocessor
             importer.pivotAlignment = SpriteAlignment.Custom;
             importer.customPivotPosition = new Vector2(0.5f, 0.25f + FeetOffsetPixels / (float)canvasHeight);
         }
+        else
+        {
+            importer.pivotAlignment = SpriteAlignment.Center; // items, effects, UI
+        }
     }
 
     // Aseprite header: DWORD size, WORD magic, WORD frames, WORD width, WORD height (little-endian).
