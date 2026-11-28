@@ -3,6 +3,8 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
@@ -30,6 +32,13 @@ namespace EternalEchoes.Tests.EditMode
 
                 var tileSprite = floor.GetSprite(Vector3Int.zero);
                 StringAssert.EndsWith(".aseprite", AssetDatabase.GetAssetPath(tileSprite));
+
+                // HD-2D presentation (DEC-005): global bloom + vignette, camera renders post-processing
+                var volume = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Volume>()).FirstOrDefault(v => v.isGlobal);
+                Assert.NotNull(volume, "global post-processing volume");
+                Assert.IsTrue(volume.sharedProfile.Has<Bloom>() && volume.sharedProfile.Has<Vignette>());
+                var cam = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Camera>()).First();
+                Assert.IsTrue(cam.GetUniversalAdditionalCameraData().renderPostProcessing);
             }
             finally
             {

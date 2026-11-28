@@ -416,7 +416,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M9.1
 
 #### M9.6 — Full-Game Art Verification
-- **Status:** active
+- **Status:** active (awaiting human review and on-device sign-off)
 - **Objective:** Delete placeholder files; HD-2D lighting and post-processing pass (bloom, vignette) within the mobile budget; full visual pass in Editor and on Android APK.
 - **Completion criteria:** No placeholder references; all EditMode tests pass; APK builds and the human signs off on device.
 - **Dependencies:** M9.2–M9.5

@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
@@ -14,6 +15,8 @@ public static class RoomArtSetup
     private const string TileDir = "Assets/Art/Tilemaps";
     private const string AnimDir = "Assets/Art/Animations/Environment";
     private const string RoomName = "Room";
+    private const string VolumeName = "HD2D Volume";
+    private const string ProfilePath = "Assets/Settings/HD2DVolumeProfile.asset";
     private static readonly Color Torchlight = new Color(1f, 0.68f, 0.35f);
 
     private struct TileSet
@@ -113,8 +116,43 @@ public static class RoomArtSetup
             EditorUtility.SetDirty(global);
         }
 
+        AddPostProcessing(scene);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
+    }
+
+    // Soft bloom on torches/magic + a violet vignette. Kept cheap for mobile: half-res, no high-quality filtering.
+    private static void AddPostProcessing(UnityEngine.SceneManagement.Scene scene)
+    {
+        var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProfilePath);
+        if (profile == null)
+        {
+            profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, ProfilePath);
+            var bloom = profile.Add<Bloom>(true);
+            bloom.threshold.Override(0.85f);
+            bloom.intensity.Override(0.7f);
+            bloom.scatter.Override(0.6f);
+            bloom.highQualityFiltering.Override(false);
+            bloom.downscale.Override(BloomDownscaleMode.Half);
+            var vignette = profile.Add<Vignette>(true);
+            vignette.intensity.Override(0.32f);
+            vignette.smoothness.Override(0.45f);
+            vignette.color.Override(new Color(0.07f, 0.05f, 0.11f));
+            foreach (var c in profile.components) AssetDatabase.AddObjectToAsset(c, profile);
+            EditorUtility.SetDirty(profile);
+        }
+
+        foreach (var old in scene.GetRootGameObjects().Where(g => g.name == VolumeName)) Object.DestroyImmediate(old);
+        var volume = new GameObject(VolumeName, typeof(Volume)).GetComponent<Volume>();
+        volume.isGlobal = true;
+        volume.sharedProfile = profile;
+
+        foreach (var cam in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            cam.GetUniversalAdditionalCameraData().renderPostProcessing = true;
+            EditorUtility.SetDirty(cam);
+        }
     }
 
     private static Tilemap NewTilemap(Transform parent, string name, int order)

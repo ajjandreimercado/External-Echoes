@@ -1,3 +1,4 @@
+using System.Linq;
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -7,7 +8,7 @@ using EternalEchoes.Movement;
 
 public static class PlayerMovementSceneSetup
 {
-    private const string PlaceholderSpritePath = "Assets/Art/Sprites/Characters/PlayerPlaceholder.png";
+    private const string HeroArtPath = "Assets/Art/Sprites/Characters/Hero.aseprite";
     private const string PlayerStatsPath = "Assets/ScriptableObjects/Variables/PlayerStats.asset";
     private const string InputReaderPath = "Assets/ScriptableObjects/Core/InputReader.asset";
     private const string PlayerPrefabPath = "Assets/Prefabs/Player/Player.prefab";
@@ -19,7 +20,6 @@ public static class PlayerMovementSceneSetup
         Debug.Log("[PlayerMovementSceneSetup] Setting up Player prefab, stats SO, and GameScene...");
 
         // 1. Create [PLACEHOLDER] 16x16 dark-fantasy sprite if missing
-        CreatePlaceholderSpriteIfNeeded();
 
         // 2. Create PlayerStats.asset if missing
         EnsureDirectory(Path.GetDirectoryName(PlayerStatsPath));
@@ -38,7 +38,8 @@ public static class PlayerMovementSceneSetup
             return;
         }
 
-        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
+        // First hero frame (Idle_Down); PlayerAnimationSetup takes over once the Animator is wired.
+        var sprite = AssetDatabase.LoadAllAssetsAtPath(HeroArtPath).OfType<Sprite>().OrderBy(sp => sp.name.Length).ThenBy(sp => sp.name).First();
 
         // 3. Create or update Player.prefab
         EnsureDirectory(Path.GetDirectoryName(PlayerPrefabPath));
@@ -89,37 +90,6 @@ public static class PlayerMovementSceneSetup
 
         Debug.Log("[PlayerMovementSceneSetup] Completed successfully.");
         if (Application.isBatchMode) EditorApplication.Exit(0);
-    }
-
-    private static void CreatePlaceholderSpriteIfNeeded()
-    {
-        if (File.Exists(PlaceholderSpritePath)) return;
-
-        EnsureDirectory(Path.GetDirectoryName(PlaceholderSpritePath));
-        var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
-        var clear = new Color32(0, 0, 0, 0);
-        var outline = new Color32(22, 16, 36, 255);
-        var cloak = new Color32(104, 66, 168, 255);
-        var gold = new Color32(212, 175, 95, 255);
-
-        for (int y = 0; y < 16; y++)
-        {
-            for (int x = 0; x < 16; x++)
-            {
-                bool inBody = x >= 4 && x <= 11 && y >= 2 && y <= 13;
-                bool isBorder = inBody && (x == 4 || x == 11 || y == 2 || y == 13);
-                bool isVisor = x >= 6 && x <= 9 && y >= 10 && y <= 11;
-                if (!inBody) tex.SetPixel(x, y, clear);
-                else if (isBorder) tex.SetPixel(x, y, outline);
-                else if (isVisor) tex.SetPixel(x, y, gold);
-                else tex.SetPixel(x, y, cloak);
-            }
-        }
-
-        tex.Apply();
-        File.WriteAllBytes(PlaceholderSpritePath, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(PlaceholderSpritePath, ImportAssetOptions.ForceUpdate);
     }
 
     private static void EnsureDirectory(string dir)

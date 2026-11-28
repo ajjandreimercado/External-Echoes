@@ -14,7 +14,7 @@ last_agent: claude-code
 last_ide: claude-desktop
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M9.2
+current_milestone: M9.6
 
 # Active scene or primary file in focus, if any
 current_scene: Assets/Scenes/GameScene.unity
@@ -28,6 +28,7 @@ working_on: []
 
 # Known bugs or risks
 known_issues:
+  - "Never export GIFs through the Aseprite plugin: its GIF dialog hangs the live window and leaves same-named temp documents open."
   - "Older plans cite Unity 6000.3.29f1; project runs on 6000.5.4f1 (C:/Program Files/Unity/Hub/Editor/6000.5.4f1/Editor/Unity.exe). Running the old editor rewrites packages-lock.json."
   - "pixel-plugin Windows fix lives in its plugin cache .mcp.json; a plugin update reverts it"
   - "Unity engine MCP deferred until engine tooling setup; Graphify can now be configured if desired"
@@ -37,4 +38,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "M9.1 done: master palette approved (Assets/Art/Source/EternalEchoes_Palette.aseprite); .aseprite import defaults (Assets/Editor/AsepriteImportDefaults.cs) guarded by ArtPipelineTests; EditMode 58/58. Human set HD-2D / 2.5D JRPG art direction (DEC-005, rules in systems/Art.md). Human must see every sprite as an image before it is wired in. Next: M9.2 hero sprite: write its detailed plan, draw the hero and send images for critique before touching PlayerAnimationSetup."
+session_summary: "M9 autonomous run (DEC-006): M9.1-M9.5 done; M9.6 code complete (placeholders deleted, PlaceholderFreeTests, HD-2D bloom+vignette volume, EditMode 67/67, Android APK built to Builds/Android). Remaining: human reviews all art and signs off on device (M9.6 completion criterion). Backlog TASK-002 (enemy death clips), TASK-003 (per-area room theming), TASK-004 (dialogue/upgrade UI views). Torch glow and bloom not verifiable in offscreen batch renders; check in Editor play mode or on device."

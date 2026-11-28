@@ -18,7 +18,10 @@ Own the visual spec and asset pipeline so every sprite drawn in Aseprite drops i
 ## Runtime References
 - Visual target: `genOS/brain/references/concept-key-art.webp`
 - Master palette (approved 2026-11-28): `Assets/Art/Source/EternalEchoes_Palette.aseprite` (load it into every new sprite)
-- Game sprites: `.aseprite` saved straight into `Assets/Art/Sprites/**`; import defaults in `Assets/Editor/AsepriteImportDefaults.cs`, guarded by `ArtPipelineTests`
+- Game sprites: `.aseprite` saved straight into `Assets/Art/Sprites/**` (Characters, Enemies, Environment, Items, Effects, UI); import defaults in `Assets/Editor/AsepriteImportDefaults.cs`, guarded by `ArtPipelineTests`
+- Tags become clips through `AsepriteAnimation` (root-bound copies under `Assets/Art/Animations/**`). Wiring: `PlayerAnimationSetup` (hero blend trees), `EnemyArt` (enemies + `EnemyAnimator`), `RoomArtSetup` (tilemaps, props, lights, HD-2D volume `Assets/Settings/HD2DVolumeProfile.asset`), `LastHavenHubSetup.ApplyArt` (Elder, portal, memory orb), `PlayerHUDSetup` (HUD)
+- Re-run order after a HUD rebuild: `PlayerHUDSetup` then `MobileUIPolishSetup`. After a new hub scene: `LastHavenHubSetup` then `RoomArtSetup`
+- Art generators are scratch Python; the `.aseprite` files are the source of truth
 
 ## Invariants
 - 16 PPU everywhere, point filter, no compression (the pixel-perfect camera depends on it).
