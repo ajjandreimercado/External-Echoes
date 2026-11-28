@@ -2,152 +2,69 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
-using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using EternalEchoes.Movement;
 
+// Builds the player Animator from the Aseprite hero: one MoveX/MoveY blend tree per state
+// (down / up / side; left = side + PlayerAnimator flipX), Dead as a single clip.
 public static class PlayerAnimationSetup
 {
-    private const string SheetPath = "Assets/Art/Sprites/Characters/PlayerSheetPlaceholder.png";
+    private const string HeroPath = "Assets/Art/Sprites/Characters/Hero.aseprite";
     private const string AnimDir = "Assets/Art/Animations/Player";
     private const string ControllerPath = "Assets/Art/Animations/Player/PlayerAnimatorController.controller";
     private const string PlayerPrefabPath = "Assets/Prefabs/Player/Player.prefab";
 
-    private static readonly string[] FrameNames = { "Idle", "Walk", "Attack", "Dodge", "Hurt", "Dead" };
+    private static readonly string[] DirectionalStates = { "Idle", "Walk", "Attack", "Dodge", "Hurt" };
 
     [MenuItem("Eternal Echoes/Setup/Setup Player Animations")]
     public static void Execute()
     {
-        Debug.Log("[PlayerAnimationSetup] Creating [PLACEHOLDER] sprite sheet, clips, and AnimatorController...");
-
-        CreateAndSlicePlaceholderSheet();
-        EnsureDirectory(AnimDir);
-
-        var sprites = AssetDatabase.LoadAllAssetsAtPath(SheetPath).OfType<Sprite>().ToArray();
-        if (sprites.Length < FrameNames.Length)
+        AssetDatabase.ImportAsset(HeroPath);
+        var imported = AssetDatabase.LoadAllAssetsAtPath(HeroPath).OfType<AnimationClip>().ToArray();
+        if (imported.Length == 0)
         {
-            Debug.LogError($"[PlayerAnimationSetup] Expected {FrameNames.Length} sliced sprites, found {sprites.Length}.");
+            Debug.LogError($"[PlayerAnimationSetup] No animation tags imported from {HeroPath}.");
             if (Application.isBatchMode) EditorApplication.Exit(1);
             return;
         }
 
-        var clips = new AnimationClip[FrameNames.Length];
-        for (int i = 0; i < FrameNames.Length; i++)
-        {
-            Sprite sprite = sprites.FirstOrDefault(s => s.name == $"Player_{FrameNames[i]}") ?? sprites[i];
-            bool loop = FrameNames[i] == "Idle" || FrameNames[i] == "Walk";
-            float duration = FrameNames[i] == "Attack" || FrameNames[i] == "Dodge" || FrameNames[i] == "Hurt" ? 0.2f : 0.25f;
-            clips[i] = CreateSpriteClip($"{AnimDir}/Player_{FrameNames[i]}.anim", sprite, loop, duration);
-        }
+        if (!Directory.Exists(AnimDir)) Directory.CreateDirectory(AnimDir);
+        AnimationClip Clip(string tag) => RootBoundCopy(imported.First(c => c.name == tag));
 
-        var controller = BuildAnimatorController(clips);
-        WirePlayerPrefab(controller, sprites[0]);
+        var controller = BuildController(Clip);
+        var firstSprite = AnimationUtility.GetObjectReferenceCurve(Clip("Idle_Down"), SpriteBinding)[0].value as Sprite;
+        WirePlayerPrefab(controller, firstSprite);
 
         AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
         Debug.Log("[PlayerAnimationSetup] Completed successfully.");
         if (Application.isBatchMode) EditorApplication.Exit(0);
     }
 
-    private static void CreateAndSlicePlaceholderSheet()
+    private static EditorCurveBinding SpriteBinding =>
+        EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
+
+    // The importer animates a child of its own prefab; the Player keeps its SpriteRenderer on the root.
+    private static AnimationClip RootBoundCopy(AnimationClip source)
     {
-        EnsureDirectory(Path.GetDirectoryName(SheetPath));
-        int frameCount = FrameNames.Length;
-        var tex = new Texture2D(16 * frameCount, 16, TextureFormat.RGBA32, false);
-        var clear = new Color32(0, 0, 0, 0);
-        var outline = new Color32(22, 16, 36, 255);
-        var accents = new[]
-        {
-            new Color32(104, 66, 168, 255),  // Idle: violet
-            new Color32(130, 88, 198, 255),  // Walk: bright violet
-            new Color32(212, 175, 95, 255),  // Attack: muted gold
-            new Color32(95, 185, 220, 255),  // Dodge: cyan dash
-            new Color32(215, 65, 85, 255),   // Hurt: crimson
-            new Color32(75, 70, 88, 255)     // Dead: ash grey
-        };
-
-        for (int f = 0; f < frameCount; f++)
-        {
-            int xOffset = f * 16;
-            for (int y = 0; y < 16; y++)
-            {
-                for (int x = 0; x < 16; x++)
-                {
-                    bool inBody = f == 5
-                        ? (x >= 2 && x <= 13 && y >= 2 && y <= 7) // Dead: fallen horizontal
-                        : (x >= 4 && x <= 11 && y >= 2 && y <= 13);
-                    bool isBorder = inBody && (f == 5
-                        ? (x == 2 || x == 13 || y == 2 || y == 7)
-                        : (x == 4 || x == 11 || y == 2 || y == 13));
-                    tex.SetPixel(xOffset + x, y, !inBody ? clear : (isBorder ? outline : accents[f]));
-                }
-            }
-        }
-
-        tex.Apply();
-        File.WriteAllBytes(SheetPath, tex.EncodeToPNG());
-        Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(SheetPath, ImportAssetOptions.ForceUpdate);
-
-        var importer = AssetImporter.GetAtPath(SheetPath) as TextureImporter;
-        if (importer == null) return;
-
-        importer.textureType = TextureImporterType.Sprite;
-        importer.spriteImportMode = SpriteImportMode.Multiple;
-        importer.spritePixelsPerUnit = 16;
-        importer.filterMode = FilterMode.Point;
-        importer.textureCompression = TextureImporterCompression.Uncompressed;
-        importer.mipmapEnabled = false;
-        importer.alphaIsTransparency = true;
-
-        var factory = new SpriteDataProviderFactories();
-        factory.Init();
-        var dataProvider = factory.GetSpriteEditorDataProviderFromObject(importer);
-        dataProvider.InitSpriteEditorDataProvider();
-
-        var rects = new SpriteRect[frameCount];
-        for (int i = 0; i < frameCount; i++)
-        {
-            rects[i] = new SpriteRect
-            {
-                name = $"Player_{FrameNames[i]}",
-                rect = new Rect(i * 16, 0, 16, 16),
-                alignment = SpriteAlignment.Center,
-                pivot = new Vector2(0.5f, 0.5f),
-                spriteID = GUID.Generate()
-            };
-        }
-
-        dataProvider.SetSpriteRects(rects);
-        dataProvider.Apply();
-        importer.SaveAndReimport();
-    }
-
-    private static AnimationClip CreateSpriteClip(string path, Sprite sprite, bool loop, float duration)
-    {
+        string path = $"{AnimDir}/Hero_{source.name}.anim";
         var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
         if (clip == null)
         {
-            clip = new AnimationClip { frameRate = 12f };
+            clip = new AnimationClip();
             AssetDatabase.CreateAsset(clip, path);
         }
 
-        var settings = AnimationUtility.GetAnimationClipSettings(clip);
-        settings.loopTime = loop;
-        AnimationUtility.SetAnimationClipSettings(clip, settings);
-
-        var binding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
-        var keyframes = new[]
-        {
-            new ObjectReferenceKeyframe { time = 0f, value = sprite },
-            new ObjectReferenceKeyframe { time = duration, value = sprite }
-        };
-        AnimationUtility.SetObjectReferenceCurve(clip, binding, keyframes);
+        clip.ClearCurves();
+        clip.frameRate = source.frameRate;
+        var sourceBinding = AnimationUtility.GetObjectReferenceCurveBindings(source)
+            .First(b => b.type == typeof(SpriteRenderer) && b.propertyName == "m_Sprite");
+        AnimationUtility.SetObjectReferenceCurve(clip, SpriteBinding, AnimationUtility.GetObjectReferenceCurve(source, sourceBinding));
+        AnimationUtility.SetAnimationClipSettings(clip, AnimationUtility.GetAnimationClipSettings(source));
         EditorUtility.SetDirty(clip);
         return clip;
     }
 
-    private static AnimatorController BuildAnimatorController(AnimationClip[] clips)
+    private static AnimatorController BuildController(System.Func<string, AnimationClip> clip)
     {
         if (File.Exists(ControllerPath)) AssetDatabase.DeleteAsset(ControllerPath);
 
@@ -161,24 +78,18 @@ public static class PlayerAnimationSetup
         controller.AddParameter("IsDead", AnimatorControllerParameterType.Bool);
 
         var root = controller.layers[0].stateMachine;
-        var idle = root.AddState("Idle");
-        idle.motion = clips[0];
+        var states = DirectionalStates.ToDictionary(n => n, n =>
+        {
+            var state = root.AddState(n);
+            state.motion = DirectionalTree(controller, n, clip);
+            return state;
+        });
+        var idle = states["Idle"];
+        var walk = states["Walk"];
         root.defaultState = idle;
 
-        var walk = root.AddState("Walk");
-        walk.motion = clips[1];
-
-        var attack = root.AddState("Attack");
-        attack.motion = clips[2];
-
-        var dodge = root.AddState("Dodge");
-        dodge.motion = clips[3];
-
-        var hurt = root.AddState("Hurt");
-        hurt.motion = clips[4];
-
         var dead = root.AddState("Dead");
-        dead.motion = clips[5];
+        dead.motion = clip("Dead");
 
         var toWalk = idle.AddTransition(walk);
         toWalk.hasExitTime = false;
@@ -190,9 +101,9 @@ public static class PlayerAnimationSetup
         toIdle.duration = 0f;
         toIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsMoving");
 
-        AddTriggerState(root, attack, idle, "Attack");
-        AddTriggerState(root, dodge, idle, "Dodge");
-        AddTriggerState(root, hurt, idle, "Hurt");
+        AddTriggerState(root, states["Attack"], idle, "Attack");
+        AddTriggerState(root, states["Dodge"], idle, "Dodge");
+        AddTriggerState(root, states["Hurt"], idle, "Hurt");
 
         var toDead = root.AddAnyStateTransition(dead);
         toDead.hasExitTime = false;
@@ -202,6 +113,26 @@ public static class PlayerAnimationSetup
 
         EditorUtility.SetDirty(controller);
         return controller;
+    }
+
+    private static BlendTree DirectionalTree(AnimatorController controller, string state, System.Func<string, AnimationClip> clip)
+    {
+        var tree = new BlendTree
+        {
+            name = state,
+            blendType = BlendTreeType.SimpleDirectional2D,
+            blendParameter = "MoveX",
+            blendParameterY = "MoveY",
+            useAutomaticThresholds = false,
+            hideFlags = HideFlags.HideInHierarchy
+        };
+        AssetDatabase.AddObjectToAsset(tree, controller);
+        tree.AddChild(clip($"{state}_Down"), new Vector2(0f, -1f));
+        tree.AddChild(clip($"{state}_Up"), new Vector2(0f, 1f));
+        var side = clip($"{state}_Side");
+        tree.AddChild(side, new Vector2(1f, 0f));
+        tree.AddChild(side, new Vector2(-1f, 0f));
+        return tree;
     }
 
     private static void AddTriggerState(AnimatorStateMachine root, AnimatorState state, AnimatorState returnState, string trigger)
@@ -230,24 +161,13 @@ public static class PlayerAnimationSetup
             if (animator == null) animator = prefabRoot.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
 
-            if (prefabRoot.GetComponent<PlayerAnimator>() == null)
-            {
-                prefabRoot.AddComponent<PlayerAnimator>();
-            }
+            if (prefabRoot.GetComponent<PlayerAnimator>() == null) prefabRoot.AddComponent<PlayerAnimator>();
 
             PrefabUtility.SaveAsPrefabAsset(prefabRoot, PlayerPrefabPath);
         }
         finally
         {
             PrefabUtility.UnloadPrefabContents(prefabRoot);
-        }
-    }
-
-    private static void EnsureDirectory(string dir)
-    {
-        if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
-        {
-            Directory.CreateDirectory(dir);
         }
     }
 }

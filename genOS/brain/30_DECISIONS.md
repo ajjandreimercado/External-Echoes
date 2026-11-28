@@ -17,6 +17,7 @@ Keep the Index in sync with entries below. Do not leave blank placeholder rows.
 
 | ID | Status | Date | Title |
 |----|--------|------|-------|
+| DEC-006 | accepted | 2026-11-28 | M9 runs autonomously; art approval moves to end-of-milestone review |
 | DEC-005 | accepted | 2026-11-28 | HD-2D / 2.5D pixel-art JRPG art direction |
 | DEC-004 | accepted | 2026-11-28 | AI-drawn Aseprite pixel art is final art; concept key art is the visual target |
 | DEC-003 | accepted | 2026-11-27 | Phased, one-task-at-a-time development |
@@ -41,6 +42,13 @@ Keep the Index in sync with entries below. Do not leave blank placeholder rows.
 ## Decisions
 
 <!-- Entries go below. Newest first preferred. -->
+
+### DEC-006: M9 runs autonomously; art approval moves to end-of-milestone review
+- **Status:** accepted
+- **Date:** 2026-11-28
+- **Reason:** Human asked (2026-11-28) to "automatically do all of the M9 milestones" after approving the palette, hero design, idle and walk.
+- **Impact:** Agents run M9.2–M9.6 without pausing for per-asset approval (relaxes DEC-004's per-asset gate and DEC-003's per-phase confirmation for M9 only). Every finished asset is still sent to the human as an image as it lands; the human reviews the whole set at M9.6 sign-off, and rejected art gets a revision pass. Other milestones keep DEC-003.
+- **Supersedes:** none
 
 ### DEC-005: HD-2D / 2.5D pixel-art JRPG art direction
 - **Status:** accepted

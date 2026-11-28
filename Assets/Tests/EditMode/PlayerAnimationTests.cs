@@ -32,6 +32,35 @@ namespace EternalEchoes.Tests.EditMode
         }
 
         [Test]
+        public void DirectionalStates_BlendThreeAnimatedHeroClips()
+        {
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(
+                "Assets/Art/Animations/Player/PlayerAnimatorController.controller");
+            var states = controller.layers[0].stateMachine.states.Select(s => s.state).ToArray();
+
+            foreach (string name in new[] { "Idle", "Walk", "Attack", "Dodge", "Hurt" })
+            {
+                var tree = states.First(s => s.name == name).motion as BlendTree;
+                Assert.NotNull(tree, $"{name} should be a MoveX/MoveY blend tree.");
+                var clips = tree.children.Select(c => c.motion as AnimationClip).Distinct().ToArray();
+                Assert.AreEqual(3, clips.Length, $"{name}: down, up and side clips.");
+                foreach (var clip in clips)
+                    Assert.Greater(SpriteFrameCount(clip), 1, $"{clip.name} should animate.");
+            }
+
+            var dead = states.First(s => s.name == "Dead").motion as AnimationClip;
+            Assert.NotNull(dead);
+            Assert.Greater(SpriteFrameCount(dead), 1);
+        }
+
+        private static int SpriteFrameCount(AnimationClip clip)
+        {
+            var binding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
+            var keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
+            return keys == null ? 0 : keys.Select(k => k.value).Distinct().Count();
+        }
+
+        [Test]
         public void PlayerPrefab_HasAnimatorAndPlayerAnimatorWired()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player/Player.prefab");
