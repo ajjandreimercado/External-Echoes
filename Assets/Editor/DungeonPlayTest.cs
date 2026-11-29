@@ -17,7 +17,7 @@ using UnityEngine.Rendering.Universal;
 public static class DungeonPlayTest
 {
     private const string Key = "DungeonPlayTest.Scene";
-    private const string OutDir = "docs/art/sequence4";
+    private static string OutDir = "docs/art/sequence4";   // Sequence 5 biomes report to docs/art/sequence5/<region>
     private class Step { public float duration; public Action start, end; public bool started; public float t0; }
 
     private static readonly List<string> Report = new List<string>();
@@ -29,6 +29,12 @@ public static class DungeonPlayTest
 
     [MenuItem("Eternal Echoes/Dungeon Art/7 Play-Test Hub Portal")]
     public static void RunHub() => Start("LastHavenHub");
+
+    [MenuItem("Eternal Echoes/World/Region 01 - Play-Test Forgotten Kingdom")]
+    public static void RunKingdom() => Start("Biomes/Kingdom_Ruins");
+
+    [MenuItem("Eternal Echoes/World/Region 02 - Play-Test Hollow Crypt")]
+    public static void RunCrypt() => Start("Biomes/Hollow_Crypt");
 
     public static void Run()
     {
@@ -53,6 +59,9 @@ public static class DungeonPlayTest
             string scene = SessionState.GetString(Key, "");
             if (string.IsNullOrEmpty(scene)) return;
             SessionState.EraseString(Key);
+            bool kingdom = scene.EndsWith("Kingdom_Ruins"), crypt = scene.EndsWith("Hollow_Crypt");
+            OutDir = kingdom ? "docs/art/sequence5/region01" : crypt ? "docs/art/sequence5/region02" : "docs/art/sequence4";
+            Directory.CreateDirectory($"{OutDir}/playtest");
             Report.Clear(); _errors = 0;
             Application.logMessageReceived += (msg, stack, type) =>
             {
@@ -63,7 +72,7 @@ public static class DungeonPlayTest
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;   // batch editor has no focused window
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             _pad = InputSystem.AddDevice<Gamepad>();
-            var steps = scene == "GameScene" ? GameSceneSteps() : HubSteps();
+            var steps = kingdom ? KingdomSteps() : crypt ? CryptSteps() : scene == "GameScene" ? GameSceneSteps() : HubSteps();
             int index = 0, settle = 0;
             EditorApplication.CallbackFunction tick = null;
             tick = () =>
@@ -145,11 +154,11 @@ public static class DungeonPlayTest
         var systems = UnityEngine.Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None);
         int alive = systems.Sum(s => s.particleCount), cap = systems.Sum(s => s.main.maxParticles);
         // runtime GPU size of the dungeon sheets: RGBA32, uncompressed, no mips (the import settings)
-        long texBytes = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/Sprites/Dungeon" })
+        long texBytes = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/Sprites/Dungeon", "Assets/Art/Sprites/Kingdom", "Assets/Art/Sprites/Crypt" })
             .Select(g => AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(g))).Where(t => t != null).Sum(t => (long)t.width * t.height * 4);
         Report.Add($"- PERF {label}: {ViewCost(view)} " +
                    $"pointLights={lights.Length} (on screen {onScreen}, shadow-casting {shadowLights}) particleSystems={systems.Length} alive={alive}/cap {cap} " +
-                   $"shadowCasters={UnityEngine.Object.FindObjectsByType<ShadowCaster2D>(FindObjectsSortMode.None).Length} dungeonTextures={texBytes / 1024}KB");
+                   $"shadowCasters={UnityEngine.Object.FindObjectsByType<ShadowCaster2D>(FindObjectsSortMode.None).Length} environmentTextures={texBytes / 1024}KB");
     }
 
     /// <summary>Counted cost of the view: renderers whose bounds intersect it, grouped by kind (batch counts need the device Profiler).</summary>
@@ -226,6 +235,104 @@ public static class DungeonPlayTest
         };
     }
 
+    // ---------------------------------------------------------------- Region 01: Forgotten Kingdom exterior (world y = -data y)
+    private static List<Step> KingdomSteps()
+    {
+        Vector2 a = default, c = default;
+        GameObject tree = null;
+        return new List<Step>
+        {
+            S(0.3f, () => { a = P; Shot("playtest/Kingdom_Start.png", P); }),
+            S(1.0f, () => Stick(Vector2.right), () => { var b = P; Stick(Vector2.zero); Check("Move right with the stick", b.x - a.x > 1f, $"x {a.x:F2} -> {b.x:F2}"); a = b; }),
+            S(1.0f, () => Stick(new Vector2(-0.7f, 0.7f)), () => { var b = P; Stick(Vector2.zero); Check("Diagonal move with the stick", b.x < a.x - 0.5f && b.y > a.y + 0.5f, $"({a.x:F2},{a.y:F2}) -> ({b.x:F2},{b.y:F2})"); }),
+            S(0.2f, () => Teleport(new Vector2(-7.0f, 18.5f))),
+            S(2.0f, () => Stick(Vector2.up), () => c = P),
+            S(0.5f, null, () => { var d = P; Stick(Vector2.zero);
+                Check("Castle wall blocks the player", d.y < 22.01f && Mathf.Abs(d.y - c.y) < 0.05f, $"stopped at y {d.y:F2} (wall face starts at 22.0)"); }),
+            S(0.2f, () => Teleport(new Vector2(0.5f, 19.6f))),
+            S(1.6f, () => Stick(Vector2.up), () => { var d = P; Stick(Vector2.zero);
+                Check("Castle gate is solid (no walking into the void)", d.y < 22.01f, $"stopped at y {d.y:F2}"); }),
+            S(0.2f, () => Teleport(new Vector2(-6.0f, 4.6f))),
+            S(1.6f, () => Stick(Vector2.up), () => { var d = P; Stick(Vector2.zero);
+                Check("House footprint blocks the player", d.y < 6.15f, $"stopped at y {d.y:F2} (house front at 6.1)"); }),
+            S(0.2f, () => Teleport(new Vector2(-25.0f, -1.0f))),
+            S(1.6f, () => Stick(Vector2.left), () => { var d = P; Stick(Vector2.zero);
+                Check("West forest canopy bounds the map", d.x > -27.01f, $"stopped at x {d.x:F2} (canopy starts at -27.0)"); }),
+            S(0.2f, () => Teleport(new Vector2(-0.5f, -12.5f))),
+            S(1.8f, () => Stick(Vector2.down), () => { var d = P; Stick(Vector2.zero);
+                Check("South forest canopy bounds the map", d.y > -15.01f, $"stopped at y {d.y:F2} (canopy starts at -15.0)"); }),
+            S(0.2f, () =>
+            {
+                tree = UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Select(r => r.gameObject)
+                    .Where(g => g.name == "Tree_Overgrown").OrderBy(g => Vector2.Distance(g.transform.position, Vector2.zero))
+                    .First(g => !Blocked((Vector2)g.transform.position + new Vector2(0f, 1.0f)) && !Blocked((Vector2)g.transform.position + new Vector2(0f, -0.9f)));
+                Teleport((Vector2)tree.transform.position + new Vector2(0f, 1.0f));
+            }, () => Shot("playtest/Kingdom_Sort_BehindTree.png", (Vector2)tree.transform.position + new Vector2(0f, 1.5f))),
+            S(0.3f, () => Teleport((Vector2)tree.transform.position + new Vector2(0f, -0.9f)), () => Shot("playtest/Kingdom_Sort_InFrontOfTree.png", (Vector2)tree.transform.position + new Vector2(0f, 1.5f))),
+            S(0.3f, () => Teleport(new Vector2(-6.0f, 8.4f)), () => Shot("playtest/Kingdom_Sort_BehindHouse.png", new Vector2(-6.0f, 8.0f))),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () =>
+            {
+                var sentinels = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t => t.parent == null && t.name.StartsWith("SkeletonSentinel")).ToArray();
+                Check("Encounter enemies stand on open plaza floor", sentinels.All(t => !Blocked(t.position)), string.Join(", ", sentinels.Select(t => $"{t.name} ({t.position.x:F1},{t.position.y:F1})")));
+                bool clear = true;
+                for (float x = -5.5f; x <= 5.5f; x += 0.5f) for (float y = -3f; y <= 3f; y += 0.5f) clear &= !Blocked(new Vector2(x, y));
+                Check("Encounter spawn box (|x|<=5.5, |y|<=3) has no static colliders", clear, "sampled every 0.5 units");
+            }),
+            S(0.15f, () => Press(GamepadButton.South), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.6f, null, () => Check("Attack button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.1f, () => Press(GamepadButton.West), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.8f, null, () => Check("Dodge button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () => HudShot("playtest/Kingdom_HUD_16x9.png", 1280, 720)),
+            S(0.2f, null, () => Perf("Kingdom, view on the plaza (spawn)")),
+            S(0.3f, () => Teleport(new Vector2(-20f, 3f)), () => Perf("Kingdom, view on the wayside shrine")),
+            S(0.3f, () => Teleport(new Vector2(0.5f, 19.5f)), () => Perf("Kingdom, view on the castle gate")),
+        };
+    }
+
+    // ---------------------------------------------------------------- Region 02: Hollow Crypt interior (world y = -data y)
+    private static bool Blocked(Vector2 at) => Physics2D.OverlapPointAll(at).Any(col => !col.isTrigger && (col.attachedRigidbody == null || col.attachedRigidbody.bodyType == RigidbodyType2D.Static));
+
+    private static List<Step> CryptSteps()
+    {
+        Vector2 a = default, c = default;
+        Step Push(string name, Vector2 from, Vector2 dir, float secs, Func<Vector2, bool> pass, string expect) => S(secs, () => { Teleport(from); Stick(dir); },
+            () => { var d = P; Stick(Vector2.zero); Check(name, pass(d), $"({from.x:F1},{from.y:F1}) -> ({d.x:F2},{d.y:F2}); {expect}"); });
+        return new List<Step>
+        {
+            S(0.3f, () => { a = P; Shot("playtest/Crypt_Start.png", P); }),
+            S(1.0f, () => Stick(Vector2.right), () => { var b = P; Stick(Vector2.zero); Check("Move right with the stick", b.x - a.x > 1f, $"x {a.x:F2} -> {b.x:F2}"); }),
+            S(0.2f, () => Teleport(new Vector2(-6.0f, 2.5f))),
+            S(1.6f, () => Stick(Vector2.up), () => c = P),
+            S(0.5f, null, () => { var d = P; Stick(Vector2.zero);
+                Check("Ossuary wall blocks the player", d.y < 5.01f && Mathf.Abs(d.y - c.y) < 0.05f, $"stopped at y {d.y:F2} (wall face starts at 5.0)"); }),
+            Push("Sealed chapel gate is solid", new Vector2(0.5f, 17.5f), Vector2.up, 1.6f, d => d.y < 20.01f, "gate face starts at 20.0"),
+            Push("Central burial wall blocks the south aisle", new Vector2(-25.5f, -3.5f), Vector2.up, 1.6f, d => d.y < -1.99f, "wall face starts at -2.0"),
+            Push("West corridor leads into the burial gallery", new Vector2(-8.0f, -0.5f), Vector2.left, 2.2f, d => d.x < -13.5f, "gallery begins at x -13"),
+            Push("East corridor leads into the catacomb", new Vector2(9.0f, -0.5f), Vector2.right, 2.2f, d => d.x > 13.5f, "catacomb begins at x 14"),
+            Push("North corridor leads into the effigy chapel", new Vector2(0.5f, 4.5f), Vector2.up, 2.6f, d => d.y > 12.5f, "chapel begins at y 12"),
+            Push("South corridor leads to the entrance", new Vector2(0.5f, -5.5f), Vector2.down, 1.8f, d => d.y < -10.5f, "entrance begins at y -11"),
+            S(0.4f, () => Teleport(new Vector2(8.5f, 3.4f)), () => Shot("playtest/Crypt_Sort_BehindBonePillar.png", new Vector2(8.0f, 3.0f))),
+            S(0.4f, () => Teleport(new Vector2(8.5f, 1.6f)), () => Shot("playtest/Crypt_Sort_InFrontOfBonePillar.png", new Vector2(8.0f, 3.0f))),
+            S(0.4f, () => Teleport(new Vector2(-22.5f, -2.3f)), () => Shot("playtest/Crypt_Sort_BelowBurialWall.png", new Vector2(-22.5f, -1.0f))),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () =>
+            {
+                var sentinels = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t => t.parent == null && t.name.StartsWith("SkeletonSentinel")).ToArray();
+                Check("Encounter enemies stand on open hall floor", sentinels.All(t => !Blocked(t.position)), string.Join(", ", sentinels.Select(t => $"{t.name} ({t.position.x:F1},{t.position.y:F1})")));
+                bool clear = true;
+                for (float x = -5.5f; x <= 5.5f; x += 0.5f) for (float y = -3f; y <= 3f; y += 0.5f) clear &= !Blocked(new Vector2(x, y));
+                Check("Encounter spawn box (|x|<=5.5, |y|<=3) has no static colliders", clear, "sampled every 0.5 units");
+            }),
+            S(0.15f, () => Press(GamepadButton.South), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.6f, null, () => Check("Attack button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.1f, () => Press(GamepadButton.West), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.8f, null, () => Check("Dodge button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () => HudShot("playtest/Crypt_HUD_16x9.png", 1280, 720)),
+            S(0.2f, null, () => Perf("Crypt, view on the ossuary hall (spawn)")),
+            S(0.3f, () => Teleport(new Vector2(0.5f, 17.0f)), () => Perf("Crypt, view on the effigy chapel")),
+            S(0.3f, () => Teleport(new Vector2(-22.5f, 4.5f)), () => Perf("Crypt, view on the burial gallery")),
+        };
+    }
+
     private static void Finish(string scene)
     {
         Directory.CreateDirectory(OutDir);
@@ -235,7 +342,7 @@ public static class DungeonPlayTest
         sb.AppendLine();
         foreach (var line in Report) sb.AppendLine(line);
         sb.AppendLine($"- Errors/exceptions logged during the run: {_errors}");
-        File.WriteAllText($"{OutDir}/playtest_{scene}.md", sb.ToString());
+        File.WriteAllText($"{OutDir}/playtest_{Path.GetFileName(scene)}.md", sb.ToString());
         Debug.Log("[DungeonPlayTest]\n" + sb);
         InputSystem.RemoveDevice(_pad);
         EditorApplication.ExitPlaymode();

@@ -14,10 +14,10 @@ last_agent: claude-code
 last_ide: claude-desktop
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M10.3
+current_milestone: M10.5
 
 # Active scene or primary file in focus, if any
-current_scene: Assets/Scenes/GameScene.unity
+current_scene: Assets/Scenes/Biomes/Hollow_Crypt.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
@@ -25,8 +25,10 @@ systems_in_scope: [Art, Movement, Enemies, Dungeon, UI]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on:
-  - "M10.3 Sequence 4 awaiting human approval (docs/art/sequence4/Sequence4_Atmosphere.md); Sequence 5 not started"
-  - "M10.2/M10.3/M9.6 on-device sign-off with the Sequence 4 APK"
+  - "M10.5 Sequence 5 Region 02 (Hollow Crypt) awaiting human approval (Region 01 approved 2026-11-29)"
+  - "Native .aseprite sources pending for Kingdom and Crypt sheets (Aseprite not attached; per-layer/per-frame PNGs in docs/art/sequence5/region0N/build)"
+  - "Region 03 Weeping Forest not started (wait for approval); then regions 04-05, then character/enemy/boss/weapon/UI libraries"
+  - "M10.2/M10.3/M9.6 on-device sign-off with the Sequence 4 APK (Builds/Android/EternalEchoes.apk, 2026-11-29 10:44)"
 
 # Known bugs or risks
 known_issues:
@@ -34,7 +36,10 @@ known_issues:
   - "Older plans cite Unity 6000.3.29f1; project runs on 6000.5.4f1 (C:/Program Files/Unity/Hub/Editor/6000.5.4f1/Editor/Unity.exe). Running the old editor rewrites packages-lock.json."
   - "pixel-plugin Windows fix lives in its plugin cache .mcp.json; a plugin update reverts it"
   - "Edit-mode batch renders skip Light2D point lights; DungeonArtSetup.CapturePlayMode captures from play mode in batch (works). HUD bars are empty in offscreen renders (fills set at runtime)."
-  - "The M10.2 APK (built before Sequence 4) has non-blocking arena walls (empty composite collider); fixed in Sequence 4, rebuild supersedes it."
+  - "The M10.2 APK (built before Sequence 4) has non-blocking arena walls; superseded by the Sequence 4 APK built 2026-11-29 10:44."
+  - "Kingdom tree crowns fully hide the player (no crown fade yet); Kingdom houses: 3 designs, PaintLayout cannot mirror props."
+  - "Crypt is the darkest region (ambient 0.50 after 0.42 read too dark); confirm on device. Dust/fog particles span the map rectangle, so a few motes float over the void."
+  - "Kingdom_Ruins.unity predates the biome DecorGlow pulse (ghost bells); rebuild Region 01 to pick it up."
   - "Hub lanterns (RoomArtSetup) have Unity-default Light2D shadows on; harmless without casters, switch off in a hub pass."
   - "Batch editor logs a Unity Search indexer ArgumentOutOfRangeException at startup; unrelated to the game (DungeonPlayTest ignores it by stack)."
   - "Unity engine MCP deferred until engine tooling setup; Graphify can now be configured if desired"
@@ -44,4 +49,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "Sequence 4 (M10.3) done 2026-11-29, awaiting human approval. Added visual-only runtime asmdef EternalEchoes.Visual (LightFlicker, GlowPulse, PortalVisualController); DungeonAtmosphere menu 5 applies flicker/pulse lights, footprint ShadowCaster2D on pillars/statues (only torch/brazier lights cast), dust/fog/embers/sparks/runes particles (arena cap 72), animated crystals/banners/hanging chains+cage, SortingGroups, and the 64x80 ancient portal (hub ExpeditionPortal visuals replaced, trigger CircleCollider2D r1 preserved; portal has no gameplay script). Found and fixed: painted wall composites saved empty since Seq3 (walls did not block) - builder now generates geometry; M10.2 APK affected. Play-tests via virtual gamepad (DungeonPlayTest menus 6-7) 10/10 pass; EditMode 75/75. Freestanding arch added to arena south. Before/after in docs/art/sequence4/before_after. APK rebuilt for device check. Nothing committed. Next: wait for human approval before Sequence 5."
+session_summary: "Region 01 approved; Sequence 5 Region 02 (M10.5) Hollow Crypt built 2026-11-29, awaiting approval. crypt.py generates Crypt_Ground (101 tiles: grave slabs, catacomb earth, slab-to-earth 9-slice + inner corners, decals, hewn-rock faces, loculi/ossuary/sealed-gate pieces), Crypt_Props (8), Anim_SoulBrazier/Anim_SkullCandles, particles; crypt_layout.py uses the dungeon Map autotiler (faces swapped to crypt rock) for 5 rooms, 71 props, 17 lights. Shared tooling: layout_common.py (kingdom_layout refactored onto it, byte-identical output), region_split.py (replaces kingdom_split), WorldBiomeSetup region table (BuildCrypt/CaptureCrypt), DungeonAtmosphere crypt rules (soul braziers shadow + soul motes, DecorGlow pulse in biomes), DungeonPlayTest CryptSteps, BiomeSceneTests parameterised over both biomes (replaces KingdomBiomeTests). Play-test 12/12, EditMode 83/83. Native .aseprite sources still pending for both regions. Nothing committed. Next: on approval, Region 03 Weeping Forest."

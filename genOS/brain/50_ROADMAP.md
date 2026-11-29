@@ -73,6 +73,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M10.1 | M10 | done | Castle Ruins Dungeon Environment (Sequence 3) |
 | M10.2 | M10 | active | Swap Castle Ruins Arena into GameScene |
 | M10.3 | M10 | active | Atmosphere, Lighting, Animation & Ancient Portal (Sequence 4) |
+| M10.4 | M10 | active | World Expansion: Region 01 The Forgotten Kingdom (Sequence 5) |
+| M10.5 | M10 | active | World Expansion: Region 02 The Hollow Crypt (Sequence 5) |
 
 ---
 
@@ -428,7 +430,7 @@ Children are defined when each phase becomes active.
 ### M10 — Visual Overhaul
 - **Status:** active
 - **Objective:** Replace the repetitive environment art with handcrafted dark-gothic environments to the Sequence 2 standards (`docs/art/sequence2/Sequence2_StyleGuide.md`, DEC-007), one biome at a time, each human-approved before the next.
-- **Children:** M10.1, M10.2, M10.3
+- **Children:** M10.1, M10.2, M10.3, M10.4, M10.5
 - **Done when:** Each approved biome replaces its production room art without changing gameplay; EditMode tests pass; human signs off on device.
 - **Systems:** [[Art]], [[Dungeon]]
 
@@ -449,3 +451,15 @@ Children are defined when each phase becomes active.
 - **Objective:** Flicker/pulse lighting with footprint shadows, ambient animation (crystals, banners, hanging chains/cage), restrained particles (dust, fog, embers, sparks, runes), sorting groups, and the 64x80 ancient portal with Dormant/Activate/Active/Deactivate replacing the hub portal visuals (trigger preserved).
 - **Completion criteria:** Play-tests via existing controls pass (movement, wall + pillar collision, attack/dodge, portal activate/deactivate); EditMode suite passes; human approves on device.
 - **Dependencies:** M10.2
+
+#### M10.4 — World Expansion: Region 01 The Forgotten Kingdom (Sequence 5)
+- **Status:** active (human approved the region 2026-11-29; native `.aseprite` sources still pending; report `docs/art/sequence5/region01/Region01_ForgottenKingdom.md`)
+- **Objective:** First of five Sequence 5 regions, built biome by biome: modular Kingdom tile/prop library (`Assets/Art/Sprites/Kingdom/`, reusing dungeon assets where they fit) composed into the separate biome scene `Assets/Scenes/Biomes/Kingdom_Ruins.unity` (castle exterior, royal courtyard, village, streets, overgrown paths, wayside shrine, forest edge) with exterior atmosphere.
+- **Completion criteria:** Play-test via existing controls passes; EditMode suite passes; native `.aseprite` sources saved; human approves before Region 02 (Hollow Crypt) starts.
+- **Dependencies:** M10.3
+
+#### M10.5 — World Expansion: Region 02 The Hollow Crypt (Sequence 5)
+- **Status:** active (built and validated 2026-11-29; awaiting human approval; report `docs/art/sequence5/region02/Region02_HollowCrypt.md`)
+- **Objective:** Interior crypt biome to the style guide's crypt reference (low ambient, warm candle pools, ossuary niches; no teal): hewn-rock faces with loculi/ossuary/sealed-gate pieces, grave-slab and catacomb-earth floors, burial props, skull candles and violet soul braziers (`Assets/Art/Sprites/Crypt/`), composed on the dungeon autotiler into `Assets/Scenes/Biomes/Hollow_Crypt.unity` (ossuary hall, effigy chapel, burial gallery, collapsed catacomb, entrance).
+- **Completion criteria:** Play-test via existing controls passes; EditMode suite passes; native `.aseprite` sources saved; human approves before Region 03 (Weeping Forest) starts.
+- **Dependencies:** M10.4

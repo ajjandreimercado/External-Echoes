@@ -32,7 +32,7 @@ public static class DungeonArtSetup
 
     // ---------------------------------------------------------------- data (JsonUtility shapes)
     [Serializable] public class Entry { public string name, kind, layer, tileCollider, shadow, lightColor; public int x, y, w, h, order, colW, colH, frames; public float px, py, lightIntensity, lightRadius, lightY; public bool emissive; public int[] frameMs; }
-    [Serializable] public class Sheet { public string name; public int frames, frameWidth; public Entry[] entries; }
+    [Serializable] public class Sheet { public string name, dir; public int frames, frameWidth; public Entry[] entries; }   // dir: optional Unity folder (region sheets)
     [Serializable] public class Cell { public int x, y; public string t; }
     [Serializable] public class TileLayer { public string name; public Cell[] cells; }
     [Serializable] public class Prop { public string name; public float x, y; }
@@ -41,6 +41,7 @@ public static class DungeonArtSetup
 
     public static Data Load() => JsonUtility.FromJson<Data>(File.ReadAllText(DataPath));
     private static bool IsTileSheet(Sheet s) => s.entries.Length > 0 && s.entries.All(e => e.kind == "tile");
+    public static string SheetPath(Sheet s, bool glow = false) => $"{(string.IsNullOrEmpty(s.dir) ? ArtDir : s.dir)}/{s.name}{(glow ? "_Glow" : "")}.png";
 
     // ---------------------------------------------------------------- 1. sprites, tiles, clips
     [MenuItem("Eternal Echoes/Dungeon Art/1 Import Sprites And Tiles")]
@@ -49,9 +50,8 @@ public static class DungeonArtSetup
         var data = Load();
         foreach (var sheet in data.sheets)
         {
-            string basePath = $"{ArtDir}/{sheet.name}.png";
-            SliceTexture(basePath, sheet, glow: false);
-            string glowPath = $"{ArtDir}/{sheet.name}_Glow.png";
+            SliceTexture(SheetPath(sheet), sheet, glow: false);
+            string glowPath = SheetPath(sheet, glow: true);
             if (File.Exists(glowPath)) SliceTexture(glowPath, sheet, glow: true);
         }
         AssetDatabase.Refresh();
@@ -59,8 +59,8 @@ public static class DungeonArtSetup
         Directory.CreateDirectory(AnimDir);
         foreach (var sheet in data.sheets)
         {
-            var sprites = SpritesAt($"{ArtDir}/{sheet.name}.png");
-            var glows = SpritesAt($"{ArtDir}/{sheet.name}_Glow.png");
+            var sprites = SpritesAt(SheetPath(sheet));
+            var glows = SpritesAt(SheetPath(sheet, glow: true));
             foreach (var e in sheet.entries)
             {
                 if (e.kind == "tile")
@@ -272,7 +272,7 @@ public static class DungeonArtSetup
 
     // ---------------------------------------------------------------- 3b. production: GameScene arena (M10.2)
     private const string ArenaPath = ArtDir + "/dungeon_arena.json";
-    private static readonly Color VoidColor = new Color32(0x12, 0x0c, 0x1c, 0xff);
+    public static readonly Color VoidColor = new Color32(0x12, 0x0c, 0x1c, 0xff);
 
     [MenuItem("Eternal Echoes/Dungeon Art/4 Paint GameScene Arena")]
     public static void PaintGameSceneArena()
@@ -332,15 +332,15 @@ public static class DungeonArtSetup
     }
 
     /// <summary>Paints a room layout (tilemaps + props) under a new "DungeonArt" root in the open scene. Returns the prop light count.</summary>
-    private static int PaintLayout(Data data, Data layout)
+    public static int PaintLayout(Data data, Data layout)
     {
         var unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
         var sprites = new Dictionary<string, Sprite>();
         var entries = new Dictionary<string, Entry>();
         foreach (var sheet in data.sheets)
         {
-            foreach (var kv in SpritesAt($"{ArtDir}/{sheet.name}.png")) sprites[kv.Key] = kv.Value;
-            foreach (var kv in SpritesAt($"{ArtDir}/{sheet.name}_Glow.png")) sprites[kv.Key] = kv.Value;
+            foreach (var kv in SpritesAt(SheetPath(sheet))) sprites[kv.Key] = kv.Value;
+            foreach (var kv in SpritesAt(SheetPath(sheet, glow: true))) sprites[kv.Key] = kv.Value;
             foreach (var e in sheet.entries) entries[e.name] = e;
         }
 
