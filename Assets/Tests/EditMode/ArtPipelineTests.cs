@@ -31,5 +31,48 @@ namespace EternalEchoes.Tests.EditMode
             var clips = AssetDatabase.LoadAllAssetsAtPath(FixturePath).OfType<AnimationClip>();
             Assert.IsTrue(clips.Any(c => c.name.Contains("Idle")), "Aseprite tag Idle -> AnimationClip.");
         }
+
+        [Test]
+        public void ItemsAseprite_ImportAtSpec()
+        {
+            var expectedItems = new (string name, int frames)[]
+            {
+                ("Weapon_IronSword", 1),
+                ("Weapon_EchoBlade", 4),
+                ("Weapon_Greatsword", 1),
+                ("Weapon_ShadowDaggers", 1),
+                ("Weapon_VoidStaff", 4),
+                ("Weapon_SoulScythe", 4),
+                ("Armor_KnightHelm", 1),
+                ("Armor_KiteShield", 1),
+                ("Relic_EchoAmulet", 4),
+                ("Item_CrimsonFlask", 1),
+            };
+
+            foreach (var (name, expectedFrames) in expectedItems)
+            {
+                string path = $"Assets/Art/Sprites/Items/{name}.aseprite";
+                var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+                Assert.AreEqual(expectedFrames, sprites.Length, $"{name}: expected {expectedFrames} frame(s).");
+
+                foreach (var sprite in sprites)
+                {
+                    Assert.AreEqual(16f, sprite.pixelsPerUnit, $"{name}/{sprite.name}");
+                    Assert.AreEqual(FilterMode.Point, sprite.texture.filterMode, $"{name}/{sprite.name}");
+                }
+
+                var importer = (AsepriteImporter)AssetImporter.GetAtPath(path);
+                Assert.IsNotNull(importer, $"{name}: AsepriteImporter missing.");
+                Assert.AreEqual(SpriteAlignment.Center, importer.pivotAlignment, $"{name}: center pivot.");
+                Assert.AreEqual(TextureImporterCompression.Uncompressed,
+                    importer.GetImporterPlatformSettings(BuildTarget.Android).textureCompression, name);
+
+                if (expectedFrames > 1)
+                {
+                    var clips = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>();
+                    Assert.IsTrue(clips.Any(c => c.name.Contains("Idle")), $"{name}: Idle AnimationClip missing.");
+                }
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-# Sequence 5: Character and Enemy Library (in progress)
+# Sequence 5: Character and Enemy Library (complete)
 
 All art in this library is drawn in Aseprite through the AI Artist MCP. Under DEC-004, you see each change as an image before it reaches the game.
 
@@ -45,12 +45,28 @@ The existing attack frames were nearly identical to idle. Each enemy gets a real
 - **Applied:** all five game files in `Assets/Art/Sprites/Enemies/` match their approved previews frame for frame, and EditMode passes 95/95. **Previews:** `ArtSource/Characters/<Enemy>_preview.aseprite`. Before/after sheets: [SkeletonSentinel_before_after.png](SkeletonSentinel_before_after.png), [Enemies_Bosses_before_after.png](Enemies_Bosses_before_after.png).
 - **Lint:** the only findings are the original death-dissolve motes in frames 10–12, which are intentional and untouched.
 - **Not in play yet:** Hurt and Damage won't show until `EnemyAnimator` plays them. That's a small presentation change, not done here.
-- **Boss presence:** both bosses still use only about a third of their 48x48 canvas. Fixing that needs a redraw, not new animation frames.
+- **Boss presence redraw (Applied 2026-11-30, approved):** Both bosses redrawn at full 48×48 presence (Ruined Warden 47px tall, Abyssal Sovereign 46px tall; `ArtSource/Characters/tools/boss_redraw.py`, before/after [Bosses_redraw_before_after.png](Bosses_redraw_before_after.png)) and saved over `Assets/Art/Sprites/Enemies/RuinedWarden.aseprite` and `AbyssalSovereign.aseprite` via Aseprite MCP; EditMode passes 95/95.
 
-## Still to do in this library
+- **New enemies (art only, 32×32, 14 frames):**
+  - **Corrupted Knight** — **Applied 2026-11-30** (approved): `Assets/Art/Sprites/Enemies/CorruptedKnight.aseprite` (preview [CorruptedKnight_preview.png](CorruptedKnight_preview.png)).
+  - **Cursed Archer** — **Applied 2026-11-30** (approved): `Assets/Art/Sprites/Enemies/CursedArcher.aseprite` (preview [CursedArcher_preview.png](CursedArcher_preview.png)).
+  - **Ancient Guardian** — **Applied 2026-11-30** (approved): `Assets/Art/Sprites/Enemies/AncientGuardian.aseprite` (preview [AncientGuardian_preview.png](AncientGuardian_preview.png)).
 
-- Player animation polish and separate attack and dodge effect sprites.
-- NPCs: unique outfits, portraits, idle and talking animations.
-- Enemies: the three new types from the prompt (corrupted knight, cursed archer, ancient guardian), art only.
-- Bosses: a presence redraw to fill more of the 48x48 canvas.
-- Optional code hookup: `EnemyAnimator` playing Hurt/Damage on hit.
+## NPCs (32×32 Idle + Talk, 24×24 Portraits)
+
+- **Elder Veylan** — **Applied 2026-11-30** (approved): `Assets/Art/Sprites/Characters/ElderVeylan.aseprite` (6 frames: `Idle 1–2`, `Talk 3–6`, ally cyan-gold staff crystal) + `Assets/Art/Sprites/UI/ElderVeylanPortrait.aseprite` (preview [ElderVeylan_preview.png](ElderVeylan_preview.png)).
+- **Haven Blacksmith** — **Applied 2026-11-30** (approved): `Assets/Art/Sprites/Characters/HavenBlacksmith.aseprite` (6 frames: `Idle 1–2`, `Talk 3–6`) + `Assets/Art/Sprites/UI/HavenBlacksmithPortrait.aseprite` (preview [HavenBlacksmith_preview.png](HavenBlacksmith_preview.png)).
+- **Memory Archivist** — **Applied 2026-11-30** (approved): `Assets/Art/Sprites/Characters/MemoryArchivist.aseprite` (6 frames: `Idle 1–2`, `Talk 3–6`) + `Assets/Art/Sprites/UI/MemoryArchivistPortrait.aseprite` (preview [MemoryArchivist_preview.png](MemoryArchivist_preview.png)).
+
+## Player Attack & Dodge Effects (Applied 2026-11-30, approved)
+
+- **Faction colours:** strictly player-faction spectral cyan (`#23799a`, `#52c7e0`, `#c4f3fb`) + gold (`#c2a05a`, `#f2c14e`, `#fff0a8`) on palette v2.
+- `Assets/Art/Sprites/Effects/PlayerSlashArc.aseprite` (32×32, 4 frames, tag `Slash`)
+- `Assets/Art/Sprites/Effects/PlayerHitSpark.aseprite` (16×16, 4 frames, tag `HitSpark`)
+- `Assets/Art/Sprites/Effects/PlayerDodgeTrail.aseprite` (32×32, 4 frames, tag `DodgeTrail`)
+- **Preview:** [PlayerFX_preview.png](PlayerFX_preview.png) (`ArtSource/Characters/tools/player_fx.py`).
+
+## Optional follow-ups (code / outside M10.9 art-only scope)
+
+- Wire `EnemyAnimator` to play `Hurt`/`Damage` on hit.
+- Wire `HavenBlacksmith`, `MemoryArchivist`, NPC portraits, and the 3 new enemy prefabs when gameplay integration is requested.

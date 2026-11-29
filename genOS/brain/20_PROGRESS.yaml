@@ -5,31 +5,27 @@
 schema_version: 2
 
 # ISO date of last SHUTDOWN update (YYYY-MM-DD)
-last_updated: 2026-11-29
+last_updated: 2026-11-30
 
 # Who last wrote this file (e.g. cursor-agent, agy-agent, agency:unity-specialist)
-last_agent: claude-code
+last_agent: antigravity
 
 # Host that last wrote this file (e.g. cursor, antigravity, other)
-last_ide: claude-desktop
+last_ide: antigravity
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M10.8
+current_milestone: M10
 
 # Active scene or primary file in focus, if any
-current_scene: Assets/Scenes/Biomes/Shattered_Throne.unity
+current_scene: null
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
-systems_in_scope: [Art, Movement, Enemies, Dungeon, UI]
+systems_in_scope: [Art, Enemies, UI]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on:
-  - "Regions 01-05 approved 2026-11-29 (M10.4-M10.8)"
-  - "Native .aseprite sources for all five regions saved 2026-11-29 (ArtSource/<Region>/, 19 files, pixel-parity verified with source_parity.py)"
-  - "Sequence 5 character/enemy library in progress (docs/art/sequence5/characters/Characters_Library.md): applied 2026-11-29 - Hero effects violet->cyan; new 3-beat Attack + Hurt/Damage (frames 13-14) for all 5 enemies/bosses. Next: 3 new enemy types (corrupted knight, cursed archer, ancient guardian), boss presence redraw, NPCs, player FX; then weapons, UI, asset management, final report. Hurt/Damage not played in game until EnemyAnimator hookup."
-  - "Region gaps vs Sequence 5 prompt to report: no dedicated boss arenas for Crypt/Forest/Cathedral/Throne (origin encounter space stands in), no Forest abandoned camps, no Crypt magical-seal props"
-  - "M10.2/M10.3/M9.6 on-device sign-off with the Sequence 4 APK (Builds/Android/EternalEchoes.apk, 2026-11-29 10:44)"
+  - "M10.11 Batch 1: UI Status & Currency Icons (6 assets)"
 
 # Known bugs or risks
 known_issues:
@@ -41,15 +37,16 @@ known_issues:
   - "Tree crowns fully hide the player in Kingdom and (worse, denser) Weeping Forest: no crown fade yet; Kingdom houses: 3 designs, PaintLayout cannot mirror props."
   - "Crypt is the darkest region (ambient 0.50 after 0.42 read too dark); confirm on device. Dust/fog particles span the map rectangle, so a few motes float over the void."
   - "Kingdom_Ruins.unity predates the biome DecorGlow pulse (ghost bells); rebuild Region 01 to pick it up."
-  - "Throne: 6 shadow-casting soul braziers (most of any region) - check device frame time; throne reads small for a final boss."
+  - "Throne biome: 6 shadow-casting soul braziers (most of any region) - check device frame time; the throne prop reads small for a final boss."
   - "Sanctum water ripples are static (style guide asks to animate ripples; pipeline has no AnimatedTile support yet); crossing is the darkest Sanctum view (2 lights)."
   - "Hub lanterns (RoomArtSetup) have Unity-default Light2D shadows on; harmless without casters, switch off in a hub pass."
   - "Batch editor logs a Unity Search indexer ArgumentOutOfRangeException at startup; unrelated to the game (DungeonPlayTest ignores it by stack)."
-  - "Unity engine MCP deferred until engine tooling setup; Graphify can now be configured if desired"
+  - "Unity engine MCP deferred until engine tooling setup; Graphify CLI is installed but graphify-out/graph.json was never built (genOS update tip)"
+  - "Aseprite AI Artist extension only attaches if Aseprite starts after its bridge; if preflight reports pluginConnected false with no document open, relaunch Aseprite."
 
 # Blockers requiring human decision or external input
 blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "Sequence 5 character library: all 5 enemies/bosses got real 3-beat attacks (wind-up, enemy-faction smear strike, recover) and 2-frame Hurt (regular) / Damage (bosses) tags appended as frames 13-14 (Death tag reset to 10-12), built by ArtSource/Characters/tools/*_frames.py and drawn via the Aseprite MCP; approved and applied to Assets/Art/Sprites/Enemies/*.aseprite (previews in ArtSource/Characters/). Earlier: Hero effects violet->cyan applied; 19 region sources saved. EditMode 95/95. Nothing committed. Next: 3 new enemy types, boss presence redraw, NPCs."
+session_summary: "2026-11-30 (antigravity, Antigravity). Completed M10.9 Character & Enemy Library (Sequence 5) via Aseprite AI Artist MCP, one human-approved item at a time (DEC-004), art only (no gameplay code changed): (1) applied approved full-size 48x48 boss redraws to Assets/Art/Sprites/Enemies/RuinedWarden.aseprite and AbyssalSovereign.aseprite; (2) created and applied 3 new 32x32 14-frame enemies (Idle/Move/Attack/Death/Hurt, feet y=29, enemy violet+red FX) in Assets/Art/Sprites/Enemies/{CorruptedKnight,CursedArcher,AncientGuardian}.aseprite; (3) upgraded ElderVeylan (added Talk tag + ally cyan-gold crystal) and created HavenBlacksmith and MemoryArchivist (32x32 Idle+Talk) in Assets/Art/Sprites/Characters/ plus matching 24x24 gold-framed portraits in Assets/Art/Sprites/UI/{ElderVeylan,HavenBlacksmith,MemoryArchivist}Portrait.aseprite; (4) created and applied player-faction cyan+gold FX in Assets/Art/Sprites/Effects/{PlayerSlashArc,PlayerHitSpark,PlayerDodgeTrail}.aseprite. Updated docs/art/sequence5/characters/Characters_Library.md and closed M10.9 done in 50_ROADMAP.md (current_milestone set to M10 active). Final Unity 6000.5.4f1 EditMode test run passed 95/95. Nothing committed or pushed. Next session: confirm next Sequence 5 milestone scope with human (weapons/equipment library, UI library, asset management, final visual quality report) or on-device sign-off for M10.2/M10.3/M9.6."

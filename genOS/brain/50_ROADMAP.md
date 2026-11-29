@@ -73,11 +73,14 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M10.1 | M10 | done | Castle Ruins Dungeon Environment (Sequence 3) |
 | M10.2 | M10 | active | Swap Castle Ruins Arena into GameScene |
 | M10.3 | M10 | active | Atmosphere, Lighting, Animation & Ancient Portal (Sequence 4) |
-| M10.4 | M10 | active | World Expansion: Region 01 The Forgotten Kingdom (Sequence 5) |
-| M10.5 | M10 | active | World Expansion: Region 02 The Hollow Crypt (Sequence 5) |
-| M10.6 | M10 | active | World Expansion: Region 03 The Weeping Forest (Sequence 5) |
-| M10.7 | M10 | active | World Expansion: Region 04 The Sunken Cathedral (Sequence 5) |
-| M10.8 | M10 | active | World Expansion: Region 05 The Shattered Throne (Sequence 5) |
+| M10.4 | M10 | done | World Expansion: Region 01 The Forgotten Kingdom (Sequence 5) |
+| M10.5 | M10 | done | World Expansion: Region 02 The Hollow Crypt (Sequence 5) |
+| M10.6 | M10 | done | World Expansion: Region 03 The Weeping Forest (Sequence 5) |
+| M10.7 | M10 | done | World Expansion: Region 04 The Sunken Cathedral (Sequence 5) |
+| M10.8 | M10 | done | World Expansion: Region 05 The Shattered Throne (Sequence 5) |
+| M10.9 | M10 | done | Character & Enemy Library (Sequence 5) |
+| M10.10 | M10 | done | Weapons & Equipment Library (Sequence 5) |
+| M10.11 | M10 | active | UI Library (Sequence 5) |
 
 ---
 
@@ -433,7 +436,7 @@ Children are defined when each phase becomes active.
 ### M10 — Visual Overhaul
 - **Status:** active
 - **Objective:** Replace the repetitive environment art with handcrafted dark-gothic environments to the Sequence 2 standards (`docs/art/sequence2/Sequence2_StyleGuide.md`, DEC-007), one biome at a time, each human-approved before the next.
-- **Children:** M10.1, M10.2, M10.3, M10.4, M10.5, M10.6, M10.7, M10.8
+- **Children:** M10.1, M10.2, M10.3, M10.4, M10.5, M10.6, M10.7, M10.8, M10.9, M10.10, M10.11
 - **Done when:** Each approved biome replaces its production room art without changing gameplay; EditMode tests pass; human signs off on device.
 - **Systems:** [[Art]], [[Dungeon]]
 
@@ -456,31 +459,49 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M10.2
 
 #### M10.4 — World Expansion: Region 01 The Forgotten Kingdom (Sequence 5)
-- **Status:** active (human approved the region 2026-11-29; native `.aseprite` sources still pending; report `docs/art/sequence5/region01/Region01_ForgottenKingdom.md`)
+- **Status:** done (human approved 2026-11-29; native `.aseprite` sources saved and pixel-parity verified; report `docs/art/sequence5/region01/Region01_ForgottenKingdom.md`)
 - **Objective:** First of five Sequence 5 regions, built biome by biome: modular Kingdom tile/prop library (`Assets/Art/Sprites/Kingdom/`, reusing dungeon assets where they fit) composed into the separate biome scene `Assets/Scenes/Biomes/Kingdom_Ruins.unity` (castle exterior, royal courtyard, village, streets, overgrown paths, wayside shrine, forest edge) with exterior atmosphere.
 - **Completion criteria:** Play-test via existing controls passes; EditMode suite passes; native `.aseprite` sources saved; human approves before Region 02 (Hollow Crypt) starts.
 - **Dependencies:** M10.3
 
 #### M10.5 — World Expansion: Region 02 The Hollow Crypt (Sequence 5)
-- **Status:** active (human approved the region 2026-11-29; native `.aseprite` sources still pending; report `docs/art/sequence5/region02/Region02_HollowCrypt.md`)
+- **Status:** done (human approved 2026-11-29; native `.aseprite` sources saved and pixel-parity verified; report `docs/art/sequence5/region02/Region02_HollowCrypt.md`)
 - **Objective:** Interior crypt biome to the style guide's crypt reference (low ambient, warm candle pools, ossuary niches; no teal): hewn-rock faces with loculi/ossuary/sealed-gate pieces, grave-slab and catacomb-earth floors, burial props, skull candles and violet soul braziers (`Assets/Art/Sprites/Crypt/`), composed on the dungeon autotiler into `Assets/Scenes/Biomes/Hollow_Crypt.unity` (ossuary hall, effigy chapel, burial gallery, collapsed catacomb, entrance).
 - **Completion criteria:** Play-test via existing controls passes; EditMode suite passes; native `.aseprite` sources saved; human approves before Region 03 (Weeping Forest) starts.
 - **Dependencies:** M10.4
 
 #### M10.6 — World Expansion: Region 03 The Weeping Forest (Sequence 5)
-- **Status:** active (human approved the region 2026-11-29; native `.aseprite` sources still pending; report `docs/art/sequence5/region03/Region03_WeepingForest.md`)
+- **Status:** done (human approved 2026-11-29; native `.aseprite` sources saved and pixel-parity verified; report `docs/art/sequence5/region03/Region03_WeepingForest.md`)
 - **Objective:** Exterior forest biome (palette: moss floor, ink wood, slate-violet crowns, violet curse glow, warm lanterns, midnight bog; no teal): weeping willows, hollow tree, fallen giant, standing stones, weeping shrine, solid bog crossed by a railed plank bridge (`Assets/Art/Sprites/Forest/`, reusing Kingdom trees/rocks/bushes/wisp), composed into `Assets/Scenes/Biomes/Weeping_Forest.unity`.
 - **Completion criteria:** Play-test via existing controls passes; EditMode suite passes; native `.aseprite` sources saved; human approves before Region 04 (Sunken Cathedral) starts.
 - **Dependencies:** M10.5
 
 #### M10.7 — World Expansion: Region 04 The Sunken Cathedral (Sequence 5)
-- **Status:** active (human approved the region 2026-11-29; native `.aseprite` sources still pending; report `docs/art/sequence5/region04/Region04_SunkenCathedral.md`)
+- **Status:** done (human approved 2026-11-29; native `.aseprite` sources saved and pixel-parity verified; report `docs/art/sequence5/region04/Region04_SunkenCathedral.md`)
 - **Objective:** Interior flooded cathedral in the style guide's Sunken Sanctum palette (teal stone, midnight, moss, spectral cyan, pale blue; crystals light it; Global Light #4d716b): teal flagstones, solid water channels with causeways, rose mosaic, ashlar faces with tide marks, lancet/rose windows and organ pieces, pillars, pews, sunken altar with violet incense, font, fallen bell (`Assets/Art/Sprites/Sanctum/`), composed into `Assets/Scenes/Biomes/Sunken_Cathedral.unity`.
 - **Completion criteria:** Play-test via existing controls passes; EditMode suite passes; native `.aseprite` sources saved; human approves before Region 05 (Shattered Throne) starts.
 - **Dependencies:** M10.6
 
 #### M10.8 — World Expansion: Region 05 The Shattered Throne (Sequence 5)
-- **Status:** active (built and validated 2026-11-29; awaiting human approval; report `docs/art/sequence5/region05/Region05_ShatteredThrone.md`)
+- **Status:** done (human approved 2026-11-29; native `.aseprite` sources saved and pixel-parity verified; report `docs/art/sequence5/region05/Region05_ShatteredThrone.md`)
 - **Objective:** Boss-arena interior in the style guide's Abyssal Throne palette (ink 1-3, marble 37-38, violet 6-10, blood 29; Global Light #43325e) plus the reference's crimson runner and banners: obsidian/marble floors, solid abyss with floating shards, ink ashlar with violet windows and wall rifts onto the void, the shattered throne on its dais, marble columns (`Assets/Art/Sprites/Throne/`), composed into `Assets/Scenes/Biomes/Shattered_Throne.unity`.
 - **Completion criteria:** Play-test via existing controls passes; EditMode suite passes; native `.aseprite` sources saved; human approves. Closes the five Sequence 5 regions; character/enemy/boss/weapon/UI libraries follow.
 - **Dependencies:** M10.7
+
+#### M10.9 — Character & Enemy Library (Sequence 5)
+- **Status:** done (human approved 2026-11-30; all items applied via Aseprite MCP, EditMode 95/95; tracker `docs/art/sequence5/characters/Characters_Library.md`)
+- **Objective:** Sequence 5 section 2, drawn in Aseprite through the AI Artist MCP and shown to the human before reaching the game (DEC-004): player refinement and attack/dodge effects; NPCs with unique outfits, portraits, idle and interaction animations; enemies (skeleton warriors, corrupted knights, shadow creatures, cursed archers, ancient guardians, magical enemies) with hurt animations; bosses with distinctive silhouettes, attack, damage and death animations and unique effects. Art only: gameplay systems stay independent.
+- **Completion criteria:** Every library item approved by the human and applied to `Assets/Art/Sprites/`; existing tags, frame layouts and pivots preserved; EditMode suite passes.
+- **Dependencies:** M10.8
+
+#### M10.10 — Weapons & Equipment Library (Sequence 5)
+- **Status:** done (human approved 2026-11-30; all 10 items applied via Aseprite MCP, EditMode 96/96; tracker `docs/art/sequence5/items/Items_Library.md`)
+- **Objective:** Sequence 5 weapons, armor, relic, and consumable icon library (`16×16` on palette v2, top-left key light, `#120c1c` 1px outline) drawn in Aseprite via AI Artist MCP and shown to the human before reaching `Assets/Art/Sprites/Items/` (DEC-004). Art only; gameplay systems stay independent.
+- **Completion criteria:** All 10 library items (6 weapons, 4 armor/relic/consumable) approved by the human, validated clean, applied to `Assets/Art/Sprites/Items/`, verified by `ArtPipelineTests` (`ItemsAseprite_ImportAtSpec`) and full EditMode suite passing.
+- **Dependencies:** M10.9
+
+#### M10.11 — UI Library (Sequence 5)
+- **Status:** active
+- **Objective:** Sequence 5 dark-gothic UI icon and menu chrome library (6 status/currency icons `16×16`, 9-sliceable `32×32` menu panel, `24×24` inventory slots, `16×16` settings gear on palette v2) drawn in Aseprite via AI Artist MCP and shown to the human before reaching `Assets/Art/Sprites/UI/` (DEC-004). Existing HUD/touch sprites untouched.
+- **Completion criteria:** All 10 UI assets approved by the human, validated clean, applied to `Assets/Art/Sprites/UI/`, verified by `ArtPipelineTests` (`UILibraryAseprite_ImportAtSpec`) and full EditMode suite passing.
+- **Dependencies:** M10.10
