@@ -14,10 +14,10 @@ last_agent: claude-code
 last_ide: claude-desktop
 
 # ID only — resolve objective/criteria in 50_ROADMAP.md
-current_milestone: M10.5
+current_milestone: M10.8
 
 # Active scene or primary file in focus, if any
-current_scene: Assets/Scenes/Biomes/Hollow_Crypt.unity
+current_scene: Assets/Scenes/Biomes/Shattered_Throne.unity
 
 # System file basenames under brain/systems/ (without .md) to load on BOOT
 # Example: [Input, Movement]
@@ -25,9 +25,10 @@ systems_in_scope: [Art, Movement, Enemies, Dungeon, UI]
 
 # Sole in-progress list (do not duplicate into Backlog)
 working_on:
-  - "M10.5 Sequence 5 Region 02 (Hollow Crypt) awaiting human approval (Region 01 approved 2026-11-29)"
-  - "Native .aseprite sources pending for Kingdom and Crypt sheets (Aseprite not attached; per-layer/per-frame PNGs in docs/art/sequence5/region0N/build)"
-  - "Region 03 Weeping Forest not started (wait for approval); then regions 04-05, then character/enemy/boss/weapon/UI libraries"
+  - "Regions 01-05 approved 2026-11-29 (M10.4-M10.8)"
+  - "Native .aseprite sources for all five regions saved 2026-11-29 (ArtSource/<Region>/, 19 files, pixel-parity verified with source_parity.py)"
+  - "Sequence 5 character/enemy library in progress (docs/art/sequence5/characters/Characters_Library.md): applied 2026-11-29 - Hero effects violet->cyan; new 3-beat Attack + Hurt/Damage (frames 13-14) for all 5 enemies/bosses. Next: 3 new enemy types (corrupted knight, cursed archer, ancient guardian), boss presence redraw, NPCs, player FX; then weapons, UI, asset management, final report. Hurt/Damage not played in game until EnemyAnimator hookup."
+  - "Region gaps vs Sequence 5 prompt to report: no dedicated boss arenas for Crypt/Forest/Cathedral/Throne (origin encounter space stands in), no Forest abandoned camps, no Crypt magical-seal props"
   - "M10.2/M10.3/M9.6 on-device sign-off with the Sequence 4 APK (Builds/Android/EternalEchoes.apk, 2026-11-29 10:44)"
 
 # Known bugs or risks
@@ -37,9 +38,11 @@ known_issues:
   - "pixel-plugin Windows fix lives in its plugin cache .mcp.json; a plugin update reverts it"
   - "Edit-mode batch renders skip Light2D point lights; DungeonArtSetup.CapturePlayMode captures from play mode in batch (works). HUD bars are empty in offscreen renders (fills set at runtime)."
   - "The M10.2 APK (built before Sequence 4) has non-blocking arena walls; superseded by the Sequence 4 APK built 2026-11-29 10:44."
-  - "Kingdom tree crowns fully hide the player (no crown fade yet); Kingdom houses: 3 designs, PaintLayout cannot mirror props."
+  - "Tree crowns fully hide the player in Kingdom and (worse, denser) Weeping Forest: no crown fade yet; Kingdom houses: 3 designs, PaintLayout cannot mirror props."
   - "Crypt is the darkest region (ambient 0.50 after 0.42 read too dark); confirm on device. Dust/fog particles span the map rectangle, so a few motes float over the void."
   - "Kingdom_Ruins.unity predates the biome DecorGlow pulse (ghost bells); rebuild Region 01 to pick it up."
+  - "Throne: 6 shadow-casting soul braziers (most of any region) - check device frame time; throne reads small for a final boss."
+  - "Sanctum water ripples are static (style guide asks to animate ripples; pipeline has no AnimatedTile support yet); crossing is the darkest Sanctum view (2 lights)."
   - "Hub lanterns (RoomArtSetup) have Unity-default Light2D shadows on; harmless without casters, switch off in a hub pass."
   - "Batch editor logs a Unity Search indexer ArgumentOutOfRangeException at startup; unrelated to the game (DungeonPlayTest ignores it by stack)."
   - "Unity engine MCP deferred until engine tooling setup; Graphify can now be configured if desired"
@@ -49,4 +52,4 @@ blocked: []
 
 # Self-contained SHUTDOWN summary: what completed, what remains, what next agent should do
 # null = unset (Empty Brain / no session yet) — do not invent
-session_summary: "Region 01 approved; Sequence 5 Region 02 (M10.5) Hollow Crypt built 2026-11-29, awaiting approval. crypt.py generates Crypt_Ground (101 tiles: grave slabs, catacomb earth, slab-to-earth 9-slice + inner corners, decals, hewn-rock faces, loculi/ossuary/sealed-gate pieces), Crypt_Props (8), Anim_SoulBrazier/Anim_SkullCandles, particles; crypt_layout.py uses the dungeon Map autotiler (faces swapped to crypt rock) for 5 rooms, 71 props, 17 lights. Shared tooling: layout_common.py (kingdom_layout refactored onto it, byte-identical output), region_split.py (replaces kingdom_split), WorldBiomeSetup region table (BuildCrypt/CaptureCrypt), DungeonAtmosphere crypt rules (soul braziers shadow + soul motes, DecorGlow pulse in biomes), DungeonPlayTest CryptSteps, BiomeSceneTests parameterised over both biomes (replaces KingdomBiomeTests). Play-test 12/12, EditMode 83/83. Native .aseprite sources still pending for both regions. Nothing committed. Next: on approval, Region 03 Weeping Forest."
+session_summary: "Sequence 5 character library: all 5 enemies/bosses got real 3-beat attacks (wind-up, enemy-faction smear strike, recover) and 2-frame Hurt (regular) / Damage (bosses) tags appended as frames 13-14 (Death tag reset to 10-12), built by ArtSource/Characters/tools/*_frames.py and drawn via the Aseprite MCP; approved and applied to Assets/Art/Sprites/Enemies/*.aseprite (previews in ArtSource/Characters/). Earlier: Hero effects violet->cyan applied; 19 region sources saved. EditMode 95/95. Nothing committed. Next: 3 new enemy types, boss presence redraw, NPCs."

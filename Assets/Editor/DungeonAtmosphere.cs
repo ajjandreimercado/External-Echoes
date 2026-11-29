@@ -17,6 +17,9 @@ public static class DungeonAtmosphere
     private const string ArtDir = "Assets/Art/Sprites/Dungeon";
     private const string KingdomDir = "Assets/Art/Sprites/Kingdom";
     private const string CryptDir = "Assets/Art/Sprites/Crypt";
+    private const string ForestDir = "Assets/Art/Sprites/Forest";
+    private const string SanctumDir = "Assets/Art/Sprites/Sanctum";
+    private const string ThroneDir = "Assets/Art/Sprites/Throne";
     private const string AnimDir = "Assets/Art/Animations/Dungeon";
     private const string PortalController = AnimDir + "/Portal_Ancient.controller";
     private const int PPU = 16;
@@ -25,6 +28,7 @@ public static class DungeonAtmosphere
     public const int DustMax = 36, FogMax = 4, EmberMax = 8, SparkMax = 6, RuneMax = 8, PortalMax = 16;
     public const int FireflyMax = 40, LeafMax = 14, MiasmaMax = 8;   // exterior biomes (docs/art/sequence5)
     public const int SoulMax = 5;                                        // per soul brazier (Hollow Crypt)
+    public const int IncenseMax = 5;                                     // violet smoke over the sunken altar
 
     private static Material _unlit;
     private static Material Unlit => _unlit != null ? _unlit : (_unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat"));
@@ -34,7 +38,7 @@ public static class DungeonAtmosphere
     {
         if (_sprites != null) return _sprites;
         _sprites = new Dictionary<string, Sprite>();
-        foreach (var path in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtDir, KingdomDir, CryptDir }).Select(AssetDatabase.GUIDToAssetPath))
+        foreach (var path in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtDir, KingdomDir, CryptDir, ForestDir, SanctumDir, ThroneDir }).Select(AssetDatabase.GUIDToAssetPath))
             foreach (var kv in DungeonArtSetup.SpritesAt(path)) _sprites[kv.Key] = kv.Value;
         return _sprites;
     }
@@ -65,7 +69,8 @@ public static class DungeonAtmosphere
         var props = root.transform.Find("Props");
         var sprites = Sprites();
         bool biome = scene.path.Contains("/Biomes/");
-        bool exterior = biome && scene.name.StartsWith("Kingdom");
+        bool forest = biome && scene.name.StartsWith("Weeping");
+        bool exterior = biome && (scene.name.StartsWith("Kingdom") || forest);
 
         foreach (Transform p in props.Cast<Transform>().ToArray())
         {
@@ -92,7 +97,19 @@ public static class DungeonAtmosphere
                 Particles("Runes", p, new Vector2(0f, 0.5f), RuneSprites(sprites), Runes(0.6f, 3));
             }
             else if (n == "Banner_Crimson" || n == "Banner_Torn") Animate(p.gameObject, n == "Banner_Crimson" ? "Anim_BannerCrimson" : "Anim_BannerTorn", sprites, lit: true);
-            else if (n.StartsWith("Pillar_") || n.StartsWith("Statue_") || n == "Bone_Pillar" || n == "Angel_Statue") FootprintShadowCaster(p.gameObject);
+            else if (n.StartsWith("Pillar_") || n.StartsWith("Statue_") || n == "Bone_Pillar" || n == "Angel_Statue" || n.StartsWith("Cathedral_Pillar") || n == "Saint_Statue" || n.StartsWith("Marble_Column")) FootprintShadowCaster(p.gameObject);
+            else if (n == "Shattered_Throne")
+            {
+                Pulse(light, 4.4f, 0.65f, 1.25f);
+                Particles("VoidSparks", p, new Vector2(0f, 2.6f), new[] { sprites["Void_Spark"] }, Sparks(new Color(0.77f, 0.56f, 0.94f)));
+            }
+            else if (n == "Anim_FloatingShard") Pulse(light, 3.0f, 0.6f, 1.2f);
+            else if (n == "Sunken_Altar")
+            {
+                Pulse(light, 3.8f, 0.7f, 1.2f);
+                Particles("Incense", p, new Vector2(0f, 1.2f), new[] { sprites["Fog_Puff0"] }, Incense());
+            }
+            else if (n == "Font") Pulse(light, 3.0f, 0.75f, 1.15f);
             else if (n == "Anim_SoulBrazier")
             {
                 Flicker(light, 0.12f, 5f);
@@ -101,9 +118,10 @@ public static class DungeonAtmosphere
             }
             else if (n == "Anim_SkullCandles") Flicker(light, 0.08f, 8f);
             else if (n == "Reliquary") Pulse(light, 3.2f, 0.7f, 1.2f);
-            else if (n == "Lamp_Post") Flicker(light, 0.10f, 5f);
+            else if (n == "Lamp_Post" || n == "Lantern_Post") Flicker(light, 0.10f, 5f);
             else if (n == "Shrine_Wayside") Flicker(light, 0.08f, 8f);
-            else if (n == "Tree_Twisted" || n == "Mushrooms_Glow" || n == "Anim_Wisp") Pulse(light, 3.6f, 0.65f, 1.15f);
+            else if (n == "Tree_Twisted" || n == "Mushrooms_Glow" || n == "Anim_Wisp" || n == "Anim_VioletWisp" || n == "Glowcaps") Pulse(light, 3.6f, 0.65f, 1.15f);
+            else if (n == "Standing_Stone" || n == "Weeping_Shrine" || n == "Tree_Hollow") Pulse(light, 4.2f, 0.6f, 1.2f);
             else if (n == "Portal_Arch")
             {
                 var pos = p.position;
@@ -130,8 +148,10 @@ public static class DungeonAtmosphere
         if (exterior)
         {
             Particles("Fireflies", atmo, bounds.center, new[] { sprites["Firefly"], sprites["Firefly_Cyan"] }, Fireflies(bounds.size));
-            Particles("Leaves", atmo, bounds.center, new[] { sprites["Leaf"] }, Leaves(bounds.size));
-            Particles("Miasma", atmo, bounds.center, new[] { sprites["Fog_Puff0"] }, Miasma(bounds.size));
+            Particles(forest ? "Petals" : "Leaves", atmo, bounds.center, new[] { sprites[forest ? "Petal" : "Leaf"] }, Leaves(bounds.size));
+            var miasma = Miasma(bounds.size);
+            if (forest) miasma.color = new Color(0.62f, 0.56f, 0.82f);   // lavender mist instead of green miasma
+            Particles("Miasma", atmo, bounds.center, new[] { sprites["Fog_Puff0"] }, miasma);
         }
         else
         {
@@ -266,6 +286,8 @@ public static class DungeonAtmosphere
         velocity = new Vector2(0.07f, 0.01f), box = new Vector3(size.x, size.y, 0.1f), layer = "Atmosphere", order = 0, color = new Color(0.52f, 0.66f, 0.58f), noise = 0.02f };
     private static Fx Souls() => new Fx { max = SoulMax, rate = 1.6f, lifeMin = 1.6f, lifeMax = 2.8f, speedMin = 0.15f, speedMax = 0.35f, size = 1f / PPU, alpha = 1f,
         velocity = new Vector2(0f, 0.3f), box = new Vector3(0.4f, 0.1f, 0.1f), layer = "FX", order = 0, color = Color.white, noise = 0.3f };
+    private static Fx Incense() => new Fx { max = IncenseMax, rate = 0.6f, lifeMin = 6f, lifeMax = 9f, speedMin = 0.03f, speedMax = 0.08f, size = 24f / PPU, alpha = 0.14f,
+        velocity = new Vector2(0.02f, 0.14f), box = new Vector3(2.0f, 0.4f, 0.1f), layer = "Atmosphere", order = 1, color = new Color(0.6f, 0.37f, 0.84f), noise = 0.05f };
     private static Fx Embers() => new Fx { max = EmberMax, rate = 3f, lifeMin = 0.9f, lifeMax = 1.8f, speedMin = 0.35f, speedMax = 0.8f, size = 3f / PPU, alpha = 1f,
         velocity = new Vector2(0f, 0.25f), box = new Vector3(0.35f, 0.1f, 0.1f), layer = "FX", order = 0, color = Color.white, noise = 0.25f };
     private static Fx Sparks(Color c) => new Fx { max = SparkMax, rate = 1.5f, lifeMin = 1.6f, lifeMax = 2.6f, speedMin = 0.1f, speedMax = 0.3f, size = 3f / PPU, alpha = 0.9f,

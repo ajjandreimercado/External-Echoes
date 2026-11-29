@@ -9,7 +9,7 @@ using UnityEngine.Rendering.Universal;
 // Sequence 5: region biome scenes built from the modular environment library (tilemaps + prefab-style props).
 // Each biome is a copy of GameScene (same player, camera, HUD, encounter system) with its own environment painted
 // under the "DungeonArt" root, so gameplay code is untouched. Biome scenes are not in Build Settings until approved.
-// Batch: Unity -batchmode -executeMethod WorldBiomeSetup.BuildKingdom | CaptureKingdom | BuildCrypt | CaptureCrypt
+// Batch: Unity -batchmode -executeMethod WorldBiomeSetup.BuildKingdom | CaptureKingdom | BuildCrypt | CaptureCrypt | BuildForest | CaptureForest | BuildSanctum | CaptureSanctum | BuildThrone | CaptureThrone
 public static class WorldBiomeSetup
 {
     private class Region
@@ -19,6 +19,9 @@ public static class WorldBiomeSetup
 
     public const string KingdomScene = "Assets/Scenes/Biomes/Kingdom_Ruins.unity";
     public const string CryptScene = "Assets/Scenes/Biomes/Hollow_Crypt.unity";
+    public const string ForestScene = "Assets/Scenes/Biomes/Weeping_Forest.unity";
+    public const string SanctumScene = "Assets/Scenes/Biomes/Sunken_Cathedral.unity";
+    public const string ThroneScene = "Assets/Scenes/Biomes/Shattered_Throne.unity";
     private const string SourceScene = "Assets/Scenes/GameScene.unity";
     private const int PPU = DungeonArtSetup.PPU;
 
@@ -38,13 +41,46 @@ public static class WorldBiomeSetup
                         ("Crypt_GallerySouth", new Vector2(-22.5f, -2.5f)), ("Crypt_Catacomb", new Vector2(21.5f, 2f)), ("Crypt_Entrance", new Vector2(0.5f, -11.5f)) },
     };
 
-    private static Region ByName(string n) => n == "Crypt" ? Crypt : Kingdom;
+    private static readonly Region Forest = new Region
+    {
+        tag = "Forest", scene = ForestScene, layout = "Assets/Art/Sprites/Forest/forest_layout.json", shotDir = "docs/art/sequence5/region03/screenshots",
+        ambient = 0.6f, ambientColor = new Color(0.66f, 0.6f, 0.86f),   // violet dusk under the canopy
+        views = new[] { ("Forest_StoneCircle", new Vector2(0.5f, 0.5f)), ("Forest_ShrineGlade", new Vector2(0f, 16.5f)), ("Forest_Bridge", new Vector2(16.5f, 0.5f)),
+                        ("Forest_HollowGrove", new Vector2(-19f, 3f)), ("Forest_FallenGiant", new Vector2(-16f, -5.5f)), ("Forest_SouthRoad", new Vector2(1f, -10.5f)) },
+    };
+
+    private static readonly Region Sanctum = new Region
+    {
+        tag = "Sanctum", scene = SanctumScene, layout = "Assets/Art/Sprites/Sanctum/sanctum_layout.json", shotDir = "docs/art/sequence5/region04/screenshots",
+        ambient = 0.6f, ambientColor = new Color(0.30f, 0.44f, 0.42f),   // style guide Sunken Sanctum proposal: #4d716b, 0.5-0.6
+        views = new[] { ("Sanctum_Crossing", new Vector2(0.5f, 0.5f)), ("Sanctum_Apse", new Vector2(0.5f, 18.5f)), ("Sanctum_NaveNorth", new Vector2(0.5f, 9.5f)),
+                        ("Sanctum_FontChapel", new Vector2(-17.5f, 3.5f)), ("Sanctum_OrganChapel", new Vector2(18.5f, 3.5f)), ("Sanctum_Narthex", new Vector2(0.5f, -8.5f)) },
+    };
+
+    private static readonly Region Throne = new Region
+    {
+        tag = "Throne", scene = ThroneScene, layout = "Assets/Art/Sprites/Throne/throne_layout.json", shotDir = "docs/art/sequence5/region05/screenshots",
+        ambient = 0.55f, ambientColor = new Color(0.26f, 0.2f, 0.37f),   // style guide Abyssal Throne proposal: #43325e, 0.45-0.55
+        views = new[] { ("Throne_Hall", new Vector2(0.5f, 0.5f)), ("Throne_Dais", new Vector2(0.5f, 14.0f)), ("Throne_FallenKnights", new Vector2(-20.5f, 5.5f)),
+                        ("Throne_RiftHall", new Vector2(22.0f, 5.5f)), ("Throne_Antechamber", new Vector2(0.5f, -12.0f)), ("Throne_Arcade", new Vector2(-8.0f, 7.0f)) },
+    };
+
+    private static Region ByName(string n) => n == "Crypt" ? Crypt : n == "Forest" ? Forest : n == "Sanctum" ? Sanctum : n == "Throne" ? Throne : Kingdom;
 
     [MenuItem("Eternal Echoes/World/Region 01 - Build Forgotten Kingdom Scene")]
     public static void BuildKingdom() => Build(Kingdom);
 
     [MenuItem("Eternal Echoes/World/Region 02 - Build Hollow Crypt Scene")]
     public static void BuildCrypt() => Build(Crypt);
+
+    [MenuItem("Eternal Echoes/World/Region 03 - Build Weeping Forest Scene")]
+    public static void BuildForest() => Build(Forest);
+
+    [MenuItem("Eternal Echoes/World/Region 04 - Build Sunken Cathedral Scene")]
+    public static void BuildSanctum() => Build(Sanctum);
+
+    [MenuItem("Eternal Echoes/World/Region 05 - Build Shattered Throne Scene")]
+    public static void BuildThrone() => Build(Throne);
 
     private static void Build(Region region)
     {
@@ -86,6 +122,15 @@ public static class WorldBiomeSetup
 
     [MenuItem("Eternal Echoes/World/Region 02 - Capture Screenshots (Play Mode)")]
     public static void CaptureCrypt() => StartCapture("Crypt");
+
+    [MenuItem("Eternal Echoes/World/Region 03 - Capture Screenshots (Play Mode)")]
+    public static void CaptureForest() => StartCapture("Forest");
+
+    [MenuItem("Eternal Echoes/World/Region 04 - Capture Screenshots (Play Mode)")]
+    public static void CaptureSanctum() => StartCapture("Sanctum");
+
+    [MenuItem("Eternal Echoes/World/Region 05 - Capture Screenshots (Play Mode)")]
+    public static void CaptureThrone() => StartCapture("Throne");
 
     private static void StartCapture(string region)
     {

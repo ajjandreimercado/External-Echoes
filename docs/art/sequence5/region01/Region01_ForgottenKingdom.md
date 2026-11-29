@@ -72,7 +72,7 @@ All views use 2 materials and 5 textures. Environment textures total 4.0 MB in R
 
 ## Not done yet
 
-- **Native `.aseprite` sources** for the four Kingdom sheets. The Aseprite window was not connected this session. The per-layer PNGs are ready in `build/`, so building and saving the files is a short step once Aseprite is open.
+- ~~Native `.aseprite` sources~~ **Done 2026-11-29:** `ArtSource/Kingdom/*.aseprite`, built through the Aseprite AI Artist MCP from the layer images in `build/`. Each one reproduces its Unity sheet pixel for pixel (art + glow, every frame), checked with `ArtSource/Dungeon/tools/source_parity.py`.
 - On-device check of this scene.
 
 ## Regenerate

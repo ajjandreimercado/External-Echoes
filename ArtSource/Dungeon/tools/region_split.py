@@ -20,6 +20,12 @@ def layer(sheet, e):
         return 'royal_village' if n.startswith(VILLAGE) else 'nature'
     if sheet == 'Crypt_Ground': return CRYPT_GROUND.get(g, 'transitions')
     if sheet == 'Crypt_Props': return 'bones_relics' if n.startswith(('Bone_', 'Reliquary', 'Angel_')) else 'burial'
+    if sheet == 'Forest_Ground': return {'floor': 'floor', 'path': 'path', 'bog': 'bog', 'decal': 'decals', 'bridge': 'bridge', 'canopy': 'forest_edge'}.get(g, 'transitions')
+    if sheet == 'Forest_Flora': return 'trees' if n.startswith(('Willow_', 'Tree_', 'Fallen_', 'Stump')) else ('stones_shrine' if n.startswith(('Standing_', 'Weeping_')) else 'undergrowth')
+    if sheet == 'Sanctum_Ground': return {'flag': 'flagstones', 'flag_var': 'flagstones', 'water': 'water', 'mosaic': 'mosaic', 'decal': 'decals', 'face': 'walls', 'face_piece': 'windows_organ'}.get(g, 'transitions')
+    if sheet == 'Sanctum_Props': return 'architecture' if n.startswith(('Cathedral_', 'Saint_', 'Sunken_', 'Font')) else 'furnishings_flood'
+    if sheet == 'Throne_Ground': return {'obsidian': 'obsidian', 'obsidian_var': 'obsidian', 'marble': 'marble', 'abyss': 'abyss', 'carpet': 'carpet', 'decal': 'decals', 'face': 'walls', 'face_piece': 'window_rift'}.get(g, 'transitions')
+    if sheet == 'Throne_Props': return 'throne' if n.startswith(('Shattered_', 'Crown_')) else 'marble'
     return 'art'
 
 def main(src, manifest, dst):

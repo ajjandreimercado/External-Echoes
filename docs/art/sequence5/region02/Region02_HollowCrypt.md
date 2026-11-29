@@ -102,7 +102,7 @@ All views use 2 materials and at most 6 textures. Shadow-casting lights: 5 (the 
 
 ## Not done yet
 
-- **Native `.aseprite` sources** for the four Crypt sheets, and the four Kingdom sheets left over from Region 01. Aseprite is still not attached. Per-layer and per-frame PNGs are ready in `build/`.
+- ~~Native `.aseprite` sources~~ **Done 2026-11-29:** `ArtSource/Crypt/*.aseprite`, built through the Aseprite AI Artist MCP from the layer images in `build/`. Each one reproduces its Unity sheet pixel for pixel (art + glow, every frame), checked with `ArtSource/Dungeon/tools/source_parity.py`.
 - On-device check of both biome scenes.
 
 ## Regenerate

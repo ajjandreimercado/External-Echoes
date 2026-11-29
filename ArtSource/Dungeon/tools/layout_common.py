@@ -63,8 +63,9 @@ def load_entries(build_dir, manifest, ddir):
         for e in sh['entries']:
             piv = e.get('pivot') or [e['w'] / 2, e['h'] / 2]; col = e.get('collider') or [0, 0]
             entries[e['name']] = dict(sheet=sh['name'], x=e['x'], y=e['y'], w=e['w'], h=e['h'], px=piv[0], py=piv[1], layer=e.get('layer', 'Default'), colW=col[0], colH=col[1])
+    root = os.path.normpath(os.path.join(ddir, '..', '..', '..', '..'))   # project root (ddir = <root>/Assets/Art/Sprites/Dungeon)
     for sh in json.load(open(os.path.join(ddir, 'dungeon_unity.json')))['sheets']:
-        p = os.path.join(ddir, f"{sh['name']}.png")
+        p = os.path.join(root, sh['dir'], f"{sh['name']}.png") if sh.get('dir') else os.path.join(ddir, f"{sh['name']}.png")
         if not os.path.exists(p): continue
         images.setdefault(sh['name'], Image.open(p).convert('RGBA'))
         for e in sh['entries']:

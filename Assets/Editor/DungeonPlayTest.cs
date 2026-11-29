@@ -36,6 +36,15 @@ public static class DungeonPlayTest
     [MenuItem("Eternal Echoes/World/Region 02 - Play-Test Hollow Crypt")]
     public static void RunCrypt() => Start("Biomes/Hollow_Crypt");
 
+    [MenuItem("Eternal Echoes/World/Region 03 - Play-Test Weeping Forest")]
+    public static void RunForest() => Start("Biomes/Weeping_Forest");
+
+    [MenuItem("Eternal Echoes/World/Region 04 - Play-Test Sunken Cathedral")]
+    public static void RunSanctum() => Start("Biomes/Sunken_Cathedral");
+
+    [MenuItem("Eternal Echoes/World/Region 05 - Play-Test Shattered Throne")]
+    public static void RunThrone() => Start("Biomes/Shattered_Throne");
+
     public static void Run()
     {
         var args = Environment.GetCommandLineArgs();
@@ -59,8 +68,8 @@ public static class DungeonPlayTest
             string scene = SessionState.GetString(Key, "");
             if (string.IsNullOrEmpty(scene)) return;
             SessionState.EraseString(Key);
-            bool kingdom = scene.EndsWith("Kingdom_Ruins"), crypt = scene.EndsWith("Hollow_Crypt");
-            OutDir = kingdom ? "docs/art/sequence5/region01" : crypt ? "docs/art/sequence5/region02" : "docs/art/sequence4";
+            bool kingdom = scene.EndsWith("Kingdom_Ruins"), crypt = scene.EndsWith("Hollow_Crypt"), forest = scene.EndsWith("Weeping_Forest"), sanctum = scene.EndsWith("Sunken_Cathedral"), throne = scene.EndsWith("Shattered_Throne");
+            OutDir = kingdom ? "docs/art/sequence5/region01" : crypt ? "docs/art/sequence5/region02" : forest ? "docs/art/sequence5/region03" : sanctum ? "docs/art/sequence5/region04" : throne ? "docs/art/sequence5/region05" : "docs/art/sequence4";
             Directory.CreateDirectory($"{OutDir}/playtest");
             Report.Clear(); _errors = 0;
             Application.logMessageReceived += (msg, stack, type) =>
@@ -72,7 +81,7 @@ public static class DungeonPlayTest
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;   // batch editor has no focused window
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             _pad = InputSystem.AddDevice<Gamepad>();
-            var steps = kingdom ? KingdomSteps() : crypt ? CryptSteps() : scene == "GameScene" ? GameSceneSteps() : HubSteps();
+            var steps = kingdom ? KingdomSteps() : crypt ? CryptSteps() : forest ? ForestSteps() : sanctum ? SanctumSteps() : throne ? ThroneSteps() : scene == "GameScene" ? GameSceneSteps() : HubSteps();
             int index = 0, settle = 0;
             EditorApplication.CallbackFunction tick = null;
             tick = () =>
@@ -154,7 +163,7 @@ public static class DungeonPlayTest
         var systems = UnityEngine.Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None);
         int alive = systems.Sum(s => s.particleCount), cap = systems.Sum(s => s.main.maxParticles);
         // runtime GPU size of the dungeon sheets: RGBA32, uncompressed, no mips (the import settings)
-        long texBytes = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/Sprites/Dungeon", "Assets/Art/Sprites/Kingdom", "Assets/Art/Sprites/Crypt" })
+        long texBytes = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/Sprites/Dungeon", "Assets/Art/Sprites/Kingdom", "Assets/Art/Sprites/Crypt", "Assets/Art/Sprites/Forest", "Assets/Art/Sprites/Sanctum", "Assets/Art/Sprites/Throne" })
             .Select(g => AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(g))).Where(t => t != null).Sum(t => (long)t.width * t.height * 4);
         Report.Add($"- PERF {label}: {ViewCost(view)} " +
                    $"pointLights={lights.Length} (on screen {onScreen}, shadow-casting {shadowLights}) particleSystems={systems.Length} alive={alive}/cap {cap} " +
@@ -330,6 +339,126 @@ public static class DungeonPlayTest
             S(0.2f, null, () => Perf("Crypt, view on the ossuary hall (spawn)")),
             S(0.3f, () => Teleport(new Vector2(0.5f, 17.0f)), () => Perf("Crypt, view on the effigy chapel")),
             S(0.3f, () => Teleport(new Vector2(-22.5f, 4.5f)), () => Perf("Crypt, view on the burial gallery")),
+        };
+    }
+
+    // ---------------------------------------------------------------- Region 03: Weeping Forest exterior (world y = -data y)
+    private static List<Step> ForestSteps()
+    {
+        Vector2 a = default;
+        GameObject willow = null;
+        Step Push(string name, Vector2 from, Vector2 dir, float secs, Func<Vector2, bool> pass, string expect) => S(secs, () => { Teleport(from); Stick(dir); },
+            () => { var d = P; Stick(Vector2.zero); Check(name, pass(d), $"({from.x:F1},{from.y:F1}) -> ({d.x:F2},{d.y:F2}); {expect}"); });
+        return new List<Step>
+        {
+            S(0.3f, () => { a = P; Shot("playtest/Forest_Start.png", P); }),
+            S(1.0f, () => Stick(Vector2.right), () => { var b = P; Stick(Vector2.zero); Check("Move right with the stick", b.x - a.x > 1f, $"x {a.x:F2} -> {b.x:F2}"); }),
+            Push("The plank bridge carries the player across the bog", new Vector2(9.0f, 0.0f), Vector2.right, 4.0f, d => d.x > 22.0f, "bog spans x 11-22"),
+            Push("Bridge north rail blocks (no stepping into the bog)", new Vector2(16.5f, 0.0f), Vector2.up, 1.0f, d => d.y < 1.01f, "rail starts at y 1.0"),
+            Push("Bridge south rail blocks", new Vector2(16.5f, 0.0f), Vector2.down, 1.0f, d => d.y > -1.01f, "rail starts at y -1.0"),
+            Push("Bog water is solid from the shore", new Vector2(9.0f, -4.0f), Vector2.right, 1.6f, d => d.x < 11.01f, "water starts at x 11.0"),
+            Push("West forest canopy bounds the map", new Vector2(-25.0f, -1.0f), Vector2.left, 1.6f, d => d.x > -27.01f, "canopy starts at -27.0"),
+            Push("South forest canopy bounds the map", new Vector2(1.0f, -12.5f), Vector2.down, 1.8f, d => d.y > -15.01f, "canopy starts at -15.0"),
+            Push("North path reaches the weeping shrine", new Vector2(-0.0f, 9.5f), Vector2.up, 3.0f, d => d.y > 17.5f, "shrine glade at y 18+"),
+            S(0.4f, () => Teleport(new Vector2(3.6f, 7.7f)), () => Shot("playtest/Forest_Sort_BehindStandingStone.png", new Vector2(3.6f, 7.0f))),
+            S(0.4f, () => Teleport(new Vector2(3.6f, 6.1f)), () => Shot("playtest/Forest_Sort_InFrontOfStandingStone.png", new Vector2(3.6f, 7.0f))),
+            S(0.3f, () =>
+            {
+                willow = UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Select(r => r.gameObject)
+                    .Where(g => g.name == "Willow_Weeping").OrderBy(g => Vector2.Distance(g.transform.position, new Vector2(6.0f, 16.6f)))   // the open glade willow, no crowns in front
+                    .First(g => !Blocked((Vector2)g.transform.position + new Vector2(0f, 1.0f)) && !Blocked((Vector2)g.transform.position + new Vector2(0f, -0.9f)));
+                Teleport((Vector2)willow.transform.position + new Vector2(0f, 1.0f));
+            }, () => Shot("playtest/Forest_Sort_BehindWillow.png", (Vector2)willow.transform.position + new Vector2(0f, 1.5f))),
+            S(0.3f, () => Teleport((Vector2)willow.transform.position + new Vector2(0f, -0.9f)), () => Shot("playtest/Forest_Sort_InFrontOfWillow.png", (Vector2)willow.transform.position + new Vector2(0f, 1.5f))),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () =>
+            {
+                var sentinels = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t => t.parent == null && t.name.StartsWith("SkeletonSentinel")).ToArray();
+                Check("Encounter enemies stand on open clearing floor", sentinels.All(t => !Blocked(t.position)), string.Join(", ", sentinels.Select(t => $"{t.name} ({t.position.x:F1},{t.position.y:F1})")));
+                bool clear = true;
+                for (float x = -5.5f; x <= 5.5f; x += 0.5f) for (float y = -3f; y <= 3f; y += 0.5f) clear &= !Blocked(new Vector2(x, y));
+                Check("Encounter spawn box (|x|<=5.5, |y|<=3) has no static colliders", clear, "sampled every 0.5 units");
+            }),
+            S(0.15f, () => Press(GamepadButton.South), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.6f, null, () => Check("Attack button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.1f, () => Press(GamepadButton.West), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.8f, null, () => Check("Dodge button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () => HudShot("playtest/Forest_HUD_16x9.png", 1280, 720)),
+            S(0.2f, null, () => Perf("Forest, view on the stone circle (spawn)")),
+            S(0.3f, () => Teleport(new Vector2(16.5f, 0f)), () => Perf("Forest, view on the bridge")),
+            S(0.3f, () => Teleport(new Vector2(-19f, 3f)), () => Perf("Forest, view on the hollow-tree grove")),
+        };
+    }
+
+    // ---------------------------------------------------------------- Region 04: Sunken Cathedral interior (world y = -data y)
+    private static List<Step> SanctumSteps()
+    {
+        Vector2 a = default;
+        Step Push(string name, Vector2 from, Vector2 dir, float secs, Func<Vector2, bool> pass, string expect) => S(secs, () => { Teleport(from); Stick(dir); },
+            () => { var d = P; Stick(Vector2.zero); Check(name, pass(d), $"({from.x:F1},{from.y:F1}) -> ({d.x:F2},{d.y:F2}); {expect}"); });
+        return new List<Step>
+        {
+            S(0.3f, () => { a = P; Shot("playtest/Sanctum_Start.png", P); }),
+            S(1.0f, () => Stick(Vector2.right), () => { var b = P; Stick(Vector2.zero); Check("Move right with the stick", b.x - a.x > 1f, $"x {a.x:F2} -> {b.x:F2}"); }),
+            Push("West causeway crosses the water to the font chapel", new Vector2(-9.5f, 3.0f), Vector2.left, 2.2f, d => d.x < -15.5f, "chapel begins at x -15"),
+            Push("East causeway crosses the water to the organ chapel", new Vector2(9.5f, 3.0f), Vector2.right, 2.2f, d => d.x > 15.5f, "chapel begins at x 15"),
+            Push("Aisle water channel is solid", new Vector2(-9.6f, -6.0f), Vector2.left, 1.4f, d => d.x > -10.05f, "water starts at x -10.0"),
+            Push("Nave leads up into the apse", new Vector2(-1.5f, 2.5f), Vector2.up, 4.0f, d => d.y > 14.5f, "apse begins at y 14"),
+            Push("Rose-window wall blocks the player", new Vector2(-1.8f, 18.2f), Vector2.up, 1.2f, d => d.y < 20.01f, "wall face starts at 20.0"),
+            Push("Nave leads down into the narthex", new Vector2(0.5f, -5.0f), Vector2.down, 1.8f, d => d.y < -8.5f, "narthex begins at y -8"),
+            S(0.4f, () => Teleport(new Vector2(8.5f, -4.6f)), () => Shot("playtest/Sanctum_Sort_BehindPillar.png", new Vector2(8.0f, -4.5f))),
+            S(0.4f, () => Teleport(new Vector2(8.5f, -6.4f)), () => Shot("playtest/Sanctum_Sort_InFrontOfPillar.png", new Vector2(8.0f, -4.5f))),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () =>
+            {
+                var sentinels = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t => t.parent == null && t.name.StartsWith("SkeletonSentinel")).ToArray();
+                Check("Encounter enemies stand on open nave floor", sentinels.All(t => !Blocked(t.position)), string.Join(", ", sentinels.Select(t => $"{t.name} ({t.position.x:F1},{t.position.y:F1})")));
+                bool clear = true;
+                for (float x = -5.5f; x <= 5.5f; x += 0.5f) for (float y = -3f; y <= 3f; y += 0.5f) clear &= !Blocked(new Vector2(x, y));
+                Check("Encounter spawn box (|x|<=5.5, |y|<=3) has no static colliders", clear, "sampled every 0.5 units");
+            }),
+            S(0.15f, () => Press(GamepadButton.South), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.6f, null, () => Check("Attack button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.1f, () => Press(GamepadButton.West), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.8f, null, () => Check("Dodge button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () => HudShot("playtest/Sanctum_HUD_16x9.png", 1280, 720)),
+            S(0.2f, null, () => Perf("Cathedral, view on the crossing (spawn)")),
+            S(0.3f, () => Teleport(new Vector2(0.5f, 16.0f)), () => Perf("Cathedral, view on the apse")),
+            S(0.3f, () => Teleport(new Vector2(-17.5f, 1.5f)), () => Perf("Cathedral, view on the font chapel")),
+        };
+    }
+
+    // ---------------------------------------------------------------- Region 05: Shattered Throne boss arena (world y = -data y)
+    private static List<Step> ThroneSteps()
+    {
+        Vector2 a = default;
+        Step Push(string name, Vector2 from, Vector2 dir, float secs, Func<Vector2, bool> pass, string expect) => S(secs, () => { Teleport(from); Stick(dir); },
+            () => { var d = P; Stick(Vector2.zero); Check(name, pass(d), $"({from.x:F1},{from.y:F1}) -> ({d.x:F2},{d.y:F2}); {expect}"); });
+        return new List<Step>
+        {
+            S(0.3f, () => { a = P; Shot("playtest/Throne_Start.png", P); }),
+            S(1.0f, () => Stick(Vector2.right), () => { var b = P; Stick(Vector2.zero); Check("Move right with the stick", b.x - a.x > 1f, $"x {a.x:F2} -> {b.x:F2}"); }),
+            Push("The carpet leads to the dais, which blocks the player", new Vector2(0.5f, 6.0f), Vector2.up, 2.6f, d => d.y > 10f && d.y < 12.6f, "dais front at y 12.5"),
+            Push("The torn wall behind the throne is solid", new Vector2(3.6f, 14.2f), Vector2.up, 1.2f, d => d.y < 16.01f, "wall face starts at 16.0"),
+            Push("West corridor leads into the hall of fallen knights", new Vector2(-8.0f, 5.5f), Vector2.left, 2.6f, d => d.x < -16f, "hall begins at x -15"),
+            Push("East corridor leads into the rift hall and the abyss stops the player", new Vector2(9.0f, 5.5f), Vector2.right, 3.0f, d => d.x > 16f && d.x < 21.01f, "abyss starts at x 21"),
+            Push("Carpet leads south into the antechamber", new Vector2(0.5f, -3.0f), Vector2.down, 2.6f, d => d.y < -10.5f, "antechamber begins at y -10"),
+            S(0.4f, () => Teleport(new Vector2(-9.5f, -3.1f)), () => Shot("playtest/Throne_Sort_BehindColumn.png", new Vector2(-9.0f, -3.0f))),
+            S(0.4f, () => Teleport(new Vector2(-9.5f, -4.9f)), () => Shot("playtest/Throne_Sort_InFrontOfColumn.png", new Vector2(-9.0f, -3.0f))),   // southernmost column: nothing in front of it
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () =>
+            {
+                var sentinels = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t => t.parent == null && t.name.StartsWith("SkeletonSentinel")).ToArray();
+                Check("Encounter enemies stand on open hall floor", sentinels.All(t => !Blocked(t.position)), string.Join(", ", sentinels.Select(t => $"{t.name} ({t.position.x:F1},{t.position.y:F1})")));
+                bool clear = true;
+                for (float x = -5.5f; x <= 5.5f; x += 0.5f) for (float y = -3f; y <= 3f; y += 0.5f) clear &= !Blocked(new Vector2(x, y));
+                Check("Encounter spawn box (|x|<=5.5, |y|<=3) has no static colliders", clear, "sampled every 0.5 units");
+            }),
+            S(0.15f, () => Press(GamepadButton.South), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.6f, null, () => Check("Attack button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.1f, () => Press(GamepadButton.West), () => InputSystem.QueueStateEvent(_pad, new GamepadState())),
+            S(0.8f, null, () => Check("Dodge button press runs without errors", _errors == 0, $"{_errors} errors/exceptions logged so far")),
+            S(0.3f, () => Teleport(new Vector2(0f, 0f)), () => HudShot("playtest/Throne_HUD_16x9.png", 1280, 720)),
+            S(0.2f, null, () => Perf("Throne, view on the hall (spawn)")),
+            S(0.3f, () => Teleport(new Vector2(0.5f, 10.5f)), () => Perf("Throne, view on the dais")),
+            S(0.3f, () => Teleport(new Vector2(19.0f, 4.0f)), () => Perf("Throne, view on the rift hall")),
         };
     }
 
