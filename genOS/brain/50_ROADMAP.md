@@ -81,6 +81,11 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M10.9 | M10 | done | Character & Enemy Library (Sequence 5) |
 | M10.10 | M10 | done | Weapons & Equipment Library (Sequence 5) |
 | M10.11 | M10 | done | UI Library (Sequence 5) |
+| M11 | — | active | Main Menu, Opening Story & Playable Game Loop |
+| M11.1 | M11 | done | Main Menu Scene & Title/Button Sprites |
+| M11.2 | M11 | active | Opening Story Cutscene & On-Screen Dialogue UI |
+| M11.3 | M11 | planned | Live Hub Loop (Elder Dialogue, Portal Transition, Quest Banner) |
+| M11.4 | M11 | planned | Live Expedition Loop, Upgrade Cards UI & Return-to-Hub Flow |
 
 ---
 
@@ -505,3 +510,34 @@ Children are defined when each phase becomes active.
 - **Objective:** Sequence 5 dark-gothic UI icon and menu chrome library (6 status/currency icons `16×16`, 9-sliceable `32×32` menu panel, `24×24` inventory slots, `16×16` settings gear on palette v2) drawn in Aseprite via AI Artist MCP and shown to the human before reaching `Assets/Art/Sprites/UI/` (DEC-004). Existing HUD/touch sprites untouched.
 - **Completion criteria:** All 10 UI assets approved by the human, validated clean, applied to `Assets/Art/Sprites/UI/`, verified by `ArtPipelineTests` (`UILibraryAseprite_ImportAtSpec`) and full EditMode suite passing.
 - **Dependencies:** M10.10
+
+### M11 — Main Menu, Opening Story & Playable Game Loop
+- **Status:** active
+- **Objective:** Connect the built systems and art into a complete playable dark-fantasy roguelite story loop: Main Menu → Opening Story Cutscene → The Last Haven Hub (live dialogue + portal) → GameScene Expedition (waves, upgrade cards, boss, victory/defeat return to hub).
+- **Children:** M11.1–M11.4
+- **Done when:** All M11 children are `done`, EditMode + PlayMode pass, and an Android APK boots from Main Menu through the full loop.
+- **Systems:** [[UI]], [[Story]], [[Roguelite]], [[Dungeon]], [[Art]]
+
+#### M11.1 — Main Menu Scene & Title/Button Sprites
+- **Status:** done (2026-11-30; EditMode 103/103)
+- **Objective:** Draw `TitleCrest.aseprite` (64×48) and `MenuButtonFrame.aseprite` (48×16) on Palette v2 via Aseprite MCP; build `Assets/Scenes/MainMenu.unity` (`MainMenuController`: New Journey, Continue gated on save, Quit) at Build Index 0.
+- **Completion criteria:** Sprites validated clean and imported at spec; `MainMenu.unity` builds and passes `MainMenuTests` + full EditMode suite; committed.
+- **Dependencies:** M10.11
+
+#### M11.2 — Opening Story Cutscene & On-Screen Dialogue UI
+- **Status:** active
+- **Objective:** Build reusable `DialogueUIView` (`DialogueBox.aseprite`, speaker portrait, typewriter text, choice buttons) bound to `DialogueRunner`; build `Intro_Awakening.asset` + `Assets/Scenes/IntroCutscene.unity` (`IntroCutsceneController` with Skip → `LastHavenHub`).
+- **Completion criteria:** `DialogueUITests` + full EditMode suite pass; committed.
+- **Dependencies:** M11.1
+
+#### M11.3 — Live Hub Loop (Elder Dialogue, Portal Transition, Quest Banner)
+- **Status:** planned
+- **Objective:** Wire `DialogueUIView`, `QuestObjectiveBannerUI`, and `ExpeditionPortalTrigger` (loads `GameScene`) into `LastHavenHub.unity`.
+- **Completion criteria:** `HubLoopTests`, `LastHavenHubTests`, `LastHavenHub` PlayMode, and full EditMode suite pass; committed.
+- **Dependencies:** M11.2
+
+#### M11.4 — Live Expedition Loop, Upgrade Cards UI & Return-to-Hub Flow
+- **Status:** planned
+- **Objective:** Wire `ExpeditionManager`, `DungeonRoomManager`, `RoomEncounterController`, `EnemyPool`, `UpgradeSelectionUIView`, and `ExpeditionEndUIView` into `GameScene.unity`; build & verify updated Android APK.
+- **Completion criteria:** `GameSceneLoopTests`, `DungeonArenaTests`, `GameScene` PlayMode, full EditMode suite, and `verify_android_build.ps1` pass; committed.
+- **Dependencies:** M11.3

@@ -3,6 +3,12 @@
     "rootNamespace": "EternalEchoes.UI",
     "references": [
         "EternalEchoes.Core",
+        "EternalEchoes.Combat",
+        "EternalEchoes.Movement",
+        "EternalEchoes.Dungeon",
+        "EternalEchoes.Roguelite",
+        "EternalEchoes.Story",
+        "EternalEchoes.SaveSystem",
         "Unity.InputSystem",
         "UnityEngine.UI"
     ],
