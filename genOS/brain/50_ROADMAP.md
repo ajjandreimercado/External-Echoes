@@ -81,11 +81,11 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M10.9 | M10 | done | Character & Enemy Library (Sequence 5) |
 | M10.10 | M10 | done | Weapons & Equipment Library (Sequence 5) |
 | M10.11 | M10 | done | UI Library (Sequence 5) |
-| M11 | — | active | Main Menu, Opening Story & Playable Game Loop |
+| M11 | — | done | Main Menu, Opening Story & Playable Game Loop |
 | M11.1 | M11 | done | Main Menu Scene & Title/Button Sprites |
 | M11.2 | M11 | done | Opening Story Cutscene & On-Screen Dialogue UI |
 | M11.3 | M11 | done | Live Hub Loop (Elder Dialogue, Portal Transition, Quest Banner) |
-| M11.4 | M11 | active | Live Expedition Loop, Upgrade Cards UI & Return-to-Hub Flow |
+| M11.4 | M11 | done | Live Expedition Loop, Upgrade Cards UI & Return-to-Hub Flow |
 
 ---
 
@@ -512,7 +512,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M10.10
 
 ### M11 — Main Menu, Opening Story & Playable Game Loop
-- **Status:** active
+- **Status:** done (2026-11-30; all children M11.1–M11.4 done, EditMode 109/109, Hub & GameScene PlayMode green)
 - **Objective:** Connect the built systems and art into a complete playable dark-fantasy roguelite story loop: Main Menu → Opening Story Cutscene → The Last Haven Hub (live dialogue + portal) → GameScene Expedition (waves, upgrade cards, boss, victory/defeat return to hub).
 - **Children:** M11.1–M11.4
 - **Done when:** All M11 children are `done`, EditMode + PlayMode pass, and an Android APK boots from Main Menu through the full loop.
@@ -537,7 +537,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M11.2
 
 #### M11.4 — Live Expedition Loop, Upgrade Cards UI & Return-to-Hub Flow
-- **Status:** active
+- **Status:** done (2026-11-30; EditMode 109/109 + GameScene PlayMode green)
 - **Objective:** Wire `ExpeditionManager`, `DungeonRoomManager`, `RoomEncounterController`, `EnemyPool`, `UpgradeSelectionUIView`, and `ExpeditionEndUIView` into `GameScene.unity`; build & verify updated Android APK.
 - **Completion criteria:** `GameSceneLoopTests`, `DungeonArenaTests`, `GameScene` PlayMode, full EditMode suite, and `verify_android_build.ps1` pass; committed.
 - **Dependencies:** M11.3
