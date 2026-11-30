@@ -80,7 +80,7 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M10.8 | M10 | done | World Expansion: Region 05 The Shattered Throne (Sequence 5) |
 | M10.9 | M10 | done | Character & Enemy Library (Sequence 5) |
 | M10.10 | M10 | done | Weapons & Equipment Library (Sequence 5) |
-| M10.11 | M10 | active | UI Library (Sequence 5) |
+| M10.11 | M10 | done | UI Library (Sequence 5) |
 
 ---
 
@@ -501,7 +501,7 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M10.9
 
 #### M10.11 — UI Library (Sequence 5)
-- **Status:** active
+- **Status:** done (human approved 2026-11-30; all 10 UI assets applied via Aseprite MCP, EditMode 97/97; tracker `docs/art/sequence5/ui/UI_Library.md`)
 - **Objective:** Sequence 5 dark-gothic UI icon and menu chrome library (6 status/currency icons `16×16`, 9-sliceable `32×32` menu panel, `24×24` inventory slots, `16×16` settings gear on palette v2) drawn in Aseprite via AI Artist MCP and shown to the human before reaching `Assets/Art/Sprites/UI/` (DEC-004). Existing HUD/touch sprites untouched.
 - **Completion criteria:** All 10 UI assets approved by the human, validated clean, applied to `Assets/Art/Sprites/UI/`, verified by `ArtPipelineTests` (`UILibraryAseprite_ImportAtSpec`) and full EditMode suite passing.
 - **Dependencies:** M10.10

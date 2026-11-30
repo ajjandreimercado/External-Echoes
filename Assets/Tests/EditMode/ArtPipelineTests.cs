@@ -74,5 +74,48 @@ namespace EternalEchoes.Tests.EditMode
                 }
             }
         }
+
+        [Test]
+        public void UILibraryAseprite_ImportAtSpec()
+        {
+            var expectedUi = new (string name, int frames)[]
+            {
+                ("Icon_Heart", 1),
+                ("Icon_Stamina", 1),
+                ("Icon_EchoShard", 1),
+                ("Icon_Memory", 1),
+                ("Icon_Quest", 1),
+                ("Icon_Skull", 1),
+                ("Panel_GothicFrame", 1),
+                ("Slot_Inventory", 1),
+                ("Slot_InventorySelected", 4),
+                ("Icon_Settings", 1),
+            };
+
+            foreach (var (name, expectedFrames) in expectedUi)
+            {
+                string path = $"Assets/Art/Sprites/UI/{name}.aseprite";
+                var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+                Assert.AreEqual(expectedFrames, sprites.Length, $"{name}: expected {expectedFrames} frame(s).");
+
+                foreach (var sprite in sprites)
+                {
+                    Assert.AreEqual(16f, sprite.pixelsPerUnit, $"{name}/{sprite.name}");
+                    Assert.AreEqual(FilterMode.Point, sprite.texture.filterMode, $"{name}/{sprite.name}");
+                }
+
+                var importer = (AsepriteImporter)AssetImporter.GetAtPath(path);
+                Assert.IsNotNull(importer, $"{name}: AsepriteImporter missing.");
+                Assert.AreEqual(SpriteAlignment.Center, importer.pivotAlignment, $"{name}: center pivot.");
+                Assert.AreEqual(TextureImporterCompression.Uncompressed,
+                    importer.GetImporterPlatformSettings(BuildTarget.Android).textureCompression, name);
+
+                if (expectedFrames > 1)
+                {
+                    var clips = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>();
+                    Assert.IsTrue(clips.Any(c => c.name.Contains("Idle")), $"{name}: Idle AnimationClip missing.");
+                }
+            }
+        }
     }
 }
