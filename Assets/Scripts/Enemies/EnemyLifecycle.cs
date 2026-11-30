@@ -12,15 +12,24 @@ namespace EternalEchoes.Enemies
     {
         [SerializeField] private EnemyStatsSO _stats;
         [SerializeField] private GameEvent _onEnemyDiedEvent;
+        [Min(0f)]
+        [SerializeField] private float _deathDeactivateDelay = 0.5f;
 
         private HealthComponent _health;
         private EnemyAI _ai;
         private KnockbackReceiver _knockback;
         private Collider2D _collider;
+        private float _deactivateTimer;
+        private bool _pendingDeactivate;
 
         private void Awake()
         {
             CacheComponents();
+        }
+
+        private void Update()
+        {
+            StepDeathDeactivation(Time.deltaTime);
         }
 
         private void OnEnable()
@@ -33,6 +42,8 @@ namespace EternalEchoes.Enemies
         private void OnDisable()
         {
             if (_health != null) _health.OnDied -= HandleDied;
+            _pendingDeactivate = false;
+            _deactivateTimer = 0f;
         }
 
         public void Configure(EnemyStatsSO stats, GameEvent onEnemyDiedEvent)
@@ -54,6 +65,8 @@ namespace EternalEchoes.Enemies
                 _health.ResetHealth();
             }
 
+            _pendingDeactivate = false;
+            _deactivateTimer = 0f;
             _ai.ResetState();
             if (_collider != null) _collider.enabled = true;
         }
@@ -64,7 +77,28 @@ namespace EternalEchoes.Enemies
             _ai.MarkDead();
             if (_collider != null) _collider.enabled = false;
             if (_onEnemyDiedEvent != null) _onEnemyDiedEvent.Raise();
-            gameObject.SetActive(false);
+
+            // Delay deactivation in PlayMode so the enemy Death clip can play before returning to the pool.
+            if (Application.isPlaying && _deathDeactivateDelay > 0f)
+            {
+                _pendingDeactivate = true;
+                _deactivateTimer = _deathDeactivateDelay;
+            }
+            else
+            {
+                gameObject.SetActive(false);
+            }
+        }
+
+        public void StepDeathDeactivation(float deltaTime)
+        {
+            if (!_pendingDeactivate) return;
+            _deactivateTimer -= deltaTime;
+            if (_deactivateTimer <= 0f)
+            {
+                _pendingDeactivate = false;
+                gameObject.SetActive(false);
+            }
         }
 
         private void CacheComponents()

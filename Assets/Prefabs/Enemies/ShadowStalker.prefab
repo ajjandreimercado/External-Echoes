@@ -247,6 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyLifecycle
   _stats: {fileID: 11400000, guid: afbaba760823e654b98444d3904eeca6, type: 2}
   _onEnemyDiedEvent: {fileID: 11400000, guid: d5db16ec8afc5c94da5f0f4b82be6059, type: 2}
+  _deathDeactivateDelay: 0.5
 --- !u!95 &8041009708745625054
 Animator:
   serializedVersion: 7

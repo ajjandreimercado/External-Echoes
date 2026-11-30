@@ -30,10 +30,16 @@ namespace EternalEchoes.Combat
 
         private void OnEnable()
         {
+            CacheComponents();
             if (_inputReader != null)
             {
                 _inputReader.AttackEvent += HandleAttackInput;
                 _inputReader.SkillEvent += HandleSkillInput;
+            }
+            if (_health != null)
+            {
+                _health.OnDamaged += HandleDamaged;
+                _health.OnDied += HandleDied;
             }
         }
 
@@ -43,6 +49,11 @@ namespace EternalEchoes.Combat
             {
                 _inputReader.AttackEvent -= HandleAttackInput;
                 _inputReader.SkillEvent -= HandleSkillInput;
+            }
+            if (_health != null)
+            {
+                _health.OnDamaged -= HandleDamaged;
+                _health.OnDied -= HandleDied;
             }
         }
 
@@ -78,6 +89,22 @@ namespace EternalEchoes.Combat
 
         private void HandleAttackInput() => TryAttack();
         private void HandleSkillInput() => TrySkill();
+
+        private void HandleDamaged(DamageInfo _)
+        {
+            CacheComponents();
+            if (_health != null && _health.IsAlive && _animator != null)
+            {
+                _animator.TriggerHurt();
+            }
+        }
+
+        public void HandleDied()
+        {
+            CacheComponents();
+            if (_movement != null) _movement.SetMovementLocked(true);
+            if (_animator != null) _animator.SetDead(true);
+        }
 
         public bool TryAttack() => TryExecuteAbility(_basicAttack, ref _attackCooldownTimer);
 

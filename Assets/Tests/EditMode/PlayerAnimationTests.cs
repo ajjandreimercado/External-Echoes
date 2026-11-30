@@ -82,5 +82,17 @@ namespace EternalEchoes.Tests.EditMode
             Assert.IsTrue(PlayerAnimator.ShouldFlipX(0f, true));
             Assert.IsFalse(PlayerAnimator.ShouldFlipX(0f, false));
         }
+
+        [Test]
+        public void Cardinalize_HoldsAxisAcross45DegreeDiagonalJitter()
+        {
+            // Moving diagonally right-down while currently facing right stays right (no flicker)
+            Vector2 diag = new Vector2(0.70f, -0.71f).normalized;
+            Assert.AreEqual(Vector2.right, PlayerAnimator.Cardinalize(diag, Vector2.right));
+            // Same diagonal while currently facing down stays down
+            Assert.AreEqual(Vector2.down, PlayerAnimator.Cardinalize(diag, Vector2.down));
+            // Clear vertical dominance switches to down
+            Assert.AreEqual(Vector2.down, PlayerAnimator.Cardinalize(new Vector2(0.2f, -0.98f), Vector2.right));
+        }
     }
 }

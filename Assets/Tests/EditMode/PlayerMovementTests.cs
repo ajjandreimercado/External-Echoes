@@ -39,6 +39,25 @@ namespace EternalEchoes.Tests.EditMode
         }
 
         [Test]
+        public void SetMovementLocked_ClearsInputAndBlocksFurtherMoveInput()
+        {
+            var go = new GameObject("TestPlayer");
+            var movement = go.AddComponent<PlayerMovement>();
+
+            movement.HandleMove(Vector2.right);
+            Assert.Greater(movement.MoveInput.sqrMagnitude, 0.5f);
+
+            movement.SetMovementLocked(true);
+            Assert.IsTrue(movement.MovementLocked);
+            Assert.AreEqual(Vector2.zero, movement.MoveInput);
+
+            movement.HandleMove(Vector2.up);
+            Assert.AreEqual(Vector2.zero, movement.MoveInput);
+
+            Object.DestroyImmediate(go);
+        }
+
+        [Test]
         public void PixelPerfectCameraFollow_StepFollow_SnapsToPixelGridAndPreservesZ()
         {
             var targetGo = new GameObject("Target");

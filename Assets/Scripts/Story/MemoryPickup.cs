@@ -48,7 +48,7 @@ namespace EternalEchoes.Story
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other == null) return;
+            if (other == null || !other.CompareTag("Player")) return;
             var tracker = other.GetComponentInParent<StoryStateTracker>() ?? _storyState;
             if (tracker != null)
             {

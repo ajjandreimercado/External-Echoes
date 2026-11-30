@@ -37,6 +37,8 @@ namespace EternalEchoes.Core
             if (_inputActions != null) return;
 
             _inputActions = new GameInputActions();
+            // Allow the on-screen Pause button (<Gamepad>/start) to also resume when the UI action map is active.
+            _inputActions.UI.Cancel.AddBinding("<Gamepad>/start");
             _inputActions.Player.SetCallbacks(this);
             _inputActions.UI.SetCallbacks(this);
         }
@@ -52,6 +54,12 @@ namespace EternalEchoes.Core
         {
             EnsureInitialized();
             _inputActions.Player.Disable();
+            // Clear any held stick input so PlayerMovement does not stay stuck moving across Pause/Resume.
+            if (CurrentMoveInput.sqrMagnitude > 0f)
+            {
+                CurrentMoveInput = Vector2.zero;
+                MoveEvent?.Invoke(Vector2.zero);
+            }
             _inputActions.UI.Enable();
         }
 

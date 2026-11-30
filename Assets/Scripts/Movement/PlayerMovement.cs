@@ -15,10 +15,12 @@ namespace EternalEchoes.Movement
         private Rigidbody2D _rb;
         private Vector2 _moveInput;
         private Vector2? _velocityOverride;
+        private bool _movementLocked;
 
         public Vector2 FacingDirection { get; private set; } = Vector2.down;
         public Vector2 MoveInput => _moveInput;
         public Vector2? VelocityOverride => _velocityOverride;
+        public bool MovementLocked => _movementLocked;
 
         private void Awake()
         {
@@ -57,10 +59,26 @@ namespace EternalEchoes.Movement
         private void FixedUpdate()
         {
             if (_rb == null || _stats == null) return;
+            if (_movementLocked)
+            {
+                _rb.linearVelocity = Vector2.zero;
+                return;
+            }
             _rb.linearVelocity = _velocityOverride ?? ComputeVelocity(_moveInput, _stats.MoveSpeed);
         }
 
         public void SetVelocityOverride(Vector2? velocity) => _velocityOverride = velocity;
+
+        public void SetMovementLocked(bool locked)
+        {
+            _movementLocked = locked;
+            if (locked)
+            {
+                _moveInput = Vector2.zero;
+                _velocityOverride = null;
+                if (_rb != null) _rb.linearVelocity = Vector2.zero;
+            }
+        }
 
         public void Configure(InputReader inputReader, PlayerStatsSO stats)
         {
@@ -80,6 +98,11 @@ namespace EternalEchoes.Movement
 
         public void HandleMove(Vector2 rawInput)
         {
+            if (_movementLocked)
+            {
+                _moveInput = Vector2.zero;
+                return;
+            }
             _moveInput = Vector2.ClampMagnitude(rawInput, 1f);
             if (_moveInput.sqrMagnitude > 0.0001f)
             {

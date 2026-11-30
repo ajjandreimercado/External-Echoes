@@ -165,8 +165,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5217391, y: 0.38709673}
-    oldSize: {x: 1.4375, y: 1.9375}
+    pivot: {x: 0.53846157, y: 0.2765957}
+    oldSize: {x: 2.4375, y: 2.9375}
     newSize: {x: 1.125, y: 1.3125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -247,6 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: EternalEchoes.Enemies::EternalEchoes.Enemies.EnemyLifecycle
   _stats: {fileID: 11400000, guid: 741db6bebd0690b469ae2d12a56badb9, type: 2}
   _onEnemyDiedEvent: {fileID: 11400000, guid: a53e00e6da2d9e74a91dc06f28e2ec5a, type: 2}
+  _deathDeactivateDelay: 0.5
 --- !u!95 &6514670888162133988
 Animator:
   serializedVersion: 7

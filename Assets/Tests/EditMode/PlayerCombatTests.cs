@@ -80,5 +80,31 @@ namespace EternalEchoes.Tests.EditMode
             Object.DestroyImmediate(targetGo);
             Object.DestroyImmediate(skill);
         }
+
+        [Test]
+        public void PlayerDeath_LocksPlayerMovementAndPreventsAttack()
+        {
+            var slash = ScriptableObject.CreateInstance<CombatAbilitySO>();
+            slash.Configure(25f, 1.0f, 0.7f, 0.35f, 0f, 4f);
+
+            var playerGo = new GameObject("Player");
+            var movement = playerGo.AddComponent<PlayerMovement>();
+            var health = playerGo.AddComponent<HealthComponent>();
+            health.ResetHealth();
+            var combat = playerGo.AddComponent<PlayerCombat>();
+            combat.Configure(null, slash, null);
+
+            movement.HandleMove(Vector2.right);
+
+            health.TakeDamage(new DamageInfo(100f));
+            combat.HandleDied();
+            Assert.IsFalse(health.IsAlive);
+            Assert.IsTrue(movement.MovementLocked);
+            Assert.AreEqual(Vector2.zero, movement.MoveInput);
+            Assert.IsFalse(combat.TryAttack());
+
+            Object.DestroyImmediate(playerGo);
+            Object.DestroyImmediate(slash);
+        }
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using EternalEchoes.Core;
 
 namespace EternalEchoes.UI
@@ -11,6 +12,8 @@ namespace EternalEchoes.UI
         [SerializeField] private InputReader _inputReader;
         [SerializeField] private GameObject _pausePanel;
 
+        private Button _panelResumeButton;
+
         public bool IsPaused { get; private set; }
 
         private void OnEnable()
@@ -20,6 +23,7 @@ namespace EternalEchoes.UI
                 _inputReader.PauseEvent += HandlePause;
                 _inputReader.ResumeEvent += HandleResume;
             }
+            EnsurePanelTapToResume();
         }
 
         private void OnDisable()
@@ -28,6 +32,10 @@ namespace EternalEchoes.UI
             {
                 _inputReader.PauseEvent -= HandlePause;
                 _inputReader.ResumeEvent -= HandleResume;
+            }
+            if (_panelResumeButton != null)
+            {
+                _panelResumeButton.onClick.RemoveListener(HandleResume);
             }
 
             if (IsPaused) SetPaused(false);
@@ -69,5 +77,16 @@ namespace EternalEchoes.UI
 
         private void HandlePause() => SetPaused(true);
         private void HandleResume() => SetPaused(false);
+
+        private void EnsurePanelTapToResume()
+        {
+            if (!Application.isPlaying || _pausePanel == null) return;
+            if (_panelResumeButton == null)
+            {
+                _panelResumeButton = _pausePanel.GetComponent<Button>() ?? _pausePanel.AddComponent<Button>();
+            }
+            _panelResumeButton.onClick.RemoveListener(HandleResume);
+            _panelResumeButton.onClick.AddListener(HandleResume);
+        }
     }
 }

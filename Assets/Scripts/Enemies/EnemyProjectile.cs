@@ -38,7 +38,16 @@ namespace EternalEchoes.Enemies
             if (_lifeRemaining <= 0f) gameObject.SetActive(false);
         }
 
-        private void OnTriggerEnter2D(Collider2D other) => TryHit(other.gameObject);
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other == null) return;
+            if (TryHit(other.gameObject)) return;
+            // Solid environment geometry (walls, pillars) blocks projectiles; triggers (portals, pickups) do not.
+            if (!other.isTrigger && other.gameObject != _owner && other.GetComponentInParent<EnemyAI>() == null)
+            {
+                gameObject.SetActive(false);
+            }
+        }
 
         /// <summary>Returns true if the target took damage (projectile is then spent).</summary>
         public bool TryHit(GameObject target)

@@ -20,6 +20,7 @@ namespace EternalEchoes.Movement
         private Animator _animator;
         private SpriteRenderer _spriteRenderer;
         private PlayerMovement _movement;
+        private Vector2 _cardinalFacing = Vector2.down;
 
         private void Awake()
         {
@@ -36,14 +37,29 @@ namespace EternalEchoes.Movement
             Vector2 facing = _movement.FacingDirection;
             bool isMoving = moveInput.sqrMagnitude > 0.0001f;
 
+            // Snap BlendTree coordinates to a cardinal axis with hysteresis so diagonal joystick input never flickers clips.
+            _cardinalFacing = Cardinalize(facing, _cardinalFacing);
+
             _animator.SetBool(IsMovingHash, isMoving);
-            _animator.SetFloat(MoveXHash, facing.x);
-            _animator.SetFloat(MoveYHash, facing.y);
+            _animator.SetFloat(MoveXHash, _cardinalFacing.x);
+            _animator.SetFloat(MoveYHash, _cardinalFacing.y);
 
             if (_spriteRenderer != null)
             {
-                _spriteRenderer.flipX = ShouldFlipX(facing.x, _spriteRenderer.flipX);
+                _spriteRenderer.flipX = _cardinalFacing.x < -0.01f;
             }
+        }
+
+        public static Vector2 Cardinalize(Vector2 facing, Vector2 currentCardinal)
+        {
+            if (facing.sqrMagnitude < 0.0001f) return currentCardinal.sqrMagnitude > 0.5f ? currentCardinal : Vector2.down;
+            float ax = Mathf.Abs(facing.x);
+            float ay = Mathf.Abs(facing.y);
+            const float hysteresis = 0.15f;
+            bool preferHorizontal = Mathf.Abs(currentCardinal.x) > 0.5f;
+            bool useHorizontal = preferHorizontal ? (ax + hysteresis >= ay) : (ax > ay + hysteresis);
+            if (useHorizontal) return facing.x < 0f ? Vector2.left : Vector2.right;
+            return facing.y < 0f ? Vector2.down : Vector2.up;
         }
 
         public static bool ShouldFlipX(float facingX, bool currentFlipX)
