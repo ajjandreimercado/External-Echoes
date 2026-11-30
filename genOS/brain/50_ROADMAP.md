@@ -83,8 +83,8 @@ Do not copy milestone criteria into Progress or Backlog. Progress stores only `c
 | M10.11 | M10 | done | UI Library (Sequence 5) |
 | M11 | — | active | Main Menu, Opening Story & Playable Game Loop |
 | M11.1 | M11 | done | Main Menu Scene & Title/Button Sprites |
-| M11.2 | M11 | active | Opening Story Cutscene & On-Screen Dialogue UI |
-| M11.3 | M11 | planned | Live Hub Loop (Elder Dialogue, Portal Transition, Quest Banner) |
+| M11.2 | M11 | done | Opening Story Cutscene & On-Screen Dialogue UI |
+| M11.3 | M11 | active | Live Hub Loop (Elder Dialogue, Portal Transition, Quest Banner) |
 | M11.4 | M11 | planned | Live Expedition Loop, Upgrade Cards UI & Return-to-Hub Flow |
 
 ---
@@ -525,13 +525,13 @@ Children are defined when each phase becomes active.
 - **Dependencies:** M10.11
 
 #### M11.2 — Opening Story Cutscene & On-Screen Dialogue UI
-- **Status:** active
+- **Status:** done (2026-11-30; EditMode 105/105)
 - **Objective:** Build reusable `DialogueUIView` (`DialogueBox.aseprite`, speaker portrait, typewriter text, choice buttons) bound to `DialogueRunner`; build `Intro_Awakening.asset` + `Assets/Scenes/IntroCutscene.unity` (`IntroCutsceneController` with Skip → `LastHavenHub`).
 - **Completion criteria:** `DialogueUITests` + full EditMode suite pass; committed.
 - **Dependencies:** M11.1
 
 #### M11.3 — Live Hub Loop (Elder Dialogue, Portal Transition, Quest Banner)
-- **Status:** planned
+- **Status:** active
 - **Objective:** Wire `DialogueUIView`, `QuestObjectiveBannerUI`, and `ExpeditionPortalTrigger` (loads `GameScene`) into `LastHavenHub.unity`.
 - **Completion criteria:** `HubLoopTests`, `LastHavenHubTests`, `LastHavenHub` PlayMode, and full EditMode suite pass; committed.
 - **Dependencies:** M11.2
